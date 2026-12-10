@@ -11,6 +11,18 @@
 
 <!-- 새로 바꾼 것을 여기에 한 줄씩 적고, 판을 올릴 때 제목을 "## 1.3.1 — 날짜"처럼 바꿔요(MAINTENANCE.md 10절). -->
 
+## 1.10.0 — 2026-12-10 — 사이트 주소를 짧게(songdocomputerpark-lang.github.io/)
+
+운영자가 "링크가 이렇게 길지 않게 나오게 만들 수 있을 텐데? git에 들어가서 설정하는 거 해 봐"라고 해서, 사이트 주소에서 `/ai-physical-computing` 부분을 없앴어요(DECISIONS C247). 옛 링크와 이 브라우저에 남은 기록이 그대로 쓰여서 둘째 자리를 올렸어요(MAINTENANCE.md 10-1).
+
+- **새 주소:** https://songdocomputerpark-lang.github.io/ — 전에는 https://songdocomputerpark-lang.github.io/ai-physical-computing/ 이었어요. 쪽 주소도 모두 앞부분만 짧아져요(예: `…github.io/learn/u1/1-1-1/`).
+- **옛 주소도 그대로 열려요:** 교과서·교안·QR 코드·즐겨찾기에 적힌 옛 주소로 들어오면 같은 쪽의 새 주소로 곧바로 넘어가요(`?예제`·`#위치`도 그대로).
+- **기록은 그대로예요:** 주소 앞부분(도메인)이 같아서 진도·자동 저장한 코드·설정·카메라 허락이 그대로 남아요. 지난번에 저장한 진도의 "이어서 하기"·마지막 실습실 링크도 새 주소로 보여요.
+- **저장소 이름이 바뀌었어요:** GitHub 저장소가 `songdocomputerpark-lang/songdocomputerpark-lang.github.io`가 됐어요. 옛 저장소 주소(`…/ai-physical-computing`)는 GitHub가 새 이름으로 넘겨 줘요.
+- **같은 계정의 다른 사이트는 그대로예요:** `…github.io/songdo-ox-quiz/` 같은 다른 저장소의 사이트는 이 사이트의 오프라인 준비(서비스 워커)가 건드리지 않아요. 실습실의 가상 브라우저도 그 주소들을 "우리 사이트"로 보지 않아요.
+
+**커밋:** `be7cde0..` 이 판의 커밋(가지 `main`)
+
 ## 1.9.4 — 2026-11-04 — 카카오톡·SNS 링크 미리 보기에 교과서 표지
 
 운영자가 "SNS에 링크를 보낼 때 인공지능과 피지컬 컴퓨팅 교과서가 나오게 할 수 있냐"고 해서, 링크 미리 보기를 교과서 중심으로 바꿨어요(DECISIONS C246). 화면·실습 기능은 그대로라 셋째 자리를 올렸어요(MAINTENANCE.md 10-1).

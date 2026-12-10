@@ -1,14 +1,14 @@
 {
   "name": "ai-physical-computing",
-  "version": "1.9.4",
+  "version": "1.10.0",
   "private": true,
   "description": "AI 피지컬 컴퓨팅 오픈랩(가칭) — 설치 없이 브라우저만으로 인공지능과 피지컬 컴퓨팅(ESP32)을 배우는 무료 교육 사이트",
   "license": "MIT AND CC-BY-NC-SA-4.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/songdocomputerpark-lang/ai-physical-computing.git"
+    "url": "git+https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io.git"
   },
-  "homepage": "https://songdocomputerpark-lang.github.io/ai-physical-computing/",
+  "homepage": "https://songdocomputerpark-lang.github.io/",
   "type": "module",
   "engines": {
     "node": ">=22.23.4"
