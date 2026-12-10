@@ -1,7 +1,9 @@
 # 이어받기 (계정·대화가 바뀐 뒤)
 
-운영자가 **다른 Claude 계정으로 로그인**하거나 **새 대화**를 열고 "사이트 작업 재개"라고 말했을 때, 새 Claude가 헤매지 않고 이어서 일하기 위한 문서다. 마지막 갱신 2026-10-24.
+운영자가 **다른 Claude 계정으로 로그인**하거나 **새 대화**를 열고 "사이트 작업 재개"라고 말했을 때, 새 Claude가 헤매지 않고 이어서 일하기 위한 문서다. 마지막 갱신 2026-12-10.
 
+> **2026-12-10 — 판 1.11.0 새 계정으로 옮기기(C248).** 사이트가 **https://aiphysical.github.io/**, 저장소가 **`aiphysical/aiphysical.github.io`**(운영자의 다른 GitHub 계정 — 이름을 `aiphysical`로 바꿈)로 옮겼다. 이어받을 때는 새 저장소를 클론한다. 학교 계정의 예전 저장소 `songdocomputerpark-lang/songdocomputerpark-lang.github.io`는 예전 주소(판 1.10.x 도메인 뿌리·판 1.9.4까지의 `/ai-physical-computing/…`)를 새 주소의 같은 쪽으로 넘기고 그 브라우저의 학생 기록을 함께 옮겨 주는 **다리**(`bridge/old-address/` — 고치는 법 `bridge/README.md`)만 공개한다. **학교 계정과 예전 저장소를 지우거나 이름을 바꾸면 교과서·QR 코드의 예전 주소가 끊긴다.** 비공개 자료 저장소(`…/ai-physical-computing-materials`)는 학교 계정에 그대로다. 이 컴퓨터의 gh에는 두 계정이 함께 로그인돼 있다 — 새 저장소는 `aiphysical`, 다리·자료 저장소는 `songdocomputerpark-lang`(`gh auth switch -u 이름`). git의 Windows 자격 증명 관리자(GCM)는 학교 계정이라 새 저장소에 push하려면 클론 안에서 `git config credential.https://github.com.helper ""` 다음 `git config --add credential.https://github.com.helper "!gh auth git-credential"`로 gh(활성 계정 `aiphysical`)의 자격 증명을 쓰게 한다.
+>
 > **2026-12-10 — 판 1.10.0 사이트 주소를 짧게(C247).** 사이트 주소가 **https://songdocomputerpark-lang.github.io/**(도메인 뿌리)로, 저장소 이름이 **`songdocomputerpark-lang/songdocomputerpark-lang.github.io`**(GitHub Pages 사용자 사이트)로 바뀌었다. 새로 내려받을 때는 `git clone https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io.git`. 아래 기록의 옛 주소(`…github.io/ai-physical-computing/…`)·옛 저장소 이름은 그때 그대로 둔 것이다 — 옛 사이트 주소는 404 쪽이 같은 쪽의 새 주소로, 옛 저장소 주소는 GitHub가 새 이름으로 넘겨 준다. 저장소 이름을 다시 바꾸거나 옛 이름(`ai-physical-computing`)으로 새 저장소를 만들지 않는다(MAINTENANCE 9-0).
 >
 > **2026-11-04 — 판 1.9.4 카카오톡·SNS 링크 미리 보기(C246) — 2026-11-05 공개 끝(main·실사이트 `c5b0c37`, PROGRESS 할 일 55).** 모든 쪽 `og:image` = 교과서 표지 카드 `public/images/share/share-card.jpg`(만들기 `scripts/make-share-card.mjs`), 홈 미리 보기 제목·설명은 교과서 이름(`site.ts` `share`), BaseLayout 밖 원리 체험 쪽 셋(`public/ml/`)은 쪽 머리에 직접 — 고치는 법 MAINTENANCE 18절. 공개 전 점검에서 서보 f078 단위 시험(미해결 294)·예제 스모크 [정지] 경주(295)를 고쳤다. 운영자 확인: 카카오톡 미리 보기(안 바뀌면 카카오 공유 디버거 캐시 초기화).
