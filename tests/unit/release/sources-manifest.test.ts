@@ -111,7 +111,7 @@ describe(`대응 소스 목록(${SOURCES_MANIFEST_FILE})`, () => {
     expect(pagefindNotice).toContain('f9ceb4a4d 2026-10-31');
     expect(pagefindNotice).toContain('860a4ea87e7a52379520f9eaefd0f8a6b23eb462');
     // 판 1.9.0까지 나눈 1.5.2의 대응 소스: 같은 릴리스 + 서면 제안(출처 페이지와 같은 글자)
-    const release = `https://github.com/songdocomputerpark-lang/ai-physical-computing/releases/tag/${list.releaseTag}`;
+    const release = `https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/releases/tag/${list.releaseTag}`;
     expect(pagefindNotice).toContain(release);
     expect(pagefindNotice).toContain(PAGEFIND_PAST_OFFER);
     const credits = REDISTRIBUTION_NOTICES.find((entry) => entry.id === 'pagefind-gpl')?.text ?? '';

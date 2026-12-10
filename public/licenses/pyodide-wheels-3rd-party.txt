@@ -70,7 +70,7 @@ Qt·libvpx·OpenSSL처럼 이 wasm 휠에 없는 것도 적혀 있고, libtiff·
 
 [FFmpeg 대응 소스를 받을 곳 — LGPL-2.1 6조]
 cv2.so를 만든 재료와 방법은 모두 공개돼 있어요. 아래 목록 전부가 이 휠의 대응 소스예요. 같은 목록(주소·크기·확인값·근거)은 공개 저장소의
-scripts/release/sources-manifest.json("lgpl-ffmpeg" 묶음 — https://github.com/songdocomputerpark-lang/ai-physical-computing/blob/main/scripts/release/sources-manifest.json)에도 있어요.
+scripts/release/sources-manifest.json("lgpl-ffmpeg" 묶음 — https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/blob/main/scripts/release/sources-manifest.json)에도 있어요.
 - FFmpeg 4.4.1 소스(레시피가 쓴 파일 그대로): https://github.com/FFmpeg/FFmpeg/archive/refs/tags/n4.4.1.tar.gz
   SHA-256 82b43cc67296bcd01a59ae6b327cdb50121d3a9e35f41a30de1edd71bb4a6666(pyodide-recipes packages/libffmpeg/meta.yaml에 적힌 값).
   FFmpeg 공식 배포본: https://ffmpeg.org/releases/ffmpeg-4.4.1.tar.xz (9,557,516바이트, SHA-256 eadbad9e9ab30b25f5520fbfde99fae4a92a1ae3c0257a8d68569a4651e30e02
@@ -94,11 +94,11 @@ scripts/release/sources-manifest.json("lgpl-ffmpeg" 묶음 — https://github.co
   detect_ffmpeg.cmake, patches/) — https://github.com/pyodide/pyodide-recipes/tree/fc8587207ecbf0fb54305d5da25ab7ed70f126d3. 빌드 도구는 같은 커밋의 하위 모듈 pyodide-build(26a30ea0c7274d0f99220c5d54e8938a28afb46c),
   Pyodide 교차 빌드 환경 314.0.6, Emscripten 5.0.3.
 - 이 사이트 저장소의 릴리스에도 위 파일들의 사본을 함께 올려 두었어요(2026-10-06 — 휠을 나누는 곳과 같은 곳에서 받을 수 있게):
-  https://github.com/songdocomputerpark-lang/ai-physical-computing/releases/tag/license-sources-2026-09 . 위 공식 주소에서도 같은 파일을 받을 수 있어요.
+  https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/releases/tag/license-sources-2026-09 . 위 공식 주소에서도 같은 파일을 받을 수 있어요.
 
 [서면 제안 — LGPL-2.1 6조 c]
-서면 제안: 이 사이트나 오프라인판에서 이 파일을 받은 사람은 누구나, 받은 날부터 적어도 3년 동안, 고지 파일에 적힌 대응 소스의 사본을 무료로 받을 수 있어요. 요청은 저장소 이슈(https://github.com/songdocomputerpark-lang/ai-physical-computing/issues)로 해 주세요.
-Written offer: for at least three years from the date you received this file from this site or its offline edition, anyone may obtain, free of charge, a complete copy of the corresponding source listed in this notice by opening an issue at https://github.com/songdocomputerpark-lang/ai-physical-computing/issues .
+서면 제안: 이 사이트나 오프라인판에서 이 파일을 받은 사람은 누구나, 받은 날부터 적어도 3년 동안, 고지 파일에 적힌 대응 소스의 사본을 무료로 받을 수 있어요. 요청은 저장소 이슈(https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/issues)로 해 주세요.
+Written offer: for at least three years from the date you received this file from this site or its offline edition, anyone may obtain, free of charge, a complete copy of the corresponding source listed in this notice by opening an issue at https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/issues .
 (여기서 대응 소스는 위 목록 전부 — FFmpeg 4.4.1 소스, cv2.so를 다시 연결하는 재료(OpenCV·opencv-python·ADE·libwebp·libtiff·zlib·
 libjpeg·libpng 소스), 휠을 만든 레시피와 빌드 도구 판 — 예요. 저장소의 scripts/release/sources-manifest.json "lgpl-ffmpeg" 묶음과 같아요.
 이 파일은 사이트 예비본 vendor/pyodide/314.0.7/과 오프라인판 zip이 다시 나누는 opencv 휠에 함께 가요.)

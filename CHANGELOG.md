@@ -11,6 +11,8 @@
 
 <!-- 새로 바꾼 것을 여기에 한 줄씩 적고, 판을 올릴 때 제목을 "## 1.3.1 — 날짜"처럼 바꿔요(MAINTENANCE.md 10절). -->
 
+- 출처와 라이선스 페이지의 대응 소스 서면 제안과 고지 파일 두 개(`licenses/pyodide-wheels-3rd-party.txt`·`licenses/pagefind-wasm-3rd-party.txt`, 검색 엔진 옆 고지), 오프라인판 대응 소스 안내의 저장소 주소(이슈·릴리스)를 새 이름 `songdocomputerpark-lang/songdocomputerpark-lang.github.io`로 바꿨어요(2026-12-10 — 운영자 "새로운 링크로", DECISIONS C247 ⑥). 옛 주소도 GitHub가 넘겨 주지만, 넘겨 주기에 기대지 않게요. 이미 내놓은 릴리스 파일 안의 글은 그대로예요.
+
 ## 1.10.0 — 2026-12-10 — 사이트 주소를 짧게(songdocomputerpark-lang.github.io/)
 
 운영자가 "링크가 이렇게 길지 않게 나오게 만들 수 있을 텐데? git에 들어가서 설정하는 거 해 봐"라고 해서, 사이트 주소에서 `/ai-physical-computing` 부분을 없앴어요(DECISIONS C247). 옛 링크와 이 브라우저에 남은 기록이 그대로 쓰여서 둘째 자리를 올렸어요(MAINTENANCE.md 10-1).

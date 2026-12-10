@@ -103,7 +103,7 @@ const PUBLIC_BASE_PATH = `${siteConfig.publicBase as string}/`;
 
 /**
  * 사이트 밖에서 쓰는 전체 주소(검색 엔진 대표 주소·공유 미리보기 등). 언제나 공개 사이트(GitHub Pages)의 주소다.
- * absoluteUrl('credits/') → 'https://songdocomputerpark-lang.github.io/ai-physical-computing/credits/'
+ * absoluteUrl('credits/') → 'https://songdocomputerpark-lang.github.io/credits/'
  * 페이지 주소(base가 붙은 Astro.url.pathname)는 stripBase()로 먼저 뗀다: absoluteUrl(stripBase(Astro.url.pathname))
  */
 export function absoluteUrl(path: string): string {

@@ -49,12 +49,12 @@ export interface RedistributionNotice {
  */
 export const SOURCE_OFFER =
   '서면 제안: 이 사이트나 오프라인판에서 이 파일을 받은 사람은 누구나, 받은 날부터 적어도 3년 동안, 고지 파일에 적힌 대응 소스의 사본을 무료로 받을 수 있어요. ' +
-  '요청은 저장소 이슈(https://github.com/songdocomputerpark-lang/ai-physical-computing/issues)로 해 주세요.';
+  '요청은 저장소 이슈(https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/issues)로 해 주세요.';
 
 /** 서면 제안의 영어 원문(고지 파일 두 개에 한국어와 함께 싣는다) */
 export const SOURCE_OFFER_EN =
   'Written offer: for at least three years from the date you received this file from this site or its offline edition, anyone may obtain, ' +
-  'free of charge, a complete copy of the corresponding source listed in this notice by opening an issue at https://github.com/songdocomputerpark-lang/ai-physical-computing/issues .';
+  'free of charge, a complete copy of the corresponding source listed in this notice by opening an issue at https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/issues .';
 
 /**
  * 판 1.9.0까지 나눈 검색 엔진(Pagefind 1.5.2 — GPL-3.0-only 크레이트 pagefind_microjson 0.1.4가 든 wasm)에 대한 서면 제안(GPL-3.0 6조 b).
@@ -62,13 +62,13 @@ export const SOURCE_OFFER_EN =
  */
 export const PAGEFIND_PAST_OFFER =
   '서면 제안(GPL-3.0 6조 b): 판 1.9.0까지 이 사이트나 오프라인판에서 그 검색 엔진을 받은 사람은 누구나, 받은 날부터 적어도 3년 동안, ' +
-  '위 대응 소스의 사본을 무료로 받을 수 있어요. 요청은 저장소 이슈(https://github.com/songdocomputerpark-lang/ai-physical-computing/issues)로 해 주세요.';
+  '위 대응 소스의 사본을 무료로 받을 수 있어요. 요청은 저장소 이슈(https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/issues)로 해 주세요.';
 
 /** PAGEFIND_PAST_OFFER의 영어 원문(고지 파일에 한국어와 함께 싣는다) */
 export const PAGEFIND_PAST_OFFER_EN =
   'Written offer (GPL-3.0 section 6b): anyone who received that search engine from this site or its offline edition up to site version 1.9.0 may, ' +
   'for at least three years from the date they received it, obtain a copy of the corresponding source above free of charge by opening an issue at ' +
-  'https://github.com/songdocomputerpark-lang/ai-physical-computing/issues .';
+  'https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/issues .';
 
 export const REDISTRIBUTION_NOTICES: readonly RedistributionNotice[] = Object.freeze([
   {
