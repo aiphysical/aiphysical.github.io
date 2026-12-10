@@ -2,6 +2,8 @@
 
 운영자가 **다른 Claude 계정으로 로그인**하거나 **새 대화**를 열고 "사이트 작업 재개"라고 말했을 때, 새 Claude가 헤매지 않고 이어서 일하기 위한 문서다. 마지막 갱신 2026-10-24.
 
+> **2026-12-10 — 판 1.10.0 사이트 주소를 짧게(C247).** 사이트 주소가 **https://songdocomputerpark-lang.github.io/**(도메인 뿌리)로, 저장소 이름이 **`songdocomputerpark-lang/songdocomputerpark-lang.github.io`**(GitHub Pages 사용자 사이트)로 바뀌었다. 새로 내려받을 때는 `git clone https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io.git`. 아래 기록의 옛 주소(`…github.io/ai-physical-computing/…`)·옛 저장소 이름은 그때 그대로 둔 것이다 — 옛 사이트 주소는 404 쪽이 같은 쪽의 새 주소로, 옛 저장소 주소는 GitHub가 새 이름으로 넘겨 준다. 저장소 이름을 다시 바꾸거나 옛 이름(`ai-physical-computing`)으로 새 저장소를 만들지 않는다(MAINTENANCE 9-0).
+>
 > **2026-11-04 — 판 1.9.4 카카오톡·SNS 링크 미리 보기(C246) — 2026-11-05 공개 끝(main·실사이트 `c5b0c37`, PROGRESS 할 일 55).** 모든 쪽 `og:image` = 교과서 표지 카드 `public/images/share/share-card.jpg`(만들기 `scripts/make-share-card.mjs`), 홈 미리 보기 제목·설명은 교과서 이름(`site.ts` `share`), BaseLayout 밖 원리 체험 쪽 셋(`public/ml/`)은 쪽 머리에 직접 — 고치는 법 MAINTENANCE 18절. 공개 전 점검에서 서보 f078 단위 시험(미해결 294)·예제 스모크 [정지] 경주(295)를 고쳤다. 운영자 확인: 카카오톡 미리 보기(안 바뀌면 카카오 공유 디버거 캐시 초기화).
 >
 > **2026-11-04 — 판 1.9.3 남은 정리(C244·C245) — 2026-11-04 공개 끝(main·실사이트 `0a4ab10`, PROGRESS 할 일 54).** 차시 본문의 옛 제목 링크 글 12곳을 고치고(시험 `lesson-link-titles.test.ts`), 홈이 쓰지 않던 옛 첫 화면 부품을 지웠고, 넓은 화면의 실습실 조작 줄 밑에 Tab 초점이 가리지 않게 여백을 줄 높이로 맞췄다(C245). main 테스트 41753922192 success.
