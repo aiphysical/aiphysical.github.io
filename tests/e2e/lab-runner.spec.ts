@@ -15,7 +15,7 @@
  *
  * 개발용 시험 페이지(/labs/dev/runtime/, labId 'dev')에서 돌린다 — 이 모듈은 labs '*'라 모든 실습실에 붙고, 카메라가 없어도 되는 이 페이지가 빠르다.
  * 병렬 제작: ASTRO_DEV_BACKGROUND=1 npm run dev -- --port 4405 뒤
- *   PW_BASE_URL=http://localhost:4405/ai-physical-computing/ npx playwright test tests/e2e/lab-runner.spec.ts --project=desktop
+ *   PW_BASE_URL=http://localhost:4405/ npx playwright test tests/e2e/lab-runner.spec.ts --project=desktop
  * (Astro 7은 한 프로젝트에 개발 서버를 하나만 띄우므로, 다른 사람이 먼저 띄웠으면 그 포트를 함께 쓴다.
  *  여러 사람이 동시에 돌릴 때는 --output=<내 폴더>를 줘야 서로의 test-results/를 지우지 않는다.)
  */

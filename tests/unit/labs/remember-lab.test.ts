@@ -29,9 +29,9 @@ describe('실습실 기억하기', () => {
 
   it('주소(base 포함)와 이름을 저장하고 홈이 읽을 수 있다', () => {
     page('<h1>영상 처리 실습실</h1>');
-    expect(rememberCurrentLab(document, '/ai-physical-computing/labs/vision/')).toBe(true);
+    expect(rememberCurrentLab(document, '/labs/vision/')).toBe(true);
     const state = readProgress();
-    expect(state.lastLab?.path).toBe('/ai-physical-computing/labs/vision/');
+    expect(state.lastLab?.path).toBe('/labs/vision/');
     expect(state.lastLab?.title).toBe('영상 처리 실습실');
     expect(state.seen).toEqual([]);
   });
@@ -40,7 +40,7 @@ describe('실습실 기억하기', () => {
     page('<h1>영상 처리 실습실</h1>');
     document.documentElement.dataset.embed = '1';
     expect(isEmbedded()).toBe(true);
-    expect(rememberCurrentLab(document, '/ai-physical-computing/labs/vision/')).toBe(false);
+    expect(rememberCurrentLab(document, '/labs/vision/')).toBe(false);
     expect(readProgress()).toEqual(emptyProgress());
   });
 

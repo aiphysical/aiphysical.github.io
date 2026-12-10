@@ -11,7 +11,7 @@
 //  5. 다섯 예제를 돌리는 동안 사이트 밖으로 간 요청은 Pyodide·휠을 받는 jsDelivr뿐이다(SPEC §2 "서버 제로": 학생 영상은
 //     브라우저 밖으로 나가지 않는다). 예제가 카메라 프레임을 numpy로 계산만 하고 아무 데도 보내지 않는 것을 요청 기록으로 확인한다.
 //
-// 실행: PW_BASE_URL=http://localhost:4403/ai-physical-computing/ npx playwright test tests/e2e/lab-supplement.spec.ts --project=desktop
+// 실행: PW_BASE_URL=http://localhost:4403/ npx playwright test tests/e2e/lab-supplement.spec.ts --project=desktop
 // Pyodide(약 6MB)와 numpy·OpenCV 휠(약 14MB)을 jsDelivr에서 받으므로 첫 실행은 느리다.
 import { expect, test, type Page } from '@playwright/test';
 import { ALLOWED_REMOTE_ORIGINS } from '../../src/lab/runtime/config.ts';

@@ -33,12 +33,12 @@ describe('stageIdForUrl', () => {
   });
 
   it('같은 사이트 모델·MediaPipe 파일은 models', () => {
-    expect(stageIdForUrl(`${ORIGIN}/ai-physical-computing/models/hand_landmarker.task`, ORIGIN)).toBe('models');
-    expect(stageIdForUrl(`${ORIGIN}/ai-physical-computing/vendor/mediapipe/0.10.35/wasm/a.wasm`, ORIGIN)).toBe('models');
+    expect(stageIdForUrl(`${ORIGIN}/models/hand_landmarker.task`, ORIGIN)).toBe('models');
+    expect(stageIdForUrl(`${ORIGIN}/vendor/mediapipe/0.10.35/wasm/a.wasm`, ORIGIN)).toBe('models');
   });
 
   it('그 밖의 주소와 검색어가 붙은 살핌 주소는 단계가 없다', () => {
-    expect(stageIdForUrl(`${ORIGIN}/ai-physical-computing/index.html`, ORIGIN)).toBeNull();
+    expect(stageIdForUrl(`${ORIGIN}/index.html`, ORIGIN)).toBeNull();
     expect(stageIdForUrl(`${pyodideCdnUrl('pyodide.mjs')}?probe=1`, ORIGIN)).toBeNull();
   });
 
@@ -157,7 +157,7 @@ describe('LoadingTracker', () => {
   it('실행기가 알려 준 위치로도 어디서 받았는지 안다', () => {
     const track = tracker();
     track.runtimeState('loading');
-    track.runtimeReady({ indexUrl: `${ORIGIN}/ai-physical-computing/vendor/pyodide/314.0.7/` });
+    track.runtimeReady({ indexUrl: `${ORIGIN}/vendor/pyodide/314.0.7/` });
     expect(track.snapshot().source).toBe('site');
   });
 
@@ -187,7 +187,7 @@ describe('LoadingTracker', () => {
   it('단계가 아닌 주소는 무시한다', () => {
     const track = tracker();
     track.runtimeState('loading');
-    track.download(download(`${ORIGIN}/ai-physical-computing/_astro/x.js`, 'done', 100, 100));
+    track.download(download(`${ORIGIN}/_astro/x.js`, 'done', 100, 100));
     expect(track.snapshot().stages).toHaveLength(1);
   });
 
@@ -215,7 +215,7 @@ describe('LoadingTracker', () => {
     const track = tracker();
     // loading 상태를 한 번도 못 보고 ready만 받은 경우
     track.runtimeState('idle');
-    track.runtimeReady({ indexUrl: `${ORIGIN}/ai-physical-computing/vendor/pyodide/314.0.7/` });
+    track.runtimeReady({ indexUrl: `${ORIGIN}/vendor/pyodide/314.0.7/` });
     const snapshot = track.snapshot();
     expect(snapshot.phase).toBe('ready');
     expect(snapshot.stages[0]?.state).toBe('done');

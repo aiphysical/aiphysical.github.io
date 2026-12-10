@@ -14,7 +14,7 @@
 // 도구가 오판하는 곳 — 규칙을 끄지 않고 "그 규칙 + 그 요소"만 뺀다(KNOWN_FALSE_POSITIVES, 까닭은 항목마다):
 //   CodeMirror 편집칸의 스크롤 칸(.cm-scroller)에 대한 scrollable-region-focusable.
 //
-// 실행: npm run test:a11y(두 화면 크기) · 병렬 제작 중에는 PW_BASE_URL=http://localhost:4902/ai-physical-computing/ npx playwright test tests/e2e/a11y.spec.ts
+// 실행: npm run test:a11y(두 화면 크기) · 병렬 제작 중에는 PW_BASE_URL=http://localhost:4902/ npx playwright test tests/e2e/a11y.spec.ts
 // 개발 서버에서 돌 때는 다른 사람이 파일을 고칠 때마다 Vite가 열린 쪽을 새로 고쳐 검사가 흔들리므로 그 신호만 거른다(freezeDevReloads —
 // 빌드 결과에는 그 연결이 없어 아무 일도 하지 않는다).
 import fs from 'node:fs';

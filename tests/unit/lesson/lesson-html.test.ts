@@ -1,6 +1,6 @@
 import { markdownConfigDefaults, unified } from '@astrojs/markdown-remark';
 import remarkDirective from 'remark-directive';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   addImageZoomLinks,
   addLazyImageLoading,
@@ -261,6 +261,11 @@ describe('차시 본문 나누기(planLessonBody)', () => {
 });
 
 describe('주소·그림 도우미', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
   it('사이트 뿌리 주소(/…)에만 base를 붙이고 바깥 주소·이미 붙은 주소는 그대로 둔다', () => {
     const source = [
       '<img src="/images/lessons/u1/a.webp" alt="a">',
@@ -279,7 +284,39 @@ describe('주소·그림 도우미', () => {
     expect(result).toContain('href="https://example.com/"');
     expect(result).toContain('href="#위치"');
     expect(result).toContain(`href="${withBase('credits/')}"`);
-    expect(result).not.toContain(`${BASE_PATH}${BASE_PATH.slice(1)}`);
+    expect(result).not.toContain('/ai-physical-computing/ai-physical-computing/');
+    expect(warnings).toEqual([]);
+  });
+
+  it('사이트 뿌리로 빌드해도(공개 사이트 — 판 1.10.0, C247) 쪽 주소 끝 /를 맞추고 ?·#는 그대로 둔다', () => {
+    const { html: result, warnings } = rewriteRootRelativeUrls('<a href="/glossary">용어</a><a href="/learn/u1/1-1-1?from=qr#top">차시</a><img src="/images/a.webp" alt="">');
+    expect(result).toBe(
+      `<a href="${withBase('glossary/')}">용어</a><a href="${withBase('learn/u1/1-1-1/?from=qr#top')}">차시</a><img src="${withBase('images/a.webp')}" alt="">`,
+    );
+    expect(warnings).toEqual([]);
+  });
+
+  it('하위 경로로 빌드하면(APC_BASE=/ai-physical-computing) base를 붙이고, 이미 붙은 주소에는 두 번 붙이지 않는다', async () => {
+    vi.stubEnv('APC_BASE', '/ai-physical-computing');
+    vi.resetModules();
+    const sub = await import('../../../src/components/lesson/lesson-html.ts');
+    const source = [
+      '<img src="/images/lessons/u1/a.webp" alt="a">',
+      '<a href="/search/?q=a&amp;b=1#top">검색</a>',
+      '<a href="/ai-physical-computing/credits/">출처</a>',
+      '<a href="/ai-physical-computing">홈</a>',
+      '<a href="//example.com/x">x</a>',
+    ].join('');
+    const { html: result, warnings } = sub.rewriteRootRelativeUrls(source);
+    expect(result).toBe(
+      [
+        '<img src="/ai-physical-computing/images/lessons/u1/a.webp" alt="a">',
+        '<a href="/ai-physical-computing/search/?q=a&amp;b=1#top">검색</a>',
+        '<a href="/ai-physical-computing/credits/">출처</a>',
+        '<a href="/ai-physical-computing">홈</a>',
+        '<a href="//example.com/x">x</a>',
+      ].join(''),
+    );
     expect(warnings).toEqual([]);
   });
 

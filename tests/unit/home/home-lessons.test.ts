@@ -105,7 +105,7 @@ describe('buildHomeUnits — 카드가 가는 곳', () => {
   it('웹 차시만 있는 절은 풀이·실습(웹 차시)으로, 진도는 그 차시 id로', () => {
     const card = find(build([], lessons), '2-1-3');
     expect(card.target).toBe('lesson');
-    expect(card.href).toBe('/ai-physical-computing/learn/u2/2-1-3/');
+    expect(card.href).toBe('/learn/u2/2-1-3/');
     expect(card.progressId).toBe('u2/2-1-3');
     expect(card.title).toBe('OLED 제어하기');
   });
@@ -113,7 +113,7 @@ describe('buildHomeUnits — 카드가 가는 곳', () => {
   it('교과서 쪽이 있으면 교과서 쪽으로 — 제목·쪽·매체는 쪽 파일 값이 먼저, 진도는 짝 웹 차시 id', () => {
     const card = find(build([lcdBook], lessons), '2-1-2');
     expect(card.target).toBe('book');
-    expect(card.href).toBe('/ai-physical-computing/book/2-1-2/');
+    expect(card.href).toBe('/book/2-1-2/');
     expect(card.title).toBe('LCD 제어하기');
     expect(card.pagesLabel).toBe('교과서 116~131쪽');
     expect(card.media).toEqual(['board']);
@@ -130,13 +130,13 @@ describe('buildHomeUnits — 카드가 가는 곳', () => {
     const only = book('4-2-3', '세상과 나를 잇는 인공지능 보조기구', 4, '02 인공지능 신호 기반 물리적 피드백 시스템 제작', '286~289', []);
     const card = find(build([only], lessons), '4-2-3');
     expect(card.target).toBe('book');
-    expect(card.href).toBe('/ai-physical-computing/book/4-2-3/');
+    expect(card.href).toBe('/book/4-2-3/');
     expect(card.progressId).toBe('u4/book-4-2-3');
   });
 
   it('보충 차시는 "웹에서 더함"이고 웹 차시로 간다(교과서 쪽이 없다)', () => {
     const card = find(build([lcdBook], lessons), 'V1');
-    expect(card).toMatchObject({ kind: 'supplement', webOnly: true, target: 'lesson', href: '/ai-physical-computing/learn/u1/v1/', progressId: 'u1/v1' });
+    expect(card).toMatchObject({ kind: 'supplement', webOnly: true, target: 'lesson', href: '/learn/u1/v1/', progressId: 'u1/v1' });
     expect(card.pagesLabel).toBeUndefined();
   });
 
@@ -147,9 +147,9 @@ describe('buildHomeUnits — 카드가 가는 곳', () => {
 
   it('대단원 마무리: 웹 마무리 차시만 있으면 웹으로, 교과서 마무리 쪽이 생기면 그 쪽으로', () => {
     const onlyWeb = find(build([], lessons), '1단원');
-    expect(onlyWeb).toMatchObject({ kind: 'review', target: 'lesson', href: '/ai-physical-computing/learn/u1/review/' });
+    expect(onlyWeb).toMatchObject({ kind: 'review', target: 'lesson', href: '/learn/u1/review/' });
     const withBook = find(build([book('u1-review', '대단원 마무리하기', 1, '', '112~113', [])], lessons), '1단원');
-    expect(withBook).toMatchObject({ target: 'book', href: '/ai-physical-computing/book/u1-review/', progressId: 'u1/review' });
+    expect(withBook).toMatchObject({ target: 'book', href: '/book/u1-review/', progressId: 'u1/review' });
   });
 
   it('draft가 아닌 쪽만 카드가 된다는 약속은 부르는 쪽(publishedBooks)이 지킨다 — 빈 목록이면 모두 갈 곳 없음', () => {
@@ -174,9 +174,9 @@ describe('firstStart — [1단원부터 시작]이 가는 곳', () => {
     const lessons = publishedLessons([
       { id: 'u1/1-1-1', data: { title: '인공지능 응용 프로그램과 에이전트', unit: 1, order: 1, kind: 'textbook', label: '1-1-1', standards: [], materials: [], examples: [] } as never },
     ]);
-    expect(firstStart(build([], lessons))).toMatchObject({ label: '1-1-1', href: '/ai-physical-computing/learn/u1/1-1-1/' });
+    expect(firstStart(build([], lessons))).toMatchObject({ label: '1-1-1', href: '/learn/u1/1-1-1/' });
     const first = book('1-1-1', '인공지능 응용 프로그램과 에이전트', 1, '01 인공지능과 인식', '8~12', []);
-    expect(firstStart(build([first], lessons))).toMatchObject({ href: '/ai-physical-computing/book/1-1-1/' });
+    expect(firstStart(build([first], lessons))).toMatchObject({ href: '/book/1-1-1/' });
     expect(firstStart(build([], []))).toBeUndefined();
   });
 });
@@ -189,9 +189,9 @@ describe('firstPracticeStart — [학생 처음부터 배우기]가 가는 곳(�
   it('교과서 쪽이 있어도 짝 웹 차시(따라 하기 — 코드·실습이 있는 쪽)로 간다. 카드의 href는 교과서 쪽 그대로', () => {
     const first = book('1-1-1', '인공지능 응용 프로그램과 에이전트', 1, '01 인공지능과 인식', '8~12', []);
     const units = build([first], lessons);
-    expect(firstStart(units)).toMatchObject({ href: '/ai-physical-computing/book/1-1-1/' });
-    expect(firstPracticeStart(units)).toMatchObject({ label: '1-1-1', href: '/ai-physical-computing/learn/u1/1-1-1/' });
-    expect(find(units, '1-1-1')).toMatchObject({ href: '/ai-physical-computing/book/1-1-1/', lessonHref: '/ai-physical-computing/learn/u1/1-1-1/' });
+    expect(firstStart(units)).toMatchObject({ href: '/book/1-1-1/' });
+    expect(firstPracticeStart(units)).toMatchObject({ label: '1-1-1', href: '/learn/u1/1-1-1/' });
+    expect(find(units, '1-1-1')).toMatchObject({ href: '/book/1-1-1/', lessonHref: '/learn/u1/1-1-1/' });
   });
 
   it('웹 차시가 하나도 없으면(교과서 쪽만) undefined — 부르는 쪽이 교과서 쪽으로 물러난다', () => {
@@ -202,8 +202,8 @@ describe('firstPracticeStart — [학생 처음부터 배우기]가 가는 곳(�
 
   it('웹 차시만 있어도 웹 차시 주소다(카드 href와 lessonHref가 같다)', () => {
     const units = build([], lessons);
-    expect(firstPracticeStart(units)).toMatchObject({ href: '/ai-physical-computing/learn/u1/1-1-1/' });
-    expect(find(units, '1-1-1').lessonHref).toBe('/ai-physical-computing/learn/u1/1-1-1/');
+    expect(firstPracticeStart(units)).toMatchObject({ href: '/learn/u1/1-1-1/' });
+    expect(find(units, '1-1-1').lessonHref).toBe('/learn/u1/1-1-1/');
   });
 });
 
@@ -251,8 +251,8 @@ describe('buildTocFigures — 차례 그림 위 링크', () => {
 
   it('링크는 교과서 쪽(없으면 웹 차시)으로 가고 이름에 번호와 제목이 들어 있다', () => {
     const [first, second] = buildTocFigures(build([lcdBook], lessons));
-    expect(first!.spots[0]).toMatchObject({ href: '/ai-physical-computing/book/2-1-2/', label: '2-1-2 LCD 제어하기' });
-    expect(second!.spots[0]).toMatchObject({ href: '/ai-physical-computing/learn/u3/3-1-1/', label: '3-1-1 인공지능과 하드웨어 통신의 이해' });
+    expect(first!.spots[0]).toMatchObject({ href: '/book/2-1-2/', label: '2-1-2 LCD 제어하기' });
+    expect(second!.spots[0]).toMatchObject({ href: '/learn/u3/3-1-1/', label: '3-1-1 인공지능과 하드웨어 통신의 이해' });
     expect(first!.spots[0]!.style).toMatch(/^left:[\d.]+%;top:[\d.]+%;width:[\d.]+%;height:[\d.]+%$/u);
   });
 });

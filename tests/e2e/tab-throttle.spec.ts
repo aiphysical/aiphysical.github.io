@@ -26,7 +26,7 @@
  * `noDefaults: true`(초점 흉내를 걸지 않는다 — Playwright 공식 선택)로 붙는다. 창이 화면에 몇 분 뜨고, 끝나면 이 검사가 띄운 브라우저만 끈다(DECISIONS C81).
  *
  * 돌리는 법(측정할 때만 — 값을 주지 않으면 건너뛴다, unit4-memory.spec.ts와 같은 방식)
- *   APC_TAB_THROTTLE_SECONDS=150 PW_BASE_URL=http://localhost:5103/ai-physical-computing/ npx playwright test tests/e2e/tab-throttle.spec.ts --project=desktop --workers=1
+ *   APC_TAB_THROTTLE_SECONDS=150 PW_BASE_URL=http://localhost:5103/ npx playwright test tests/e2e/tab-throttle.spec.ts --project=desktop --workers=1
  *   - 가린 채 재는 초(APC_TAB_THROTTLE_SECONDS) — 강한 조절이 보이려면 120 이상(유예 60초 + 1분 맞춤).
  *   - 브라우저: APC_TAB_THROTTLE_BROWSER(실행 파일 경로). 없으면 설치된 크롬, 그것도 없으면 설치된 엣지에 `--enable-features=IntensiveWakeUpThrottling`
  *     (Edge 154 새 프로필은 기본값에서 강한 조절을 하지 않았다 — 2026-10-06 실측. 크롬과 같은 Chromium 조절을 켜서 잰다).

@@ -44,7 +44,7 @@ Phase 5에서 차시 45편(교과서·보충 40편, 읽기 자료 2편, 대단�
 
 | 낱말 | 뜻 |
 |---|---|
-| 저장소 | 사이트의 모든 파일과 고친 기록이 있는 GitHub의 폴더(https://github.com/songdocomputerpark-lang/ai-physical-computing) |
+| 저장소 | 사이트의 모든 파일과 고친 기록이 있는 GitHub의 폴더(https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io) |
 | 커밋·push | 고친 파일을 기록 한 칸으로 묶는 것(커밋)과 그 기록을 GitHub에 올리는 것(push). push하면 사이트가 저절로 다시 만들어져요 |
 | 워크플로(Actions) | push할 때마다 GitHub가 돌리는 자동 작업 — "사이트 배포"(검사 → 빌드 → 배포), "테스트", "저장소 검사" |
 | 빌드 | 차시 md·예제·그림을 모아 사이트(HTML 파일 묶음, `dist/` 폴더)로 만드는 일(`npm run build`). 앞(prebuild)·뒤(postbuild)에 검사가 붙어 있어요 |
@@ -62,8 +62,8 @@ Phase 5에서 차시 45편(교과서·보충 40편, 읽기 자료 2편, 대단�
 - **내 컴퓨터에서(검사를 먼저 돌려 보고 올림):** 처음 한 번만 아래 다섯 단계를 해요.
   1. **설치:** Node.js 공식 사이트(https://nodejs.org)에서 LTS 판(22.23.4 이상, 권장 24)을, Git 공식 사이트(https://git-scm.com)에서 Windows용 Git을 받아 기본 선택 그대로 설치해요.
   2. **터미널 열기:** 저장소를 둘 폴더(예: 문서 폴더)를 파일 탐색기로 열고 위쪽 주소 칸에 `powershell`을 쳐서 Enter를 누르면 그 폴더에서 PowerShell 창이 열려요(Windows 11은 폴더 빈 곳을 오른쪽 클릭 → [터미널에서 열기]도 돼요).
-  3. **저장소 내려받기(clone):** `git clone https://github.com/songdocomputerpark-lang/ai-physical-computing.git` — 같은 이름의 폴더가 생겨요.
-  4. **설치 한 번:** `cd ai-physical-computing` 다음 `npm ci`. `npm ci`는 `package-lock.json` 그대로 설치하고 커밋 전 저장소 검사 훅도 켜요(확인: `git config --get core.hooksPath` → `.githooks`).
+  3. **저장소 내려받기(clone):** `git clone https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io.git` — 같은 이름의 폴더가 생겨요.
+  4. **설치 한 번:** `cd songdocomputerpark-lang.github.io` 다음 `npm ci`. `npm ci`는 `package-lock.json` 그대로 설치하고 커밋 전 저장소 검사 훅도 켜요(확인: `git config --get core.hooksPath` → `.githooks`).
   5. **첫 올리기(push):** 처음 `git push`를 하면 GitHub 로그인 창(브라우저)이 떠요. 쓰기 권한이 있는 계정으로 로그인하면 다음부터는 묻지 않아요. 첫 커밋에서 `Please tell me who you are`가 나오면 `git config --global user.name "이름"`과 `git config --global user.email "주소"`를 한 번 적어요 — 주소는 GitHub [Settings → Emails]에 보이는 `…@users.noreply.github.com`을 쓰면 개인 메일이 공개 기록에 남지 않아요.
   - PowerShell에서 `npm`이 "이 시스템에서 스크립트를 실행할 수 없으므로…"로 막히면 `npm.cmd ci`처럼 `npm.cmd`로 적거나, Git과 함께 설치된 **Git Bash**에서 해요(컴퓨터 보안 설정은 바꾸지 않아요).
   - 운영자 PC의 터미널에서 `npm`을 찾지 못하면 Node.js 폴더를 경로에 붙여요 — Git Bash: `export PATH="/c/Program Files/nodejs:$PATH"`, PowerShell: `$env:Path = "C:\Program Files\nodejs;" + $env:Path`.
@@ -288,7 +288,7 @@ handouts:                            # (선택) 이어지는 가린 편집본 �
 - 마크다운 그림(`![대체 글](/images/…)`)은 빌드가 그림 파일에서 가로·세로를 읽어 `width`·`height`를 저절로 붙여요(`src/lib/rehype-lesson-polish.mjs` — 받기 전에 자리를 잡아 글이 밀리지 않아요). 마크다운 안에 `<img>`를 직접 쓸 때만 `width`·`height`를 손으로 적어요. 글 속 차시 번호(2-1-3)는 저절로 한 덩어리로 묶여 줄이 갈리지 않아요.
 - 스톡 그림(판매용 그림 사이트의 그림)은 쓰지 않아요(결정 C11). 권리 표기가 없어도 스톡으로 보이면 사이트가 그린 그림으로 바꿔요.
 - 대체 글(alt)은 그림을 볼 수 없는 사람이 듣는 글이에요. **8자 이상 한 문장**으로 무엇이 보이고 무슨 뜻인지 적어요. "그림", "사진", 파일 이름은 안 돼요. 장식 그림만 빈 alt(`![](…)`).
-- 주소는 사이트 뿌리부터(`/images/…`, `/help/errors/`) 적으면 차시 페이지가 사이트 주소 앞부분(`/ai-physical-computing`)을 붙여 줘요. 바깥 주소 그림은 쓰지 않아요.
+- 주소는 사이트 뿌리부터(`/images/…`, `/help/errors/`) 적어요. 사이트를 하위 경로로 빌드하면 차시 페이지가 그 앞부분(base)을 붙여 줘요(판 1.10.0부터 공개 사이트는 사이트 뿌리라 붙는 것이 없어요). 바깥 주소 그림은 쓰지 않아요.
 - 휴대폰처럼 좁은 화면에서는 그림마다 [그림 크게 보기] 링크가 저절로 붙어요(손으로 적지 않아요). 사이트가 그린 SVG는 누르면 쪽 안의 크게 보기 창이 열려 본문에 보이던 그림(좁은 그림이 있으면 그것)을 본문보다 크게 보여 주고, 사진은 파일을 따로 열어요(판 1.1.1 — `src/components/lesson/figure-zoom.ts`, 결정 C65).
 - 칸이 4개 이상인 표는 좁은 화면에서 칸마다 최소 폭을 지켜 옆으로 밀어 보게 돼요. 칸이 많고 참고용인 표는 `:::더알아보기`로 접는 것도 생각해요.
 
@@ -436,7 +436,7 @@ npm run check:lessons -- --fix-eol  # 예제 파일의 줄 끝 CRLF(Windows 방�
 
 ```bash
 npm run check:lessons -- b1           # 오류 0인지 먼저
-npm run dev                           # (선택) http://localhost:4321/ai-physical-computing/learn/u2/b1/ 에서 눈으로 보기
+npm run dev                           # (선택) http://localhost:4321/learn/u2/b1/ 에서 눈으로 보기
 git add content/lessons/u2/b1.md examples/esp32/u2/b1-touch-led.py
 git commit -m "B1 보충 차시 추가: 터치하는 동안 LED 켜기"
 git push
@@ -450,7 +450,7 @@ git push
 
 파일 하나씩 올릴 때:
 
-1. https://github.com/songdocomputerpark-lang/ai-physical-computing 에 로그인한 계정으로 들어가요. 쓰기 권한은 운영자가 초대해 줘요(0절). 권한이 없는 계정이면 5번의 단추가 [Commit changes] 대신 **[Propose changes]**로 보여요 — 누르면 내 계정의 복사본(포크)에 올라가고 풀 리퀘스트를 만드는 화면으로 넘어가요. 풀 리퀘스트를 만들어 두면 운영자가 합칠 때 반영돼요(CONTRIBUTING.md 3-2).
+1. https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io 에 로그인한 계정으로 들어가요. 쓰기 권한은 운영자가 초대해 줘요(0절). 권한이 없는 계정이면 5번의 단추가 [Commit changes] 대신 **[Propose changes]**로 보여요 — 누르면 내 계정의 복사본(포크)에 올라가고 풀 리퀘스트를 만드는 화면으로 넘어가요. 풀 리퀘스트를 만들어 두면 운영자가 합칠 때 반영돼요(CONTRIBUTING.md 3-2).
 2. 파일을 넣을 폴더까지 눌러 들어가요. 예: `content` → `lessons` → `u2`.
 3. 파일 목록 위의 **[Add file]** → **[Upload files]**를 눌러 내 컴퓨터의 `b1.md`를 끌어다 놓아요(새로 쓰려면 **[Create new file]** — 이름 칸에 `b1.md`, 아래 칸에 내용). 브라우저로 올리는 파일은 하나에 25MiB까지예요.
 4. 아래 "Commit changes" 칸에 한국어로 "무엇을 왜"를 적어요. 예: `B1 보충 차시 추가: 터치하는 동안 LED 켜기`.
@@ -468,7 +468,7 @@ git push
 ### 1-9. 반영 확인
 
 1. 저장소의 **Actions** 탭에서 "사이트 배포" 실행이 초록색 체크가 될 때까지 기다려요(최근 1분 안팎 — 보는 법은 5절).
-2. 새 차시 주소를 열어요. 주소 모양: `https://songdocomputerpark-lang.github.io/ai-physical-computing/learn/u2/b1/`(대단원 번호와 파일 이름). 따라 하기 목록(`/learn/`)의 카드, 예제 갤러리(`/labs/gallery/`)의 예제 카드에도 차시 링크가 생겨요.
+2. 새 차시 주소를 열어요. 주소 모양: `https://songdocomputerpark-lang.github.io/learn/u2/b1/`(대단원 번호와 파일 이름). 따라 하기 목록(`/learn/`)의 카드, 예제 갤러리(`/labs/gallery/`)의 예제 카드에도 차시 링크가 생겨요.
 3. 배포가 끝나면 GitHub Pages의 전송망(CDN) 캐시가 한꺼번에 비워져서, 그 쪽을 처음 여는 사람은 곧바로 새 판을 봐요 — 2026-09-26 시나리오 E에서 배포 전에 열어 404를 받아 둔 새 차시 주소도, 배우기 목록·예제 갤러리도 배포가 끝난 그 10초 안에 바뀌었어요(curl로 10초마다 확인). 다만 **이미 그 쪽을 연 적이 있는 브라우저**는 받은 때부터 최대 10분(GitHub Pages가 보내는 `Cache-Control: max-age=600`) 동안, 링크로 다시 들어가도 자기 캐시의 옛 판을 보여 줘요(같은 날 측정: 배포가 끝나기 1분쯤 전에 목록을 받아 둔 브라우저가 배포 7분 뒤에도 옛 목록을 보였고, 받은 지 10분이 지나자(배포 9분 뒤) 새 목록을 받았어요). 그때는 <kbd>F5</kbd>로 **새로고침하면** 바로 새 판을 받아요(측정: 지운 차시가 새로고침 한 번에 404).
 4. "테스트" 워크플로의 "차시 틀 검사" 단계가 초록인지도 봐요. 이 단계는 3분 안팎에 끝나고, 워크플로 전체(브라우저 테스트)는 40분 안팎 걸려요(2026-09-26 시나리오 E: 차시 틀 검사가 든 작업 3분 10초, 전체 46분 39초). 빨간 X면 6-2대로 고쳐 다시 올려요.
 
@@ -508,7 +508,7 @@ git push
       skip: "왜 지금은 안 돌리는지"
     ```
 
-    새로 옮긴 예제만 먼저 돌려 보려면 코드 id를 적어요: `SMOKE_ONLY=f090,f091 npx playwright test tests/e2e/examples-smoke.spec.ts --project=desktop`(개발 서버에 대고 돌릴 때는 앞에 `PW_BASE_URL=http://localhost:4321/ai-physical-computing/`).
+    새로 옮긴 예제만 먼저 돌려 보려면 코드 id를 적어요: `SMOKE_ONLY=f090,f091 npx playwright test tests/e2e/examples-smoke.spec.ts --project=desktop`(개발 서버에 대고 돌릴 때는 앞에 `PW_BASE_URL=http://localhost:4321/`).
 
 - **ESP32 실습실 예제 더하기(가상 보드):** `examples/esp32/` 아래에 `.py` 파일 하나를 두면 [예제 불러오기] 목록에 들어가요(원본에서 옮긴 교과서 예제는 `examples/esp32/u2/` 같은 단원 폴더와 사이드카). 보드에 붙은 내장 LED(GPIO2)·BOOT 버튼(GPIO0) 말고 **바깥 부품을 쓰면 배선을 적어요** — 그러면 보드 아래에 부품과 선(배선도)이 그려지고, 코드가 배선과 다르게 핀을 쓰면 실습실이 한국어로 알려 줘요.
   - 사이트가 만든 예제: 파일 머리말에 부품 하나당 한 줄 `# @part touch-digital 17`(핀이 여러 개인 부품은 `# @part rgb-led r=27 g=32 b=33`).
@@ -520,7 +520,7 @@ git push
 
 ## 2-1. 오류 풀이 항목 더하기
 
-실습실에서 파이썬 오류가 나면 콘솔 위에 "오류 풀이" 카드가 열리고, 같은 글이 [문제 해결 → 파이썬 오류 사전](https://songdocomputerpark-lang.github.io/ai-physical-computing/help/errors/)에도 나와요. 항목은 **파일 하나**에 모여 있어 코드를 고치지 않고 더할 수 있어요.
+실습실에서 파이썬 오류가 나면 콘솔 위에 "오류 풀이" 카드가 열리고, 같은 글이 [문제 해결 → 파이썬 오류 사전](https://songdocomputerpark-lang.github.io/help/errors/)에도 나와요. 항목은 **파일 하나**에 모여 있어 코드를 고치지 않고 더할 수 있어요.
 
 1. 실습실 콘솔이나 카드의 **마지막 줄**(예: `NameError: name 'total' is not defined`)을 그대로 적어 둬요.
 2. `content/help/errors/errors.yaml`의 `entries:` 끝에 항목 하나를 더해요. 꼭 필요한 것은 `id`·`group`·`title`·`meaning`·`fix`와 `types`(예외 종류) 또는 `patterns`(메시지 정규식) 가운데 하나예요. 필드 설명은 그 파일 맨 위에 있어요.
@@ -549,7 +549,7 @@ ESP32 실습실의 가상 보드에 부품(센서·LED·화면 등)을 더할 �
 
 ## 2-3. 실물 점검 도우미에 항목 더하기
 
-[실물 점검 도우미](https://songdocomputerpark-lang.github.io/ai-physical-computing/labs/esp32/check/)는 키트 보드가 사이트 예제대로 움직이는지 선생님이 하나씩 확인하는 화면이에요. 항목은 **파일 하나**에 모여 있어요.
+[실물 점검 도우미](https://songdocomputerpark-lang.github.io/labs/esp32/check/)는 키트 보드가 사이트 예제대로 움직이는지 선생님이 하나씩 확인하는 화면이에요. 항목은 **파일 하나**에 모여 있어요.
 
 1. `src/lab/esp32/check/items.ts`의 `CHECK_ITEMS`에 항목 하나를 더해요: `id`·`b2`(부록 B-2 번호)·`title`·`why`·`minutes`(예상 시간, 추정)·`wiring`(배선, 없으면 `[]`)·`code`(보낼 코드)·`questions`(예/아니오로 답할 것).
 2. `code`는 **실물 MicroPython에서 도는 코드만** 써요(사이트 흉내 이름 금지). 끝없는 반복(`while True`)을 쓰지 않고, 눈으로 볼 시간이 필요하면 `seconds`로 지켜본 뒤 [정지]가 되게 해요.
@@ -723,7 +723,7 @@ ESP32 실습실의 가상 보드에 부품(센서·LED·화면 등)을 더할 �
 ## 4-2. 음성 인식 설정(교사용, P2-13)
 
 - **기본은 글자 입력이에요.** 음성 예제(`speech_recognition`)를 실행하면 말 대신 문장을 적어 보내요. 마이크 권한 창이 갑자기 뜨지 않아요.
-- **내 기기 안 인식:** 브라우저가 기기 안에서 한국어를 알아들을 수 있는지는 실습실 음성 패널의 [기기 안 인식 되는지 확인]이나 [사이트 설정](https://songdocomputerpark-lang.github.io/ai-physical-computing/settings/)의 [확인]을 **눌렀을 때만** 물어봐요. 그 기능이 없는 일부 크로미움 계열 브라우저는 물어보는 것만으로 탭이 오류로 닫혀서(PROGRESS 미해결 38번) 페이지를 열 때 저절로 묻지 않아요. 되는 브라우저면 "기기 안 인식" 선택지가 생기고, 그 방식은 음성을 밖으로 보내지 않아요 — 브라우저가 이 설정을 받아들이지 않으면 인식을 시작하지 않고 글자 입력으로 바꾸라고 알려요.
+- **내 기기 안 인식:** 브라우저가 기기 안에서 한국어를 알아들을 수 있는지는 실습실 음성 패널의 [기기 안 인식 되는지 확인]이나 [사이트 설정](https://songdocomputerpark-lang.github.io/settings/)의 [확인]을 **눌렀을 때만** 물어봐요. 그 기능이 없는 일부 크로미움 계열 브라우저는 물어보는 것만으로 탭이 오류로 닫혀서(PROGRESS 미해결 38번) 페이지를 열 때 저절로 묻지 않아요. 되는 브라우저면 "기기 안 인식" 선택지가 생기고, 그 방식은 음성을 밖으로 보내지 않아요 — 브라우저가 이 설정을 받아들이지 않으면 인식을 시작하지 않고 글자 입력으로 바꾸라고 알려요.
 - **서버 인식:** 교사가 그 브라우저에서 `/settings/`의 "서버 음성 인식 허용"을 켤 때만 선택지가 생겨요(음성이 브라우저 회사 서버로 가요). 14세 미만 학생 수업에서는 켜지 않아요. [이 컴퓨터에서 내 기록 지우기]를 누르면 다시 꺼져요.
 
 ## 4-3. 블록 모드에 블록 더하기(P3-06)
@@ -823,7 +823,7 @@ gh run view <실행 번호> --log-failed       # 실패한 단계의 기록만 �
 
 **실사이트 확인**
 
-- 사이트 첫 화면: https://songdocomputerpark-lang.github.io/ai-physical-computing/
+- 사이트 첫 화면: https://songdocomputerpark-lang.github.io/
 - 새로 올린 쪽을 브라우저로 열어요. 응답만 보려면 `curl -sI <주소>`(Windows PowerShell은 `curl.exe -sI <주소>`)의 첫 줄이 `HTTP/1.1 200 OK`인지 봐요. 없는 주소는 `404`예요.
 - 바닥글의 "버전"이 CHANGELOG.md의 판과 같은지 봐요(10절).
 - GitHub Pages는 페이지마다 `Cache-Control: max-age=600`을 보내요(2026-09-26 실사이트 확인). 배포가 끝나면 전송망(CDN) 캐시는 비워져 처음 여는 사람은 바로 새 판을 보지만, 그 브라우저에서 이미 본 쪽(예: `/learn/` 목록)은 받은 때부터 최대 10분 동안 옛 모습이 보일 수 있어요 — 새로고침(<kbd>F5</kbd>)을 해요(1-9 3번, 시나리오 E 측정).
@@ -938,7 +938,7 @@ gh run view <실행 번호> --log-failed       # 실패한 단계의 기록만 �
 …
 ```
 
-- 차시 md에서는 주소를 사이트 뿌리부터(`/learn/u2/2-1-1/`, `/images/…`) 적으면 차시 페이지가 앞부분(`/ai-physical-computing`)을 붙여 줘요(1-4). 위의 "앞부분이 빠졌어요"는 주로 `.astro` 파일에서 `withBase()`를 빼먹었을 때 나요.
+- 차시 md에서는 주소를 사이트 뿌리부터(`/learn/u2/2-1-1/`, `/images/…`) 적어요 — 하위 경로로 빌드하면 차시 페이지가 그 앞부분(base)을 붙여 줘요(1-4). 위 보기는 공개 사이트가 `/ai-physical-computing/`에 있던 때(판 1.9.4까지)의 메시지예요. 판 1.10.0부터 공개 사이트는 사이트 뿌리라(DECISIONS C247) "앞부분이 빠졌어요"는 하위 경로로 빌드했을 때(`APC_BASE=/이름`)만 나와요 — 주로 `.astro` 파일에서 `withBase()`를 빼먹었을 때예요.
 - 실습실 주소의 `?example=` 값이 없는 파일이면 `실습실 주소의 ?example= 값이 examples/ 아래에 없는 파일이에요. 그대로 두면 실습실이 조용히 첫 예제를 열어요 — 파일 경로를 고쳐요.`가 나와요. 예제 파일을 영상처리·ESP32 가운데 다른 실습실로 열면 `example-wrong-lab`이에요(4-6).
 - 내 컴퓨터에서: `npm run build` 뒤 `npm run check:links`.
 
@@ -1141,7 +1141,15 @@ Result (3 files):
 
 ## 9. 도메인 연결(사용자 도메인)
 
-지금 주소는 GitHub가 주는 `https://songdocomputerpark-lang.github.io/ai-physical-computing/`이에요(DECISIONS C7). 학교나 개인이 가진 도메인(예: `lab.우리학교.kr`)으로 바꾸려면 아래 차례를 따라요. GitHub 공식 문서("Managing a custom domain for your GitHub Pages site", "Verifying your custom domain for GitHub Pages", 2026-09-26 확인)를 기준으로 썼어요.
+지금 주소는 GitHub가 주는 `https://songdocomputerpark-lang.github.io/`이에요(판 1.10.0부터 — DECISIONS C247, 그 전은 C7의 `…github.io/ai-physical-computing/`). 학교나 개인이 가진 도메인(예: `lab.우리학교.kr`)으로 바꾸려면 아래 차례를 따라요. GitHub 공식 문서("Managing a custom domain for your GitHub Pages site", "Verifying your custom domain for GitHub Pages", 2026-09-26 확인)를 기준으로 썼어요.
+
+### 9-0. 지금 주소가 짧은 까닭과 지켜야 할 것(판 1.10.0 — C247)
+
+- 저장소 이름이 계정 이름 + `.github.io`(`songdocomputerpark-lang.github.io`)라서 GitHub Pages의 **사용자 사이트**가 돼요. 사용자 사이트는 하위 경로 없이 도메인 뿌리에 올라가요. **저장소 이름을 바꾸면 주소가 다시 바뀌니** 바꾸지 않아요.
+- **옛 주소(`…github.io/ai-physical-computing/…`)도 계속 열려요.** 교과서·교안 PDF·QR 코드·즐겨찾기에 남은 옛 주소는 저장소 안에 없는 경로라 사이트의 404 쪽이 뜨고, 그 쪽 `<head>`의 짧은 스크립트가 `/ai-physical-computing`을 떼어 같은 쪽의 새 주소로 곧바로 넘겨요(`src/pages/404.astro`, 값은 `src/config/site.ts`의 `legacyBase`). 옛 주소에 등록돼 있던 서비스 워커는 빌드가 `dist/ai-physical-computing/sw.js`에 두는 정리용 워커가 거둬요(`scripts/build-sw.mjs`). 이 둘은 지우지 않아요.
+- **같은 계정의 다른 사이트:** 다른 저장소의 GitHub Pages 사이트(예: `…github.io/songdo-ox-quiz/`)는 그대로 그 주소에서 열려요. 이 사이트의 서비스 워커는 범위가 `/`라서 그 사이트들도 범위 안이지만, 빌드 결과 맨 위 이름(`_astro`·`learn`·`labs` …)으로 시작하는 주소만 다뤄요(`src/sw/sw.js` 머리말). 그래서 **다른 저장소 이름을 이 사이트의 맨 위 폴더 이름(`learn`·`labs`·`start`·`help`·`book` 등)과 같게 만들지 않아요** — 같으면 그 주소에서 이 사이트와 다른 사이트가 겹쳐요.
+- **옛 저장소 이름(`ai-physical-computing`)으로 새 저장소를 만들지 않아요.** GitHub는 옛 저장소 주소(`github.com/…/ai-physical-computing`)를 새 이름으로 넘겨 주는데, 같은 이름의 저장소가 생기면 넘겨 주기가 끊겨요(고지 파일·릴리스·교안에 옛 저장소 주소가 남아 있어요). 그 이름으로 GitHub Pages가 켜진 저장소가 생기면 옛 사이트 주소도 그 저장소가 가져가요.
+- 학생 기록(브라우저 저장)·카메라 허락은 출처(`https://songdocomputerpark-lang.github.io`)마다 저장돼요. 1.10.0은 출처가 같아서 그대로 남았어요. 진도 기록 안에 적힌 쪽 주소(옛 하위 경로가 붙은 주소)는 `src/lib/progress.ts`가 읽을 때 새 주소로 바꿔요 — 홈 "이어서 하기"가 지금 사이트의 실습실 목록과 맞춰 보기 때문이에요. 아래 사용자 도메인은 출처가 바뀌니 9-1을 꼭 읽어요.
 
 ### 9-1. 먼저 알아 둘 것
 
@@ -1166,7 +1174,7 @@ Result (3 files):
 
 | 파일 | 바꿀 것 |
 |---|---|
-| `src/config/site.ts` | `origin`을 `https://새도메인`으로, `PUBLIC_BASE`를 `''`(빈 글자 — 사이트 뿌리)로. 링크·그림 주소·대표 주소·서비스 워커·예비본 주소가 모두 따라가요(astro.config.mjs의 `site`·`base`도 이 값을 읽어요) |
+| `src/config/site.ts` | `origin`을 `https://새도메인`으로(`PUBLIC_BASE`는 판 1.10.0부터 이미 `''` — 사이트 뿌리, C247). 옛 주소 넘기기(`legacyBase`)는 github.io 안의 경로라 새 도메인에서는 쓰이지 않아요. 링크·그림 주소·대표 주소·서비스 워커·예비본 주소가 모두 따라가요(astro.config.mjs의 `site`·`base`도 이 값을 읽어요) |
 | `package.json` `homepage` | 새 주소 |
 | `LICENSE`, `LICENSE-CONTENT.md` | 적힌 사이트 주소 |
 | `.github/ISSUE_TEMPLATE/*.yml` | 양식 안의 사이트 주소(`config.yml`의 링크는 브라우저 테스트가 사이트 주소로 시작하는지 봐요) |
@@ -1178,7 +1186,7 @@ Result (3 files):
 | `scripts/release/release-notes.mjs` | `SITE_URL`(오프라인판 릴리스 설명에 들어가는 주소) |
 | 주소를 글자로 적은 검사(예: `tests/unit/site.test.ts`) | 새 값 |
 
-- 빠진 곳 찾기: `git grep -n "songdocomputerpark-lang.github.io"`(도메인 — 2026-09-30 기준 36개 파일, `tests/` 밖 26개)와 `git grep -n "[/]ai-physical-computing"`(하위 경로 — 앞의 `[/]`는 Git Bash가 `/`로 시작하는 글자를 Windows 경로로 바꾸지 않게 하려는 것). `src/`의 주석(예: `src/lib/url.ts`의 보기)과 기록 문서(`PROGRESS.md`·`docs/`)는 화면·동작과 상관없어 나중에 고쳐도 돼요. 하위 경로를 글자로 적은 검사가 `tests/` 아래에 45개 파일(2026-09-30 기준) 있어서, 도메인 바꾸기는 개발자와 함께 `npm test`·`npm run test:e2e`가 모두 통과할 때까지 고쳐요. 카메라 허락 안내 그림(`src/components/start/CameraPermissionFigures.astro`)의 주소창 글자도 바꿔요. 저장소 주소(`github.com/songdocomputerpark-lang/ai-physical-computing`)는 바뀌지 않으니 그대로 둬요.
+- 빠진 곳 찾기: `git grep -n "songdocomputerpark-lang.github.io"`(도메인 — 2026-09-30 기준 36개 파일, `tests/` 밖 26개)와 `git grep -n "[/]ai-physical-computing"`(하위 경로 — 앞의 `[/]`는 Git Bash가 `/`로 시작하는 글자를 Windows 경로로 바꾸지 않게 하려는 것). `src/`의 주석(예: `src/lib/url.ts`의 보기)과 기록 문서(`PROGRESS.md`·`docs/`)는 화면·동작과 상관없어 나중에 고쳐도 돼요. 하위 경로를 글자로 적은 검사가 `tests/` 아래에 45개 파일(2026-09-30 기준) 있어서, 도메인 바꾸기는 개발자와 함께 `npm test`·`npm run test:e2e`가 모두 통과할 때까지 고쳐요. 카메라 허락 안내 그림(`src/components/start/CameraPermissionFigures.astro`)의 주소창 글자도 바꿔요. 저장소 주소(`github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io`)는 바뀌지 않으니 그대로 둬요.
 - 확인: `npm test` → `npm run build` → `npm run check:links`(사이트 뿌리로 바뀐 주소를 따라가요) → `npm run test:e2e -- --workers=2` → push → 새 주소의 첫 화면·차시·실습실(카메라 허락 창이 뜨는지)을 봐요.
 - 오프라인판은 따로 사이트 뿌리로 빌드하므로(12절) 도메인과 상관없어요.
 - **되돌리기:** Settings → Pages에서 Custom domain을 지우고(Remove) `site.ts` 등을 되돌려 push해요.
@@ -1231,7 +1239,7 @@ Result (3 files):
 | 10 | GitHub Pages 한도 | 사이트 크기 1GB·월 대역폭 100GB(소프트 한도 — PLAN §5.1). 빌드한 `dist/` 크기(2026-09-26 약 104MB)와 GitHub에서 온 알림 메일 | 크기가 크게 늘면 PLAN §11 위험 6 대응 |
 | 11 | 운영자 할 일·미해결 | PROGRESS.md의 "운영자 할 일"·"미해결 결정·확인 사항" 표 | 끝난 것을 끝남으로 |
 | 12 | 판 올리고 기록 | CHANGELOG의 "다음 판"에 쌓인 것 | 10절(판을 올렸으면 12절 오프라인판도 다시) |
-| 13 | 성능 | `npm run perf:measure`(다른 검사 없이 혼자 — 약 30분) — 학습 페이지가 DevTools "3G"(느린 3G)에서 3초 안에 그려지는지(FCP), 실습실 밖 쪽이 무거운 라이브러리(Pyodide·MediaPipe·Blockly·MQTT.js·CodeMirror·esptool-js)를 받지 않는지, 통신 모듈이 쓸 때만 받아지는지. 회선 전체(파이썬 워커까지)를 3G로 느리게 한 시나리오 A(홈 → 첫 에지)도 재서 기록해요(5분을 넘으면 PLAN §11 위험 31 — 판정이 아니라 기록, 결정 C48). 그 결과 줄 끝의 "예비본 판정"(서비스 워커가 바꿈·예비본부터·화면 살핌·실습실 문서 열린 수)도 적어요 — 느린 회선에서 jsDelivr 대신 이 사이트 예비본으로 바뀌었으면 무엇이 바꿨는지 보여요(미해결 215·결정 C91, 2026-10-07 측정은 바꿈 0건). 실사이트는 `PW_BASE_URL=https://songdocomputerpark-lang.github.io/ai-physical-computing/ npm run perf:measure` | 기준·까닭은 DECISIONS C15·C16, 규칙 `scripts/perf-rules.mjs` |
+| 13 | 성능 | `npm run perf:measure`(다른 검사 없이 혼자 — 약 30분) — 학습 페이지가 DevTools "3G"(느린 3G)에서 3초 안에 그려지는지(FCP), 실습실 밖 쪽이 무거운 라이브러리(Pyodide·MediaPipe·Blockly·MQTT.js·CodeMirror·esptool-js)를 받지 않는지, 통신 모듈이 쓸 때만 받아지는지. 회선 전체(파이썬 워커까지)를 3G로 느리게 한 시나리오 A(홈 → 첫 에지)도 재서 기록해요(5분을 넘으면 PLAN §11 위험 31 — 판정이 아니라 기록, 결정 C48). 그 결과 줄 끝의 "예비본 판정"(서비스 워커가 바꿈·예비본부터·화면 살핌·실습실 문서 열린 수)도 적어요 — 느린 회선에서 jsDelivr 대신 이 사이트 예비본으로 바뀌었으면 무엇이 바꿨는지 보여요(미해결 215·결정 C91, 2026-10-07 측정은 바꿈 0건). 실사이트는 `PW_BASE_URL=https://songdocomputerpark-lang.github.io/ npm run perf:measure` | 기준·까닭은 DECISIONS C15·C16, 규칙 `scripts/perf-rules.mjs` |
 | 14 | 접근성 | `npm run test:a11y`(axe 모든 쪽 + 누른 뒤 화면 + 키보드·확대·움직임 줄이기, 두 화면 크기 — 약 15분). 심각(critical·serious) 0이어야 해요. 도구 오판은 규칙을 끄지 않고 `tests/e2e/a11y.spec.ts`의 `KNOWN_FALSE_POSITIVES`에 까닭과 함께 | 새 칸은 `data-scroll-focus`(가로로 넘칠 수 있는 표·코드 칸 — `.prose` 밖의 `<pre>` 포함, 기록 칸은 빼요 — 에는 휴대폰에서 "옆으로 더 있어요" 그늘을 그리는 `data-scroll-shade`도 — `src/components/common/scroll-focus.ts`, 빠진 `<pre>`는 `tests/unit/scroll-shade.test.ts`가 찾아요, 차시 마크다운의 표·코드 칸은 저절로), 역할 없는 칸에 aria-label 금지(DECISIONS C18·C19) |
 
 ## 12. 오프라인 배포판

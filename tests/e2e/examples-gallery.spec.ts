@@ -13,7 +13,7 @@
  * 다른 검사(예제 스모크)까지 흔들린다. 대신 **지금 저장소에 있는 .py 목록을 읽어 카드 목록과 통째로 견준다**. 새 예제를 더한 사람이
  * 갤러리 코드를 고치지 않아 카드가 빠지면 이 대조에서 바로 걸린다(실제로 임시 파일을 넣어 카드가 생기는 것은 P4-11에서 손으로 확인했다).
  *
- * 돌리는 법(병렬 제작): PW_BASE_URL=http://localhost:4706/ai-physical-computing/ npx playwright test tests/e2e/examples-gallery.spec.ts --project=desktop
+ * 돌리는 법(병렬 제작): PW_BASE_URL=http://localhost:4706/ npx playwright test tests/e2e/examples-gallery.spec.ts --project=desktop
  */
 import fs from 'node:fs';
 import path from 'node:path';

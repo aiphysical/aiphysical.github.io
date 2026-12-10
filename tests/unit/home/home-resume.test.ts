@@ -4,9 +4,9 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { applyMapProgress, applyResume, installHomeProgress, lessonHrefFromId } from '../../../src/components/home/home-resume.ts';
 import { emptyProgress, markSeen, rememberLab, setDone, type ProgressState } from '../../../src/lib/progress.ts';
 
-const BASE = '/ai-physical-computing/learn/';
+const BASE = '/learn/';
 const IDS = ['u1/1-1-1', 'u1/1-1-2', 'u1/1-1-3'];
-const LAB = '/ai-physical-computing/labs/vision/';
+const LAB = '/labs/vision/';
 /** 홈 단원 카드의 처음 모습 주소: 단원 목록 쪽(판 1.6.0) */
 const UNIT_HREF = `${BASE}u1/`;
 /** 쪽에 실리는 "지금 있는 차시·실습실" 목록(HomeResume.astro)과 같은 모양. 2단원 차시 둘이 더 있다. */
@@ -19,7 +19,7 @@ const INDEX: { lessons: readonly IndexRow[]; labs: readonly string[] } = {
     ['u2/2-1-1', '2-1-1', '영상 처리 기초'],
     ['u2/2-1-2', '2-1-2', 'LED 켜기'],
   ],
-  labs: [LAB, '/ai-physical-computing/labs/esp32/'],
+  labs: [LAB, '/labs/esp32/'],
 };
 
 function mount(withIndex = true, index: { lessons: readonly IndexRow[]; labs: readonly string[] } = INDEX): void {
@@ -245,7 +245,7 @@ describe('이어서 하기 띠', () => {
       ...emptyProgress(),
       seen: ['u1/9-9-9'],
       last: { id: 'u1/9-9-9', href: `${BASE}u1/9-9-9/`, label: '9-9-9', title: '없는 차시', at: 1 },
-      lastLab: { path: '/ai-physical-computing/labs/nonexistent/', title: '없는 실습실', at: 2 },
+      lastLab: { path: '/labs/nonexistent/', title: '없는 실습실', at: 2 },
     });
 
     it('두 칸 모두 숨기고 띠도 보이지 않는다', () => {
@@ -263,7 +263,7 @@ describe('이어서 하기 띠', () => {
     });
 
     it('실습실 주소는 끝의 / 유무와 상관없이 맞춰 본다', () => {
-      applyResume(document, { ...emptyProgress(), lastLab: { path: '/ai-physical-computing/labs/vision', title: '영상 처리 실습실', at: 2 } });
+      applyResume(document, { ...emptyProgress(), lastLab: { path: '/labs/vision', title: '영상 처리 실습실', at: 2 } });
       expect(q('[data-resume-lab]').hasAttribute('hidden')).toBe(false);
     });
 
@@ -366,7 +366,7 @@ describe('표지의 첫 번째 큰 단추', () => {
 // 판 1.6.0(C173): "다음에 볼 차시"는 늘 따라 하기 쪽(/learn/)으로 간다 — 짝 교과서 쪽(차시 목록 JSON의 네 번째 칸)이 있어도.
 // 교과서 쪽으로 돌려보내는 것은 지난번에 연 곳이 바로 그 교과서 쪽이었을 때뿐이다(걷기 조사: 학생이 글만 있는 쪽에 떨어져 실습이 없다고 느꼈다).
 describe('짝 교과서 쪽이 있는 차시', () => {
-  const BOOK_212 = '/ai-physical-computing/book/2-1-2/';
+  const BOOK_212 = '/book/2-1-2/';
   const withBook = (): void =>
     mount(true, {
       ...INDEX,
@@ -527,7 +527,7 @@ describe('installHomeProgress(저장소와 이벤트)', () => {
       setDone('u1/1-1-1', true);
       expect(q('[data-progress-count]').textContent).toBe('3차시 중 1차시를 다 했어요');
 
-      rememberLab({ path: '/ai-physical-computing/labs/esp32/', title: 'ESP32 실습실' });
+      rememberLab({ path: '/labs/esp32/', title: 'ESP32 실습실' });
       expect(q('[data-home-resume]').hasAttribute('hidden')).toBe(false);
       expect(q('[data-resume-lab]').hasAttribute('hidden')).toBe(false);
       // 끝낸 차시를 마지막으로 보았으니 동작 글은 "다시 보기"다(1-1-2가 남아 있어 다음 칸도 나온다)
@@ -543,7 +543,7 @@ describe('installHomeProgress(저장소와 이벤트)', () => {
 
 describe('lessonHrefFromId', () => {
   it('id("u1/1-2-1")를 /learn/ 주소 뒤에 이어 차시 주소를 만든다(끝의 /는 한 번만)', () => {
-    expect(lessonHrefFromId('/ai-physical-computing/learn/', 'u1/1-2-1')).toBe('/ai-physical-computing/learn/u1/1-2-1/');
-    expect(lessonHrefFromId('/ai-physical-computing/learn', 'u2/2-1-r')).toBe('/ai-physical-computing/learn/u2/2-1-r/');
+    expect(lessonHrefFromId('/learn/', 'u1/1-2-1')).toBe('/learn/u1/1-2-1/');
+    expect(lessonHrefFromId('/learn', 'u2/2-1-r')).toBe('/learn/u2/2-1-r/');
   });
 });

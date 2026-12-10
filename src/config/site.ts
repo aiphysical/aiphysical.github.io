@@ -7,8 +7,8 @@
  * 타입 표기만 지우면 그대로 도는 문법만 쓴다(enum·namespace 금지, JSON은 `with { type: 'json' }`로 불러오기).
  *
  * 빌드 환경 변수(Phase 6 병렬 제작 준비, 2026-09-26) — **값은 이 파일에서만 읽는다**(`resolveBuildSettings`).
- * - `APC_BASE`: 이번 빌드의 사이트 하위 경로. 없으면 공개 사이트와 같은 `/ai-physical-computing`,
- *   `/`이면 사이트 뿌리(오프라인 배포판 — PLAN §5.6, `npm run build:offline`).
+ * - `APC_BASE`: 이번 빌드의 사이트 하위 경로. 없으면 공개 사이트와 같은 사이트 뿌리(판 1.10.0부터 — DECISIONS C247),
+ *   `/`이면 사이트 뿌리(오프라인 배포판 — PLAN §5.6, `npm run build:offline`), `/이름`이면 그 하위 경로(예: 하위 경로 시험).
  * - `APC_OUT_DIR`: 빌드 결과 폴더(저장소 뿌리 기준). 없으면 `dist`. Astro는 빌드 전에 이 폴더를 **비우므로**
  *   `dist`, `dist-이름`(예: `dist-offline`), `.cache/` 아래(예: `.cache/offline/site`)만 받는다.
  * 브라우저에는 환경 변수가 없어서, astro.config.mjs가 이번 빌드의 base를 `vite.define`으로 번들에 글자로 새겨 넣는다(`__APC_BASE__`).
@@ -34,14 +34,28 @@ declare const __APC_BASE__: string | undefined;
  */
 declare const __APC_VERSION__: string | undefined;
 
-/** 공개 저장소 주소(아래 저장소 링크·이슈·라이선스 파일 주소가 이 값으로 만들어진다) */
-const repositoryUrl = 'https://github.com/songdocomputerpark-lang/ai-physical-computing';
+/**
+ * 공개 저장소 주소(아래 저장소 링크·이슈·라이선스 파일 주소가 이 값으로 만들어진다).
+ * 판 1.10.0(DECISIONS C247)에 저장소 이름을 ai-physical-computing에서 계정의 사용자 사이트 이름으로 바꿨다.
+ * 옛 저장소 주소(github.com/…/ai-physical-computing)는 GitHub가 새 이름으로 넘겨 준다 — 그래서 같은 계정에 그 이름으로 새 저장소를 만들면 안 된다.
+ */
+const repositoryUrl = 'https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io';
 
 /**
- * 공개 사이트(GitHub Pages 프로젝트 사이트)의 하위 경로(DECISIONS C7). 끝에 /를 붙이지 않는다.
- * 사용자 도메인을 연결하면 여기를 ''로 바꾼다. 검색 엔진 대표 주소·공유 미리보기의 전체 주소는 늘 이 경로를 쓴다(`absoluteUrl`).
+ * 공개 사이트의 하위 경로(DECISIONS C7·C247). 끝에 /를 붙이지 않는다(사이트 뿌리면 '').
+ * 판 1.10.0부터 저장소가 GitHub Pages **사용자 사이트**(이름 `songdocomputerpark-lang.github.io`)라서 사이트가 도메인 뿌리에 있다
+ * — 주소 https://songdocomputerpark-lang.github.io/ . 검색 엔진 대표 주소·공유 미리보기의 전체 주소는 늘 이 경로를 쓴다(`absoluteUrl`).
+ * 글자 그대로 타입이 좁혀지지 않게 string으로 적는다(하위 경로로 바꾸는 경우도 같은 코드로 처리하기 위해서다).
  */
-const PUBLIC_BASE = '/ai-physical-computing';
+const PUBLIC_BASE: string = '';
+
+/**
+ * 판 1.9.4까지 공개 사이트가 있던 하위 경로(GitHub Pages 프로젝트 사이트 시절 — DECISIONS C7). 끝에 / 없음.
+ * 옛 주소(…github.io/ai-physical-computing/…)로 들어오면 404 쪽이 이 경로를 떼어 새 주소로 곧바로 넘기고(src/pages/404.astro),
+ * 그 주소에 남아 있던 옛 서비스 워커는 빌드가 그 자리에 만드는 정리용 워커가 거둔다(scripts/build-sw.mjs — C247).
+ * 교과서·교안·QR 코드에 인쇄된 옛 주소가 계속 열리게 하는 값이라 지우지 않는다.
+ */
+const LEGACY_BASE: string = '/ai-physical-computing';
 
 /** 빌드 결과 폴더 기본값(Astro outDir 기본값, 배포 워크플로의 withastro/action이 올리는 폴더와 같다) */
 export const DEFAULT_OUT_DIR = 'dist';
@@ -199,16 +213,18 @@ export const siteConfig = {
    * 다른 쪽(부품 사전·키트 장치 도감)은 한 줄 출처라 partsProvider 그대로 쓴다.
    */
   partsProviderWithRole: '고릴라셀(브릭셀, 실습 키트 제조사)',
-  /** GitHub Pages 도메인(DECISIONS C7) */
+  /** GitHub Pages 도메인(DECISIONS C7·C247) — 판 1.10.0부터 사이트가 이 도메인의 뿌리에 있다 */
   origin: 'https://songdocomputerpark-lang.github.io',
   /**
    * 이번 빌드의 사이트 하위 경로. 끝에 /를 붙이지 않는다(사이트 뿌리면 '').
-   * 보통은 공개 사이트와 같은 `/ai-physical-computing`(DECISIONS C7)이고, 환경 변수 APC_BASE로 바꾼다(위 머리말).
+   * 보통은 공개 사이트와 같은 사이트 뿌리 ''(DECISIONS C247)이고, 환경 변수 APC_BASE로 바꾼다(위 머리말).
    * 페이지 안 링크에는 끝에 /가 붙는 import.meta.env.BASE_URL이나 src/lib/url.ts의 withBase()를 쓴다(astro.config.mjs의 trailingSlash 참고).
    */
   base: currentBase(),
-  /** 공개 사이트의 하위 경로(끝에 / 없음). 전체 주소(대표 주소·공유 미리보기)는 빌드 base와 상관없이 이 경로다. */
+  /** 공개 사이트의 하위 경로(끝에 / 없음, 사이트 뿌리면 ''). 전체 주소(대표 주소·공유 미리보기)는 빌드 base와 상관없이 이 경로다. */
   publicBase: PUBLIC_BASE,
+  /** 판 1.9.4까지 공개 사이트가 있던 옛 하위 경로(끝에 / 없음) — 옛 링크를 새 주소로 넘기는 데만 쓴다(위 LEGACY_BASE, C247). */
+  legacyBase: LEGACY_BASE,
   /** 공개 저장소 */
   repositoryUrl,
   /** 문제 알리기·질문(GitHub Issues). 바닥글과 기여·문의 페이지가 쓴다. */

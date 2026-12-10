@@ -123,8 +123,8 @@ describe('회로 그림 HTML(circuitFigureHtml)', () => {
   });
 
   it('src를 받아 base를 붙인 주소로 그릴 수 있고, 글자는 HTML 글자 참조로 안전하게 넣는다', () => {
-    const html = circuitFigureHtml({ ...figure, alt: 'A & "B" <c>', caption: '1 < 2 & 3' }, '고정', '/ai-physical-computing/x.webp');
-    expect(html).toContain('src="/ai-physical-computing/x.webp"');
+    const html = circuitFigureHtml({ ...figure, alt: 'A & "B" <c>', caption: '1 < 2 & 3' }, '고정', '/x.webp');
+    expect(html).toContain('src="/x.webp"');
     expect(html).toContain('alt="A &amp; &quot;B&quot; &lt;c&gt;"');
     expect(html).toContain('1 &lt; 2 &amp; 3');
     expect(html).not.toContain('<c>');
@@ -163,8 +163,8 @@ describe('::회로[번호] 지시자(remark → 자리 표시 → 그림)', () =
     const html = plan.sections[0]!.parts.map((part) => (part.type === 'html' ? part.html : '')).join('');
     expect(html).not.toContain('book-circuit-slot');
     expect(html).toContain('<figure class="book-circuit" data-circuit="2-1-2-1"');
-    expect(html).toContain('src="/ai-physical-computing/images/circuits/third-party/kit-vendor/2-1-2-1.webp"');
-    expect(html).toContain('href="/ai-physical-computing/images/circuits/third-party/kit-vendor/2-1-2-1.webp"');
+    expect(html).toContain('src="/images/circuits/third-party/kit-vendor/2-1-2-1.webp"');
+    expect(html).toContain('href="/images/circuits/third-party/kit-vendor/2-1-2-1.webp"');
     expect(html.match(/class="figure-zoom"/gu)).toHaveLength(1);
     expect(html.match(/loading="lazy"/gu)).toHaveLength(1);
     expect(plan.warnings).toEqual([]);

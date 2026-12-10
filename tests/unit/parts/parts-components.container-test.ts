@@ -17,11 +17,11 @@ describe('부품 사전 컴포넌트(Container API)', () => {
   it('PartCard: id·사진(alt·크기·lazy)·이름·영어 이름(lang)·연결 방식·교과서 키트 표시·가상 보드 링크·안내', async () => {
     const container = await AstroContainer.create();
     const lcd = allParts.find((part) => part.id === 'dis-001-i2c-1602-lcd')!;
-    const html = await container.renderToString(PartCard, { props: { part: lcd, labHref: '/ai-physical-computing/labs/esp32/' } });
+    const html = await container.renderToString(PartCard, { props: { part: lcd, labHref: '/labs/esp32/' } });
     const size = partPhotoSize(lcd);
     expect(html).toContain('id="part-dis-001-i2c-1602-lcd"');
     expect(html).toContain('alt="문자 LCD 16×2(I2C) 사진"');
-    expect(html).toContain('src="/ai-physical-computing/images/parts/third-party/kit-vendor/dis-001-i2c-1602-lcd.webp"');
+    expect(html).toContain('src="/images/parts/third-party/kit-vendor/dis-001-i2c-1602-lcd.webp"');
     expect(html).toContain(`width="${size.width}"`);
     expect(html).toContain(`height="${size.height}"`);
     expect(html).toContain('loading="lazy"');
@@ -29,7 +29,7 @@ describe('부품 사전 컴포넌트(Container API)', () => {
     expect(html).toContain('I2C 1602 LCD (16x2)');
     expect(html).toContain('연결 방식');
     expect(html).toContain('교과서 키트 부품');
-    expect(html).toContain('href="/ai-physical-computing/labs/esp32/"');
+    expect(html).toContain('href="/labs/esp32/"');
     expect(html).toContain('aria-label="가상 보드에서 해 보기: 문자 LCD 16×2(I2C)"');
   }, 120_000);
 
@@ -37,12 +37,12 @@ describe('부품 사전 컴포넌트(Container API)', () => {
     const container = await AstroContainer.create();
     // 초음파 센서 세 카드(d-007~009)는 판 1.7.0부터 서로 어떻게 다른지 안내가 붙어서, 안내가 없는 부품은 고온 센서 기판으로 본다
     const plain = allParts.find((part) => part.id === 'a-001-high-temperature-sensor')!;
-    const html = await container.renderToString(PartCard, { props: { part: plain, labHref: '/ai-physical-computing/labs/esp32/' } });
+    const html = await container.renderToString(PartCard, { props: { part: plain, labHref: '/labs/esp32/' } });
     expect(html).not.toContain('교과서 키트 부품');
     expect(html).not.toContain('가상 보드에서 해 보기');
     expect(html).not.toContain('parts-card__note');
     const ultrasonic = allParts.find((part) => part.id === 'd-007-ultrasonic-sensor')!;
-    const noted = await container.renderToString(PartCard, { props: { part: ultrasonic, labHref: '/ai-physical-computing/labs/esp32/' } });
+    const noted = await container.renderToString(PartCard, { props: { part: ultrasonic, labHref: '/labs/esp32/' } });
     expect(noted).toContain('parts-card__note');
     expect(noted).toContain('세로로 긴 모양');
   }, 120_000);
@@ -51,9 +51,9 @@ describe('부품 사전 컴포넌트(Container API)', () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(PartPhotoStrip, { props: { parts: ['lcd-i2c', { part: 'servo', pin: 25 }, { type: 'touch_digital' }, 'ble'] } });
     expect(count(html, /<li class="[^"]*part-strip__item/gu)).toBe(3);
-    expect(html).toContain('href="/ai-physical-computing/start/parts/#part-dis-001-i2c-1602-lcd"');
-    expect(html).toContain('href="/ai-physical-computing/start/parts/#part-m-006-mg90s-servo"');
-    expect(html).toContain('href="/ai-physical-computing/start/parts/#part-d-022-touch-sensor"');
+    expect(html).toContain('href="/start/parts/#part-dis-001-i2c-1602-lcd"');
+    expect(html).toContain('href="/start/parts/#part-m-006-mg90s-servo"');
+    expect(html).toContain('href="/start/parts/#part-d-022-touch-sensor"');
     expect(html).toContain('role="group"');
     expect(html).toContain('부품 사진: 고릴라셀(브릭셀) 제공');
     // 이름 글자가 옆에 있으므로 사진 alt는 비어 있다
@@ -80,12 +80,12 @@ describe('부품 사전 컴포넌트(Container API)', () => {
     expect(count(body, /<img /gu)).toBe(photoCount);
     expect(count(body, /사진 없음/gu)).toBe(KIT_PARTS.length - photoCount);
     expect(html).toContain('alt="문자 LCD 16×2(I2C) 사진"');
-    expect(html).toContain('href="/ai-physical-computing/start/parts/#part-dis-001-i2c-1602-lcd"');
+    expect(html).toContain('href="/start/parts/#part-dis-001-i2c-1602-lcd"');
   }, 120_000);
 
   it('부품 사전 쪽: 제목·출처 줄·분류 칩 9개(#분류 링크)·카드 수·현재 위치·검색 색인 대상', async () => {
     const container = await AstroContainer.create();
-    const html = await container.renderToString(PartsPage, { request: new Request('http://localhost/ai-physical-computing/start/parts/') });
+    const html = await container.renderToString(PartsPage, { request: new Request('http://localhost/start/parts/') });
     expect(html).toContain('<title>부품 사전 | ');
     expect(count(html, /<h1[\s>]/gu)).toBe(1);
     expect(html).toContain('부품 사진: 고릴라셀(브릭셀) 제공, 허락받아 사용');
@@ -99,8 +99,8 @@ describe('부품 사전 컴포넌트(Container API)', () => {
     expect(html).toContain('aria-current="page"');
     expect(html).toContain('data-pagefind-body');
     // 같은 쪽 링크는 base가 붙지 않고, 사이트 안 링크는 base가 붙는다
-    expect(html).toContain('href="/ai-physical-computing/labs/esp32/"');
-    expect(html).toContain('href="/ai-physical-computing/start/board/#kit-parts"');
+    expect(html).toContain('href="/labs/esp32/"');
+    expect(html).toContain('href="/start/board/#kit-parts"');
     // Astro가 줄바꿈 공백을 지워 글이 붙지 않았는지(칩: 이름과 개수 사이 공백)
     const analogCount = allParts.filter((part) => part.category === 'analog-sensor').length;
     expect(html).toMatch(new RegExp(`아날로그 센서 <span class="parts-chips__count"[^>]*>${analogCount}개</span>`, 'u'));

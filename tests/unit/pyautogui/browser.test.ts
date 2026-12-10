@@ -35,8 +35,13 @@ describe('주소 살펴보기(허용 목록)', () => {
     // 개발 서버(localhost)와 같은 하위 경로, 그리고 하위 경로로 시작하는 상대 주소도 우리 사이트로 본다
     expect(classifyUrl(`http://localhost:4406${siteConfig.base}/learn/`).path).toBe('/learn/');
     expect(classifyUrl(`${siteConfig.base}/glossary/`).path).toBe('/glossary/');
-    // 하위 경로가 다르면 남의 주소다(같은 도메인이라도)
+    // 같은 도메인이라도 이 사이트가 아닌 곳(계정의 다른 GitHub Pages 저장소 /다른-프로젝트/)은 남의 주소다 — 사이트가 도메인 뿌리에 있어도(C247)
     expect(classifyUrl(`${siteConfig.origin}/다른-프로젝트/`).kind).toBe('outside');
+    expect(classifyUrl(`${siteConfig.origin}/songdo-ox-quiz/`).kind).toBe('outside');
+    expect(classifyUrl('/songdo-ox-quiz/').kind).toBe('outside');
+    expect(classifyUrl(`${siteConfig.origin}${siteConfig.base}/`)).toMatchObject({ kind: 'site', path: '/' });
+    expect(classifyUrl(`${siteConfig.origin}${siteConfig.base}`)).toMatchObject({ kind: 'site', path: '/' });
+    expect(classifyUrl(`${siteConfig.origin}${siteConfig.base}/learn/u1/1-1-1/?from=qr#main-content`)).toMatchObject({ kind: 'site', path: '/learn/u1/1-1-1/' });
     expect(classifyUrl('').kind).toBe('empty');
   });
 

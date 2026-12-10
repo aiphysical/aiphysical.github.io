@@ -36,7 +36,7 @@
 - 한 번 실행할 때 **100분 안에 끝나는 작업 묶음 여러 개**를 한다(묶음 하나는 30분 안팎). 묶음마다 빌드·테스트·커밋·push.
 - **오늘 밤 우선순위**
   1. Phase 1 전체: Astro 뼈대, 레이아웃·내비게이션·홈(큰 버튼 3개)·시작하기·용어사전 틀, `sources.yaml` → 출처 페이지 자동 생성(등록 안 된 외부 자료는 빌드 실패), GitHub Actions → Pages 배포
-  2. **첫 배포 성공 확인**: `curl -sSfL https://songdocomputerpark-lang.github.io/ai-physical-computing/`가 200인지 확인
+  2. **첫 배포 성공 확인**: `curl -sSfL https://songdocomputerpark-lang.github.io/`가 200인지 확인
   3. Phase 2 최소 버전: 에디터 + Pyodide 워커 + `cv2` 예제 1개 + `# @slider` 규약 → 이어서 PLAN.md 순서대로
 
 ## 3. 커밋·push·배포 규칙

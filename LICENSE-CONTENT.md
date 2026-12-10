@@ -32,7 +32,7 @@
 
 - 예: `examples/esp32/lib/third-party/`처럼 `third-party/` 폴더에 둔 파일, 원래 권리자가 따로 있는 그림, 글꼴(Pretendard, OFL-1.1), 검색 도구(Pagefind)가 만드는 파일
 - `sources.yaml`의 분류(`category`)로는 `operator`(운영자 자체 자료)와 `self`(사이트 자체 제작)가 아닌 항목이에요. 원 권리자 문구는 등록부와 출처 페이지에 그대로 적어요.
-- 전체 목록: [출처와 라이선스](https://songdocomputerpark-lang.github.io/ai-physical-computing/credits/) · [제3자 권리 표기 자료 목록](https://songdocomputerpark-lang.github.io/ai-physical-computing/credits/#credits-third-party)
+- 전체 목록: [출처와 라이선스](https://songdocomputerpark-lang.github.io/credits/) · [제3자 권리 표기 자료 목록](https://songdocomputerpark-lang.github.io/credits/#credits-third-party)
 
 ## 할 수 있는 일
 
@@ -48,14 +48,14 @@
 
 ## 출처 표시 예
 
-> 「AI 피지컬 컴퓨팅 오픈랩」, 박상진·김석전, https://songdocomputerpark-lang.github.io/ai-physical-computing/ , CC BY-NC-SA 4.0
+> 「AI 피지컬 컴퓨팅 오픈랩」, 박상진·김석전, https://songdocomputerpark-lang.github.io/ , CC BY-NC-SA 4.0
 
 고친 자료라면 끝에 "(원 자료를 고쳐 씀)"처럼 바꾼 사실을 덧붙여요.
 
 ## 알아 둘 점
 
 - 초상권·프라이버시권 같은 인격권은 이 라이선스로 허락되지 않아요(법적 전문 제2조 b항 1호). 이 사이트는 학생·일반인의 얼굴·이름·연락처를 공개하지 않아요.
-- 개인정보나 저작권 문제를 발견하면 [기여·문의](https://songdocomputerpark-lang.github.io/ai-physical-computing/contribute/) 페이지의 방법으로 알려 주세요. 개인정보 자체는 공개 이슈에 옮겨 적지 마세요.
+- 개인정보나 저작권 문제를 발견하면 [기여·문의](https://songdocomputerpark-lang.github.io/contribute/) 페이지의 방법으로 알려 주세요. 개인정보 자체는 공개 이슈에 옮겨 적지 마세요.
 
 ## English summary
 

@@ -1,5 +1,6 @@
 // 학습 진도(src/lib/progress.ts) 단위 테스트 — 가짜 저장 공간으로 검사한다(DOM 없는 Node 환경이라 이벤트는 가짜 document로 본다).
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { siteConfig } from '../../src/config/site.ts';
 import {
   PROGRESS_CHANGED_EVENT,
   PROGRESS_STORAGE_NAME,
@@ -20,6 +21,7 @@ import {
   type ProgressState,
 } from '../../src/lib/progress.ts';
 import { STORAGE_KEY_PREFIX, clearOurs, listOurKeys, storageKey, type KeyedStorageLike } from '../../src/lib/storage.ts';
+import { withBase } from '../../src/lib/url.ts';
 
 class MemoryStorage implements KeyedStorageLike {
   readonly values = new Map<string, string>();
@@ -57,8 +59,8 @@ class BrokenStorage implements KeyedStorageLike {
   }
 }
 
-const L1 = { id: 'u1/1-1-1', href: '/ai-physical-computing/learn/u1/1-1-1/', label: '1-1-1', title: '컴퓨터는 어떻게 사진을 볼까요' };
-const L2 = { id: 'u1/1-1-2', href: '/ai-physical-computing/learn/u1/1-1-2/', label: '1-1-2', title: '색을 숫자로 바꿔요' };
+const L1 = { id: 'u1/1-1-1', href: '/learn/u1/1-1-1/', label: '1-1-1', title: '컴퓨터는 어떻게 사진을 볼까요' };
+const L2 = { id: 'u1/1-1-2', href: '/learn/u1/1-1-2/', label: '1-1-2', title: '색을 숫자로 바꿔요' };
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -148,10 +150,35 @@ describe('sanitizeProgress', () => {
   });
 
   it('lastLab도 같은 규칙이다', () => {
-    const lab = { path: '/ai-physical-computing/labs/vision/', title: '영상 처리 실습실', at: 9 };
+    const lab = { path: '/labs/vision/', title: '영상 처리 실습실', at: 9 };
     expect(sanitizeProgress({ version: 1, lastLab: lab }).lastLab).toEqual(lab);
     expect(sanitizeProgress({ version: 1, lastLab: { ...lab, path: 'https://x.test/' } }).lastLab).toBeNull();
     expect(sanitizeProgress({ version: 1, lastLab: { ...lab, title: 3 } }).lastLab).toBeNull();
+  });
+
+  // 판 1.10.0(DECISIONS C247): 사이트를 도메인 뿌리로 옮겼다. 그 전에 적은 주소(옛 하위 경로가 붙은 주소)는 지금 사이트의 같은 쪽 주소로 읽어야
+  // 홈 "이어서 하기"가 실습실 목록·교과서 쪽 주소와 맞춰 본다(그대로 두면 돌아온 학생의 마지막 실습실 칸이 숨는다).
+  it.runIf(siteConfig.legacyBase !== siteConfig.base)('판 1.9.4까지 적은 옛 주소(…/ai-physical-computing/…)는 지금 사이트 주소로 바꿔 읽고, 쓸 때도 그렇게 적는다', () => {
+    const legacy = siteConfig.legacyBase;
+    const state = sanitizeProgress({
+      version: 1,
+      seen: ['u1/1-1-1'],
+      last: { ...L1, href: `${legacy}/learn/u1/1-1-1/`, at: 1 },
+      lastLab: { path: `${legacy}/labs/vision/`, title: '영상 처리 실습실', at: 2 },
+    });
+    expect(state.last).toEqual({ ...L1, href: withBase('learn/u1/1-1-1/'), at: 1 });
+    expect(state.lastLab).toEqual({ path: withBase('labs/vision/'), title: '영상 처리 실습실', at: 2 });
+    expect(sanitizeProgress({ version: 1, lastLab: { path: legacy, title: '홈', at: 3 } }).lastLab?.path).toBe(withBase(''));
+    // 옛 하위 경로로 시작할 뿐인 다른 이름·이미 새 주소인 값은 그대로 둔다
+    expect(sanitizeProgress({ version: 1, lastLab: { path: `${legacy}-notes/`, title: '다른 곳', at: 4 } }).lastLab?.path).toBe(`${legacy}-notes/`);
+    expect(sanitizeProgress({ version: 1, lastLab: { path: withBase('labs/esp32/'), title: 'ESP32 실습실', at: 5 } }).lastLab?.path).toBe(withBase('labs/esp32/'));
+    // 쓰는 함수도 같은 규칙이라 다음에 저장할 때 새 주소로 적힌다
+    const storage = new MemoryStorage();
+    storage.setItem(storageKey(PROGRESS_STORAGE_NAME), JSON.stringify({ version: 1, seen: [], done: [], last: null, lastLab: { path: `${legacy}/labs/vision/`, title: '영상 처리 실습실', at: 6 } }));
+    markSeen({ ...L2, href: `${legacy}/learn/u1/1-1-2/` }, storage, 7);
+    const saved = JSON.parse(storage.getItem(storageKey(PROGRESS_STORAGE_NAME)) ?? 'null') as ProgressState;
+    expect(saved.last?.href).toBe(withBase('learn/u1/1-1-2/'));
+    expect(saved.lastLab?.path).toBe(withBase('labs/vision/'));
   });
 });
 
@@ -253,8 +280,8 @@ describe('rememberLab', () => {
   it('마지막 실습실을 기억한다', () => {
     const storage = new MemoryStorage();
     markSeen(L1, storage, 1);
-    const state = rememberLab({ path: '/ai-physical-computing/labs/esp32/', title: 'ESP32 실습실' }, storage, 77);
-    expect(state.lastLab).toEqual({ path: '/ai-physical-computing/labs/esp32/', title: 'ESP32 실습실', at: 77 });
+    const state = rememberLab({ path: '/labs/esp32/', title: 'ESP32 실습실' }, storage, 77);
+    expect(state.lastLab).toEqual({ path: '/labs/esp32/', title: 'ESP32 실습실', at: 77 });
     expect(state.seen).toEqual(['u1/1-1-1']);
     expect(rememberLab({ path: 'https://x.test/', title: '밖' }, storage, 78).lastLab?.at).toBe(77);
   });
@@ -356,7 +383,7 @@ describe('이벤트', () => {
     const storage = new MemoryStorage();
     markSeen(L1, storage, 1);
     setDone('u1/1-1-1', true, storage);
-    rememberLab({ path: '/ai-physical-computing/labs/vision/', title: '영상 처리 실습실' }, storage, 2);
+    rememberLab({ path: '/labs/vision/', title: '영상 처리 실습실' }, storage, 2);
     clearProgress(storage);
     expect(events.map((event) => event.type)).toEqual(Array(4).fill(PROGRESS_CHANGED_EVENT));
     expect(PROGRESS_CHANGED_EVENT).toBe('apc:progress-changed');

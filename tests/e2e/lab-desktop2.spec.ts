@@ -5,6 +5,7 @@
 // P2-11의 기본 동작(커서·클릭·끌기·메모장·FAILSAFE)은 tests/e2e/lab-desktop.spec.ts가 본다.
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { labRoot, runCode, waitDone } from './helpers/lab.ts';
+import { withBase } from '../../src/lib/url.ts';
 import { collectRequests, openVisionLab } from './helpers/vision.ts';
 
 const DESKTOP = '[data-desktop]';
@@ -63,11 +64,11 @@ test.describe('가상 데스크톱 ②(가상 브라우저·미니게임·내 �
     await expect(desktop).not.toHaveAttribute('data-desktop-windows', /notepad/u);
 
     // ③ 우리 사이트 주소를 열면 진짜로 볼 수 있는 링크가 함께 나온다
-    expect(await run(page, 'import webbrowser\nwebbrowser.open("/ai-physical-computing/labs/vision/")\nprint("열었어요")')).toBe('ok');
+    expect(await run(page, `import webbrowser\nwebbrowser.open("${withBase('labs/vision/')}")\nprint("열었어요")`)).toBe('ok');
     await expect(desktop).toHaveAttribute('data-desktop-browser-kind', 'site');
     const link = page.locator('[data-desktop-browser-href]');
     await expect(link).toBeVisible();
-    await expect(link).toHaveAttribute('href', '/ai-physical-computing/labs/vision/');
+    await expect(link).toHaveAttribute('href', withBase('labs/vision/'));
 
     // ④ 진짜 인터넷에는 가지 않는다: 사이트 자신과 Pyodide CDN 말고는 요청이 없다
     const allowed = new Set([new URL(page.url()).origin, 'https://cdn.jsdelivr.net']);

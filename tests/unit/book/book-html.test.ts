@@ -62,7 +62,7 @@ describe('본문 나누기(planBookBody)', () => {
   it('그림 주소에 base를 붙이고 그림은 늦게 받는다', () => {
     const { plan } = planBookBody('<h2 id="a">1 가</h2>\n<p><img src="/images/lessons/2-1-2/x.webp" alt="어떤 그림 설명이에요"></p>');
     const html = plan.sections[0]!.parts.map((part) => (part.type === 'html' ? part.html : '')).join('');
-    expect(html).toContain('src="/ai-physical-computing/images/lessons/2-1-2/x.webp"');
+    expect(html).toContain('src="/images/lessons/2-1-2/x.webp"');
     expect(html).toContain('loading="lazy"');
     expect(html).toContain('class="figure-zoom"');
   });

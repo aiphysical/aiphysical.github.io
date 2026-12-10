@@ -26,9 +26,13 @@ afterEach(() => {
 
 describe('APC_BASE — 이번 빌드의 사이트 하위 경로', () => {
   it('비었으면 공개 사이트 경로, /이면 사이트 뿌리(\'\')', () => {
-    expect(parseBaseSetting(undefined)).toBe('/ai-physical-computing');
-    expect(parseBaseSetting('')).toBe('/ai-physical-computing');
-    expect(parseBaseSetting('  ')).toBe('/ai-physical-computing');
+    // 판 1.10.0부터 공개 사이트가 도메인 뿌리라 비었을 때와 /일 때가 같다(DECISIONS C247)
+    expect(siteConfig.publicBase).toBe('');
+    expect(parseBaseSetting(undefined)).toBe(siteConfig.publicBase);
+    expect(parseBaseSetting('')).toBe(siteConfig.publicBase);
+    expect(parseBaseSetting('  ')).toBe(siteConfig.publicBase);
+    // 판 1.9.4까지의 공개 사이트 하위 경로로도 빌드할 수 있다(하위 경로 시험 — tests/unit/url.test.ts)
+    expect(parseBaseSetting(siteConfig.legacyBase)).toBe('/ai-physical-computing');
     expect(parseBaseSetting('/')).toBe('');
     expect(parseBaseSetting('//')).toBe('');
   });
@@ -73,7 +77,7 @@ describe('APC_OUT_DIR — 빌드 결과 폴더', () => {
 
   it('resolveBuildSettings가 두 환경 변수를 함께 읽는다', () => {
     expect(BUILD_ENV_NAMES).toEqual({ base: 'APC_BASE', outDir: 'APC_OUT_DIR' });
-    expect(resolveBuildSettings({})).toEqual({ base: '/ai-physical-computing', outDir: 'dist' });
+    expect(resolveBuildSettings({})).toEqual({ base: '', outDir: 'dist' });
     expect(resolveBuildSettings({ APC_BASE: '/', APC_OUT_DIR: 'dist-offline' })).toEqual({ base: '', outDir: 'dist-offline' });
   });
 
@@ -94,9 +98,9 @@ describe('사이트 뿌리로 빌드할 때(APC_BASE=/ — 오프라인 배포�
     expect(url.withBase('credits/')).toBe('/credits/');
     expect(url.withBase('vendor/pyodide/314.0.7/')).toBe('/vendor/pyodide/314.0.7/');
     expect(url.stripBase('/labs/esp32/')).toBe('/labs/esp32/');
-    expect(url.absoluteUrl('credits/')).toBe('https://songdocomputerpark-lang.github.io/ai-physical-computing/credits/');
+    expect(url.absoluteUrl('credits/')).toBe('https://songdocomputerpark-lang.github.io/credits/');
     expect(url.absoluteUrl(url.stripBase('/learn/u1/1-1-1/'))).toBe(
-      'https://songdocomputerpark-lang.github.io/ai-physical-computing/learn/u1/1-1-1/',
+      'https://songdocomputerpark-lang.github.io/learn/u1/1-1-1/',
     );
   });
 });

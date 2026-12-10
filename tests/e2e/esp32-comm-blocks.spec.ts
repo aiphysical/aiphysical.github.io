@@ -10,7 +10,7 @@
 //  4. (통합 뒤) 도구 상자 "통신" 칸에서 블록을 끌어 놓으면 편집칸에 같은 코드가 생긴다 — kit.ts에 withCommCategory·
 //     installCommBlocks가 붙기 전에는 건너뛴다(.cache/phase4-requests/templates.md).
 //
-// 돌리는 법(구역 검증): PW_BASE_URL=http://localhost:4705/ai-physical-computing/ npx playwright test tests/e2e/esp32-comm-blocks.spec.ts --project=desktop
+// 돌리는 법(구역 검증): PW_BASE_URL=http://localhost:4705/ npx playwright test tests/e2e/esp32-comm-blocks.spec.ts --project=desktop
 //
 // 개발 서버로 돌릴 때 알아 둘 것: 다른 사람이 저장소 파일을 저장하면 Vite HMR이 페이지를 통째로 새로 고쳐 실습이 끊긴다
 // (보드가 '멈춤'이 되고 콘솔이 비워진다). 병렬 제작 중에 뜬금없이 실패하면 이것부터 의심한다 — 빌드본(astro preview)에는 없다.

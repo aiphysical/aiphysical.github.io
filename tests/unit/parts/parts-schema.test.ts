@@ -146,8 +146,8 @@ describe('순수 도우미', () => {
     expect(partForKitName(parts, 'LCD(2x16)')?.id).toBe('dis-001-i2c-1602-lcd');
     expect(partForKitName(parts, '없는 이름')).toBeUndefined();
     const lcd = parts[1]!;
-    expect(partPhotoSrc(lcd)).toBe('/ai-physical-computing/images/parts/third-party/kit-vendor/dis-001-i2c-1602-lcd.webp');
+    expect(partPhotoSrc(lcd)).toBe('/images/parts/third-party/kit-vendor/dis-001-i2c-1602-lcd.webp');
     expect(partPhotoAlt(lcd)).toBe('문자 LCD 사진');
-    expect(partCardHref(lcd)).toBe('/ai-physical-computing/start/parts/#part-dis-001-i2c-1602-lcd');
+    expect(partCardHref(lcd)).toBe('/start/parts/#part-dis-001-i2c-1602-lcd');
   });
 });

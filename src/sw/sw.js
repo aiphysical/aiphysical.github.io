@@ -26,11 +26,17 @@
  * 오프라인 배포판(PLAN §5.6, P6-07 — `scripts/build-sw.mjs --offline`이 설정에 `offline: true`를 넣는다. 온라인 사이트 설정에는 이 칸이 없다):
  * - Pyodide 파일은 늘 같은 사이트에서만 받는다(jsDelivr로 바꾸지 않는다 — 인터넷이 없는 교실에서 헛되이 기다리지 않게).
  * - 한 번도 안 열어 본 쪽을 서버 없이 열면 "인터넷 연결이 없어요" 대신 "이 컴퓨터의 작은 서버가 꺼져 있어요"를 보여 준다.
+ *
+ * 도메인 뿌리에 있는 공개 사이트(판 1.10.0 — DECISIONS C247, 설정에 `topLevel`이 있을 때만):
+ * - 범위가 /라서 같은 계정의 다른 GitHub Pages 프로젝트 사이트(/다른-저장소/…)도 이 서비스 워커의 범위·같은 출처다.
+ *   빌드 결과 폴더 바로 아래의 이름(topLevel — _astro·learn·labs·index.html …)으로 시작하는 주소만 다루고, 나머지는 건드리지 않는다.
  */
 
 const CONFIG = __APC_SW_CONFIG__;
 
-const BASE = CONFIG.base; // 예: /ai-physical-computing/
+const BASE = CONFIG.base; // 예: / (공개 사이트·오프라인 배포판), /하위-경로/ (하위 경로로 빌드했을 때)
+/** 이 사이트가 만든 맨 위 이름 — 사이트가 도메인 뿌리에 있을 때만 설정에 있다(위 머리말). 없으면 base 아래를 모두 다룬다. */
+const TOP_LEVEL = Array.isArray(CONFIG.topLevel) ? new Set(CONFIG.topLevel) : null;
 const CACHES = CONFIG.caches;
 const LIMITS = CONFIG.limits;
 const TIMING = CONFIG.timing;
@@ -644,6 +650,9 @@ function routeFor(url, request) {
     return null;
   }
   const rest = path.slice(BASE.length);
+  if (TOP_LEVEL && rest !== '' && !TOP_LEVEL.has(rest.split('/')[0])) {
+    return null; // 같은 출처의 다른 사이트(/다른-저장소/…)나 이 사이트에 없는 주소 — 건드리지 않는다(C247)
+  }
   if (rest.startsWith('_astro/')) {
     return 'assets';
   }

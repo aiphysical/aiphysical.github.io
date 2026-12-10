@@ -88,7 +88,7 @@ describe('표시 자리 → 링크 + 툴팁(applyGlossary)', () => {
     expect(html.match(/class="glossary-term__link"/gu)).toHaveLength(2);
     expect(html).not.toContain('<glossary-term');
     expect(html).toContain('다시 픽셀</p>');
-    expect(glossaryEntryHref('pixel')).toBe('/ai-physical-computing/glossary/#pixel');
+    expect(glossaryEntryHref('pixel')).toBe('/glossary/#pixel');
     expect(html).toContain(
       '<span class="glossary-term">' +
         `<a class="glossary-term__link" href="${glossaryEntryHref('pixel')}" aria-describedby="glossary-tip-test-pixel" data-glossary-entry="pixel"><b>픽셀</b></a>` +
@@ -228,7 +228,7 @@ describe('나오는 차시(collectLessonsByEntry)', () => {
       registry,
     );
     expect(result.byEntry.get('pixel')).toEqual([
-      { id: 'u1/1-2-1', href: '/ai-physical-computing/learn/u1/1-2-1/', label: '1-2-1 컴퓨터의 눈' },
+      { id: 'u1/1-2-1', href: '/learn/u1/1-2-1/', label: '1-2-1 컴퓨터의 눈' },
       { id: 'u2/2-1-1', href: lessonHref('u2/2-1-1'), label: '피지컬 컴퓨팅' },
     ]);
     expect(result.byEntry.get('frame')?.map((link) => link.id)).toEqual(['u2/2-1-1']);

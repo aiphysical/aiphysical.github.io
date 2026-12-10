@@ -14,7 +14,7 @@
 //  7. ESP32 실습실(가상 보드)에서 import bridge는 실물 MicroPython처럼 ModuleNotFoundError + 한국어 안내.
 //  8. (공유 파일 요청 1번이 반영된 뒤) import bridge만 쓴 예제도 [보내기] 패널이 저절로 열린다 — 반영 전에는 스스로 건너뛴다.
 //
-// 실행: PW_BASE_URL=http://localhost:4707/ai-physical-computing/ npx playwright test tests/e2e/scenario-f.spec.ts --project=desktop --output=<저장소 밖>
+// 실행: PW_BASE_URL=http://localhost:4707/ npx playwright test tests/e2e/scenario-f.spec.ts --project=desktop --output=<저장소 밖>
 import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';

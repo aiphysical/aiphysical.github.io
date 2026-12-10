@@ -12,6 +12,7 @@
  * - 진도는 HTML에 굽지 않고 브라우저에서만 그린다(서비스 워커·오프라인판에서도 같게).
  * - 실습실 라이브러리를 import하지 않는다(모든 차시 쪽에 실리는 작은 코드다). Node.js가 직접 읽을 수 있게 타입 표기만 지우면 도는 문법만 쓴다.
  */
+import { siteConfig } from '../config/site.ts';
 import { readJson, removeItem, writeJson, type StorageSource } from './storage.ts';
 
 /** 저장 이름(머리말 'ai-physical-computing:'은 storage.ts가 붙인다) */
@@ -24,7 +25,7 @@ export const PROGRESS_CHANGED_EVENT = 'apc:progress-changed';
 export interface LastLesson {
   /** 차시 id(콘텐츠 컬렉션 id, 예: u1/1-1-1) */
   id: string;
-  /** 차시 쪽 주소(base 포함, 예: /ai-physical-computing/learn/u1/1-1-1/) */
+  /** 차시 쪽 주소(base 포함, 예: /learn/u1/1-1-1/ — 판 1.9.4까지 적은 /ai-physical-computing/learn/u1/1-1-1/은 읽을 때 지금 주소로 바꾼다) */
   href: string;
   /** 차시 번호 글(예: 1-1-1) */
   label: string;
@@ -82,6 +83,24 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+/**
+ * 판 1.9.4까지 공개 사이트는 …/ai-physical-computing/ 아래에 있어서 그때 적은 주소(base 포함)에는 그 하위 경로가 붙어 있다.
+ * 사이트를 도메인 뿌리로 옮긴 뒤(판 1.10.0, DECISIONS C247) 그런 주소는 지금 사이트의 같은 쪽 주소로 바꿔 읽는다 — 홈 "이어서 하기"가
+ * 지금 사이트의 실습실 목록·교과서 쪽 주소와 견주므로, 그대로 두면 돌아온 학생의 마지막 실습실 칸이 숨고 교과서 쪽 대신 따라 하기 쪽으로 간다.
+ * 사이트가 그 하위 경로에 있는 빌드(APC_BASE=/ai-physical-computing)에서는 바꾸지 않는다.
+ */
+function currentSitePath(path: string): string {
+  const legacy: string = siteConfig.legacyBase;
+  const base: string = siteConfig.base;
+  if (legacy === '' || legacy === base) {
+    return path;
+  }
+  if (path === legacy) {
+    return `${base}/`;
+  }
+  return path.startsWith(`${legacy}/`) ? `${base}${path.slice(legacy.length)}` : path;
+}
+
 /** 사이트 안 주소만 받는다: /로 시작하고 //(다른 사이트)·제어 문자·공백이 없다. 저장소 값이 링크로 그려져도 안전하게 한다. */
 function cleanSitePath(value: unknown): string | null {
   if (typeof value !== 'string' || value.length === 0 || value.length > MAX_HREF_LENGTH) {
@@ -93,7 +112,7 @@ function cleanSitePath(value: unknown): string | null {
   if (/[\u0000- \u007f]/u.test(value)) {
     return null;
   }
-  return value;
+  return currentSitePath(value);
 }
 
 function cleanText(value: unknown, max: number): string | null {

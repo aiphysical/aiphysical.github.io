@@ -27,8 +27,8 @@ import {
   unpinnedSourceItems,
 } from '../lib/offline-sources.mjs';
 
-export const RELEASE_REPO = 'songdocomputerpark-lang/ai-physical-computing';
-const SITE_URL = 'https://songdocomputerpark-lang.github.io/ai-physical-computing/';
+export const RELEASE_REPO = 'songdocomputerpark-lang/songdocomputerpark-lang.github.io';
+const SITE_URL = 'https://songdocomputerpark-lang.github.io/';
 const REPO_URL = `https://github.com/${RELEASE_REPO}`;
 export const NOTES_FILE = 'release-notes.md';
 

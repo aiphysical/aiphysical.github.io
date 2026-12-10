@@ -7,15 +7,15 @@
 
 | 무엇 | 어디·어떻게 |
 |---|---|
-| **사이트** | https://songdocomputerpark-lang.github.io/ai-physical-computing/ |
-| **선생님이 먼저 볼 곳** | [교사용 시작하기](https://songdocomputerpark-lang.github.io/ai-physical-computing/start/teacher/) · [교사용 자료실](https://songdocomputerpark-lang.github.io/ai-physical-computing/teacher/) · [학교 네트워크와 브라우저 점검](https://songdocomputerpark-lang.github.io/ai-physical-computing/start/check/) · [보드 준비하기](https://songdocomputerpark-lang.github.io/ai-physical-computing/start/board/) |
+| **사이트** | https://songdocomputerpark-lang.github.io/ |
+| **선생님이 먼저 볼 곳** | [교사용 시작하기](https://songdocomputerpark-lang.github.io/start/teacher/) · [교사용 자료실](https://songdocomputerpark-lang.github.io/teacher/) · [학교 네트워크와 브라우저 점검](https://songdocomputerpark-lang.github.io/start/check/) · [보드 준비하기](https://songdocomputerpark-lang.github.io/start/board/) |
 | **라이선스** | 학습 자료·그림은 **CC BY-NC-SA 4.0**, 사이트 프로그램과 예제 코드는 **MIT** — 아래 [라이선스](#라이선스) |
 | **오프라인판** | 인터넷이 막힌 교실에서 쓰는 묶음(zip, 약 69MB) — 풀어서 `시작하기.bat`를 두 번 누르면 이 컴퓨터 안에서만 사이트가 열려요(Windows 10·11, 설치·관리자 권한 없음). **아직 받을 수 있는 zip은 없어요** — 운영자가 GitHub 릴리스에 올리면 여기에 받는 곳과 SHA-256을 적어요. 직접 만들려면 개발 환경이 필요해요: [MAINTENANCE.md](MAINTENANCE.md) 0절(설치·저장소 내려받기) → 12-2절(`npm run build:offline`, 결과는 `.cache/offline/apc-offline-<판>.zip`). 쓰는 법은 12-3절 |
-| **문제 알리기·기여** | [이슈 양식 고르기](https://github.com/songdocomputerpark-lang/ai-physical-computing/issues/new/choose) — 누구나 보는 공개 게시판이니 개인정보는 적지 마세요. 자세한 방법은 [CONTRIBUTING.md](CONTRIBUTING.md) |
+| **문제 알리기·기여** | [이슈 양식 고르기](https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/issues/new/choose) — 누구나 보는 공개 게시판이니 개인정보는 적지 마세요. 자세한 방법은 [CONTRIBUTING.md](CONTRIBUTING.md) |
 | **사이트를 고치는 법** | [MAINTENANCE.md](MAINTENANCE.md) — 새 차시는 마크다운 1개 + 예제 1개로 더해요 |
 | **바뀐 내용** | [CHANGELOG.md](CHANGELOG.md) — 지금 판은 사이트 바닥글의 "버전"에 보여요 |
 | **만든 사람** | 박상진·김석전 |
-| **저장소** | https://github.com/songdocomputerpark-lang/ai-physical-computing |
+| **저장소** | https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io |
 
 사이트에는 차시 45편(`/learn/`), 영상처리·ESP32·통신 실습실, 대시보드, 4단원 통합 실습실, 예제 갤러리, 파이썬 오류 사전, 교사용 자료실이 있어요. 진행 상황은 [PROGRESS.md](PROGRESS.md)에 있어요.
 
@@ -78,7 +78,7 @@ Node.js 22.23.4 이상이 필요해요(권장: 24 LTS). 프로젝트 폴더에�
 | 하는 일 | 명령 |
 |---|---|
 | 의존성 설치(`package-lock.json` 그대로, 커밋 전 훅도 켬) | `npm ci` |
-| 개발 서버 | `npm run dev` → http://localhost:4321/ai-physical-computing/ |
+| 개발 서버 | `npm run dev` → http://localhost:4321/ |
 | 빌드(출처 검사·검색 색인·서비스 워커 포함, 결과는 `dist/`) | `npm run build` |
 | 빌드 결과 미리 보기 | `npm run preview` |
 | 타입 검사 | `npm run check` |
@@ -115,10 +115,10 @@ push와 풀 리퀘스트마다 "테스트" 워크플로(단위 테스트·차시
 | 학습 자료(`content/`), 그림 파일(`public/images/`), 가린 편집본 교안(`public/teacher/handouts/`), 안내 문서 | CC BY-NC-SA 4.0 — [LICENSE-CONTENT.md](LICENSE-CONTENT.md) |
 
 **제외 조항:** `sources.yaml`에 개별 표기된 제3자 자료와 공개 라이브러리(`third-party/` 폴더의 파일, 글꼴 등)는 이 두 라이선스에서 제외되고 각자의 원래 조건을 따라요.
-목록은 사이트의 [출처와 라이선스](https://songdocomputerpark-lang.github.io/ai-physical-computing/credits/) 페이지와 [제3자 권리 표기 자료 목록](https://songdocomputerpark-lang.github.io/ai-physical-computing/credits/#credits-third-party)에 있어요.
+목록은 사이트의 [출처와 라이선스](https://songdocomputerpark-lang.github.io/credits/) 페이지와 [제3자 권리 표기 자료 목록](https://songdocomputerpark-lang.github.io/credits/#credits-third-party)에 있어요.
 
 ## 기여
 
-- 틀린 곳·사이트 문제·예제 제안은 [이슈 양식](https://github.com/songdocomputerpark-lang/ai-physical-computing/issues/new/choose)으로 알려 주세요. 실습실 문제라면 [점검 페이지](https://songdocomputerpark-lang.github.io/ai-physical-computing/start/check/)의 [결과 복사] 글을 함께 붙여 주세요.
+- 틀린 곳·사이트 문제·예제 제안은 [이슈 양식](https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/issues/new/choose)으로 알려 주세요. 실습실 문제라면 [점검 페이지](https://songdocomputerpark-lang.github.io/start/check/)의 [결과 복사] 글을 함께 붙여 주세요.
 - 개인정보를 발견하면 그 내용을 옮겨 적지 말고, 페이지 주소와 위치만 알려 주세요.
 - 고치거나 보태는 방법과 기여물의 라이선스는 [CONTRIBUTING.md](CONTRIBUTING.md)에 있어요.

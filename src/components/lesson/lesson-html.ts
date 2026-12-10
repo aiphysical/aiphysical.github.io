@@ -14,7 +14,7 @@
  *   (두 표시는 어떤 remark 플러그인도 처리하지 않는 지시문이라 remark-boxes가 <p>::예제</p> 글자로 되돌려 둔다.
  *    상자·목록 안에 적은 표시는 쓰지 않고 지운다.)
  * - 그림·링크 주소는 사이트 뿌리부터 적는다: ![설명](/images/lessons/u1/그림.webp), [용어사전](/glossary/)
- *   이 파일이 base(/ai-physical-computing)를 붙인다. base는 src/config/site.ts 한 곳에서만 정한다(DECISIONS C7).
+ *   이 파일이 base를 붙인다(하위 경로로 빌드했을 때 — 공개 사이트는 판 1.10.0부터 도메인 뿌리라 붙는 것이 없다). base는 src/config/site.ts 한 곳에서만 정한다(DECISIONS C7).
  * - "핵심 개념" 칸에 ### 소제목이 3개 이상이면 둘째부터 이 파일이 빌드 때 <details class="more concepts-fold">로 감싼다(판 1.6.0 C174 — 마크다운은 그대로).
  *   소제목 id는 그대로라 #링크로 오면 상자가 저절로 열리고(details.ts), 수업 화면(present.ts)은 상자를 펼친 채 ###마다 한 장씩 보여 준다.
  * - 교사용 접기(:::교사용) 제목 줄 바로 아래에는 "한눈에 보기" 요약 줄 자리(teacher-summary), 맨 끝에는 "이 차시의 원고와 자료" 자리(teacher)가 저절로 들어간다.
@@ -236,7 +236,9 @@ export function rewriteRootRelativeUrls(html: string): { html: string; warnings:
   const rewritten = html.replace(
     /(\s(?:src|href|poster)=")(\/(?!\/)[^"]*)"/giu,
     (whole: string, prefix: string, url: string) => {
-      if (BASE_PATH === '/' || url.startsWith(BASE_PATH) || url === baseWithoutSlash) {
+      // 이미 base가 붙은 주소는 그대로 둔다. 사이트 뿌리로 빌드하면(공개 사이트 — 판 1.10.0, C247) 붙일 것이 없지만, 그래도 withBase()를 거쳐
+      // 하위 경로 빌드와 같은 모양(쪽 주소 끝 /)을 내고 ".."이 든 주소를 경고로 알린다(차시 틀 검사가 오류로 본다 — lesson-rules.ts).
+      if (BASE_PATH !== '/' && (url.startsWith(BASE_PATH) || url === baseWithoutSlash)) {
         return whole;
       }
       try {

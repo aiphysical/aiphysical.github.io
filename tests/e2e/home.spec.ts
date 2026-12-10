@@ -16,6 +16,7 @@ import { learnUnits } from '../../src/config/nav.ts';
 import { siteConfig } from '../../src/config/site.ts';
 import { PROGRESS_STORAGE_NAME } from '../../src/lib/progress.ts';
 import { storageKey } from '../../src/lib/storage.ts';
+import { withBase } from '../../src/lib/url.ts';
 
 /** P1-05 완료 기준 화면 크기. playwright.config.ts의 projects 이름·크기와 같아야 한다. */
 const VIEWPORTS: Readonly<Record<string, { width: number; height: number }>> = {
@@ -515,13 +516,13 @@ test.describe('바닥글 출처 줄(모든 쪽)', () => {
 });
 
 test.describe('홈 진도 표시(이어서 하기)', () => {
-  const lesson = { id: 'u1/1-1-1', href: '/ai-physical-computing/learn/u1/1-1-1/', label: '1-1-1', title: '카메라란 무엇일까', at: 1000 };
+  const lesson = { id: 'u1/1-1-1', href: withBase('learn/u1/1-1-1/'), label: '1-1-1', title: '카메라란 무엇일까', at: 1000 };
   const state = {
     version: 1,
     seen: ['u1/1-1-1'],
     done: ['u1/1-1-1'],
     last: lesson,
-    lastLab: { path: '/ai-physical-computing/labs/vision/', title: '영상 처리 실습실', at: 2000 },
+    lastLab: { path: withBase('labs/vision/'), title: '영상 처리 실습실', at: 2000 },
   };
 
   // R2-029(판 1.4.0 표지): 돌아온 학생은 스크롤 없이 첫 화면에서 첫 번째 큰 단추(학생)가 "이어서 하기"가 되어 있다.
@@ -609,8 +610,8 @@ test.describe('홈 진도 표시(이어서 하기)', () => {
       version: 1,
       seen: [],
       done: [],
-      last: { id: 'u1/9-9-9', href: '/ai-physical-computing/learn/u1/9-9-9/', label: '9-9-9', title: '없는 차시', at: 1000 },
-      lastLab: { path: '/ai-physical-computing/labs/nonexistent/', title: '없는 실습실', at: 2000 },
+      last: { id: 'u1/9-9-9', href: withBase('learn/u1/9-9-9/'), label: '9-9-9', title: '없는 차시', at: 1000 },
+      lastLab: { path: withBase('labs/nonexistent/'), title: '없는 실습실', at: 2000 },
     };
     await seedProgress(page, stale);
     await page.goto('./');
@@ -618,6 +619,22 @@ test.describe('홈 진도 표시(이어서 하기)', () => {
     await expect(page.locator('[data-home-resume]')).toBeHidden();
     await expect(page.locator('a[href*="9-9-9"], a[href*="nonexistent"]')).toHaveCount(0);
     await expect(page.locator('[data-home-action="start"]')).toContainText(homeCover.startLabel);
+  });
+
+  // 판 1.10.0(C247): 사이트를 도메인 뿌리로 옮겼다. 그 전에 저장한 진도의 주소에는 옛 하위 경로(/ai-physical-computing)가 붙어 있다 —
+  // 돌아온 학생도 마지막 실습실 칸과 차시 칸이 그대로 보이고, 링크는 새 주소다(src/lib/progress.ts가 읽을 때 바꾼다).
+  test('판 1.9.4까지 저장한 진도(옛 주소)도 이어서 하기 띠에 그대로 보이고 링크는 새 주소다', async ({ page }) => {
+    test.skip(siteConfig.legacyBase === '' || siteConfig.legacyBase === siteConfig.base, '이번 빌드가 옛 하위 경로에 있다');
+    await seedProgress(page, {
+      ...state,
+      last: { ...lesson, href: `${siteConfig.legacyBase}/learn/u1/1-1-1/` },
+      lastLab: { ...state.lastLab, path: `${siteConfig.legacyBase}/labs/vision/` },
+    });
+    await page.goto('./');
+    const band = page.getByRole('region', { name: homeResume.heading });
+    await expect(band).toBeVisible();
+    await expect(band.getByRole('link', { name: /^1-1-1 .+ 다시 보기$/u })).toHaveAttribute('href', withBase('learn/u1/1-1-1/'));
+    await expect(band.getByRole('link', { name: /영상 처리 실습실 다시 열기/u })).toHaveAttribute('href', withBase('labs/vision/'));
   });
 
   test('망가진 저장 값이 있어도 오류 없이 처음 온 사람처럼 보인다', async ({ page }) => {

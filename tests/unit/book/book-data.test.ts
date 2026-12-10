@@ -68,7 +68,7 @@ describe('쪽 id와 요약', () => {
 
   it('쪽 요약: 주소는 /book/<id>/ + base, 쪽 범위가 숫자로 풀린다', () => {
     const summary = toBookSummary(ENTRIES[0]!);
-    expect(summary).toMatchObject({ id: '2-1-2', kind: 'section', unit: 2, pageStart: 124, pageEnd: 131, path: '/book/2-1-2/', href: '/ai-physical-computing/book/2-1-2/', media: ['board'] });
+    expect(summary).toMatchObject({ id: '2-1-2', kind: 'section', unit: 2, pageStart: 124, pageEnd: 131, path: '/book/2-1-2/', href: '/book/2-1-2/', media: ['board'] });
   });
 
   it('번호 이름과 문서 제목', () => {
@@ -137,9 +137,9 @@ describe('교과서 차례(대단원 > 중단원 > 절)', () => {
     expect(bookPartAnchor(2, 1)).toBe('unit-2-part-1');
     const crumbs = bookBreadcrumb(publishedBooks(ENTRIES).find((book) => book.id === '2-1-2')!, toc);
     expect(crumbs.map((crumb) => crumb.label)).toEqual(['홈', '교과서 원문', '2단원', '01 디스플레이 장치 제어', '2-1-2 LCD 제어하기']);
-    expect(crumbs[1]?.href).toBe('/ai-physical-computing/book/');
-    expect(crumbs[2]?.href).toBe('/ai-physical-computing/book/#unit-2');
-    expect(crumbs[3]?.href).toBe('/ai-physical-computing/book/#unit-2-part-1');
+    expect(crumbs[1]?.href).toBe('/book/');
+    expect(crumbs[2]?.href).toBe('/book/#unit-2');
+    expect(crumbs[3]?.href).toBe('/book/#unit-2-part-1');
     expect(crumbs[4]?.href).toBeUndefined();
   });
 });
@@ -181,7 +181,7 @@ describe('웹 차시(풀이·실습)와의 짝', () => {
   it('[이 차시 다 했어요]용 요약: 주소는 쪽 주소, 앞 부속은 없다', () => {
     const lcd = books.find((book) => book.id === '2-1-2')!;
     const summary = bookAsLesson(lcd, lessons[0]);
-    expect(summary).toMatchObject({ id: 'u2/2-1-2', unit: 2, label: '2-1-2', href: '/ai-physical-computing/book/2-1-2/', kind: 'textbook' });
+    expect(summary).toMatchObject({ id: 'u2/2-1-2', unit: 2, label: '2-1-2', href: '/book/2-1-2/', kind: 'textbook' });
     expect(bookAsLesson(books.find((book) => book.id === 'u2-review')!)?.kind).toBe('review');
     expect(bookAsLesson(books.find((book) => book.id === 'front')!)).toBeUndefined();
   });

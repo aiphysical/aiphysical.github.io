@@ -9,7 +9,7 @@
 // - #위치: 가리키는 페이지에 그 id(또는 a 요소의 name)가 있는지. 실습실 공유 링크의 # 뒤(#code=…)는 id가 아니라 코드라 따로 본다(share-link-invalid)
 //
 // 문제로 보는 것(kind)
-// - base-missing       사이트 뿌리 주소(/credits/ 등)인데 base(/ai-physical-computing/)가 빠졌다 → GitHub Pages에서 404
+// - base-missing       사이트 뿌리 주소(/credits/ 등)인데 base(예: /하위-경로/)가 빠졌다 → GitHub Pages에서 404(사이트 뿌리로 빌드하면 — 판 1.10.0부터 공개 사이트 — 쉰다)
 //                      (전체 주소 https://…로 적힌 사이트 주소 — 대표 주소·공유 미리보기 — 는 공개 사이트의 base(publicBase)로 본다.
 //                       오프라인 배포판처럼 빌드 base가 공개 사이트와 달라도 대표 주소는 공개 사이트를 가리키기 때문이다)
 // - not-found          가리키는 파일·페이지가 dist/에 없다
@@ -131,7 +131,7 @@ export function listFiles(rootDir) {
 }
 
 /**
- * package.json의 homepage(https://…/ai-physical-computing/)에서 도메인과 base를 읽는다.
+ * package.json의 homepage(https://songdocomputerpark-lang.github.io/ — 판 1.10.0부터 사이트 뿌리)에서 도메인과 base를 읽는다.
  * src/config/site.ts와 같은 값인지는 단위 테스트(tests/unit/link-check.test.ts)가 확인한다.
  * @param {string} homepage
  * @returns {SiteAddress}

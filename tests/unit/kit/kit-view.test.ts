@@ -161,7 +161,7 @@ describe('장치 101개마다 쪽에 필요한 것이 있다', () => {
 describe('주소', () => {
   it('장치 쪽은 /labs/esp32/kit/<id>/ 이고 도감 첫 쪽은 사이트 지도의 주소와 같다', () => {
     expect(kitDevicePath('d-3-11')).toBe('labs/esp32/kit/d-3-11/');
-    expect(kitDeviceHref('d-3-11')).toBe('/ai-physical-computing/labs/esp32/kit/d-3-11/');
+    expect(kitDeviceHref('d-3-11')).toBe('/labs/esp32/kit/d-3-11/');
     expect(kitIndexHref()).toBe(getPage('labs-esp32-kit').href);
     expect(kitIndexHref(3)).toBe(`${getPage('labs-esp32-kit').href}#ch-3`);
     expect(chapterAnchor(8)).toBe('ch-8');
@@ -169,7 +169,7 @@ describe('주소', () => {
 
   it('회로 그림 주소에는 base가 붙고, [실습실에서 열기]는 차시와 같은 ?example= 규칙이다', () => {
     const device = data.devices.find((candidate) => candidate.id === 'd-3-11')!;
-    expect(circuitHref(device)).toBe('/ai-physical-computing/images/kit/circuits/third-party/kit-vendor/d-3-11.webp');
+    expect(circuitHref(device)).toBe('/images/kit/circuits/third-party/kit-vendor/d-3-11.webp');
     expect(stepLabHref('esp32/kit/ch3/3-11-ultrasonic-1.py')).toBe(
       `${getPage('labs-esp32').href}?example=${encodeURIComponent('esp32/kit/ch3/3-11-ultrasonic-1.py')}`,
     );

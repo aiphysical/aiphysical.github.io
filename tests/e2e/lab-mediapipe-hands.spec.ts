@@ -4,7 +4,7 @@
 // 실습실에 넣어 돌린다. 카메라가 없어도, 손 모델(.task)이 아직 없어도 학생이 실습을 끝낼 수 있어야 한다(SPEC §2 하드웨어 없이 100%).
 // 학생 영상·손 좌표가 사이트 밖으로 나가지 않는 것도 여기서 검사한다(허용 주소 밖 요청 0건).
 //
-// 실행: PW_BASE_URL=http://localhost:4404/ai-physical-computing/ npx playwright test tests/e2e/lab-mediapipe-hands.spec.ts --project=desktop
+// 실행: PW_BASE_URL=http://localhost:4404/ npx playwright test tests/e2e/lab-mediapipe-hands.spec.ts --project=desktop
 import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';

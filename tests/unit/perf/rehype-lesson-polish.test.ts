@@ -163,7 +163,7 @@ describe('그림 머리에서 크기 읽기(미해결 190)', () => {
 
   it('그림 주소 → public 파일(사이트 밖·상대 주소·폴더 밖은 null, base가 붙어 있으면 떼고 찾는다)', () => {
     expect(publicFileForSrc('/images/lessons/1-1-1/recognition.webp', PUBLIC)).toBe(path.join(PUBLIC, 'images', 'lessons', '1-1-1', 'recognition.webp'));
-    expect(publicFileForSrc('/ai-physical-computing/images/a.webp?v=1#x', PUBLIC)).toBe(path.join(PUBLIC, 'images', 'a.webp'));
+    expect(publicFileForSrc('/images/a.webp?v=1#x', PUBLIC)).toBe(path.join(PUBLIC, 'images', 'a.webp'));
     expect(publicFileForSrc('https://example.com/a.webp', PUBLIC)).toBeNull();
     expect(publicFileForSrc('//example.com/a.webp', PUBLIC)).toBeNull();
     expect(publicFileForSrc('images/a.webp', PUBLIC)).toBeNull();

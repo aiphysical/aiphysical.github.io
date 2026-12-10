@@ -1,7 +1,7 @@
 /**
  * 브라우저 저장 이름 규칙(PLAN §10 "브라우저 저장", §8.2 P2-02, PROGRESS 미해결 13번 — 2026-09-16 P2-01에서 만듦).
  *
- * 사이트는 GitHub Pages의 하위 경로(/ai-physical-computing/)에 있어서 같은 계정의 다른 GitHub Pages 사이트와
+ * 사이트는 GitHub Pages(songdocomputerpark-lang.github.io — 판 1.10.0부터 도메인 뿌리, 다른 저장소 사이트는 /저장소-이름/ 아래)에 있어서 같은 계정의 다른 GitHub Pages 사이트와
  * 출처(origin, songdocomputerpark-lang.github.io)를 공유한다. localStorage는 출처 단위로 나뉘므로 다른 사이트의 값과 한 곳에 섞인다.
  * 그래서 ① 이 사이트가 쓰는 이름에는 모두 머리말 'ai-physical-computing:'을 붙이고, ② [이 컴퓨터에서 내 기록 지우기]는
  * 머리말로 시작하는 이름만 지운다. localStorage.clear()는 다른 사이트의 기록까지 지우므로 쓰지 않는다.
@@ -19,7 +19,11 @@
  * - Node.js가 이 파일을 직접 읽을 수 있게(capabilities.ts가 이 파일을 쓴다) 타입 표기만 지우면 그대로 도는 문법만 쓴다(enum·namespace 금지).
  */
 
-/** 이 사이트가 브라우저 저장 공간에 쓰는 모든 이름의 머리말 */
+/**
+ * 이 사이트가 브라우저 저장 공간에 쓰는 모든 이름의 머리말.
+ * 판 1.10.0에 사이트 주소가 …/ai-physical-computing/에서 도메인 뿌리로 바뀌었지만(C247) 출처가 같아서 학생 기록이 그대로 남는다 —
+ * 이 글자를 주소에 맞춰 바꾸면 그 기록을 못 읽으니 바꾸지 않는다(주소가 아니라 이름이다).
+ */
 export const STORAGE_KEY_PREFIX = 'ai-physical-computing:';
 
 /** 읽기·쓰기·지우기만 있는 저장 공간(localStorage의 일부 모양). 점검·안내 닫기 기억 등이 쓴다. */

@@ -28,7 +28,7 @@ describe('바닥글 사이트 지도 묶음', () => {
       expect(new Set(hrefs).size, column.id).toBe(hrefs.length);
     }
     for (const href of footerHrefs) {
-      expect(href).toMatch(/^\/ai-physical-computing\/.+\/$/u);
+      expect(href).toMatch(/^\/.+\/$/u);
     }
   });
 

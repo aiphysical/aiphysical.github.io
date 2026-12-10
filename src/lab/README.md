@@ -294,7 +294,7 @@ Phase 6(품질과 유지보수)의 구역·포트·파일 표는 **5.5**, 그 �
 ```bash
 npm ci                                                               # 처음 한 번
 ASTRO_DEV_BACKGROUND=1 npm run dev -- --port 4501 --ignore-lock      # 내 포트(위 표). 에이전트 안에서는 ASTRO_DEV_BACKGROUND=1이 꼭 필요
-PW_BASE_URL=http://localhost:4501/ai-physical-computing/ npx playwright test tests/e2e/lab-esp32-pwm-adc.spec.ts --project=desktop --output=<저장소 밖 폴더>
+PW_BASE_URL=http://localhost:4501/ npx playwright test tests/e2e/lab-esp32-pwm-adc.spec.ts --project=desktop --output=<저장소 밖 폴더>
 npx vitest run tests/unit/lab/board-part-buzzer.test.ts tests/unit/lab/pyodide-board-buzzer.test.ts
 ```
 
@@ -380,7 +380,7 @@ npx vitest run tests/unit/lab/board-part-buzzer.test.ts tests/unit/lab/pyodide-b
 ```bash
 npm ci                                                               # 처음 한 번
 APC_VITE_CACHE_DIR=.cache/vite-4701 ASTRO_DEV_BACKGROUND=1 npm run dev -- --port 4701 --ignore-lock
-PW_BASE_URL=http://localhost:4701/ai-physical-computing/ npx playwright test tests/e2e/lab-send-panel.spec.ts --project=desktop --output=<저장소 밖 폴더>
+PW_BASE_URL=http://localhost:4701/ npx playwright test tests/e2e/lab-send-panel.spec.ts --project=desktop --output=<저장소 밖 폴더>
 npx vitest run tests/unit/lab/module-send-panel.test.ts
 ```
 
@@ -409,7 +409,7 @@ npx vitest run tests/unit/lab/module-send-panel.test.ts
 ```bash
 npm ci                                    # 처음 한 번(설치 스크립트는 esbuild만 허용됨)
 ASTRO_DEV_BACKGROUND=1 npm run dev -- --port 4404 --ignore-lock   # 내 포트(아래 표). predev가 public/vendor/에 자산을 복사해요
-PW_BASE_URL=http://localhost:4404/ai-physical-computing/ npx playwright test tests/e2e/module-hands.spec.ts --project=desktop --output=.cache/pw-mediapipe
+PW_BASE_URL=http://localhost:4404/ npx playwright test tests/e2e/module-hands.spec.ts --project=desktop --output=.cache/pw-mediapipe
 ```
 
 **같은 작업 폴더를 여럿이 쓸 때 부딪히는 것(2026-09-16 실측):**
@@ -479,7 +479,7 @@ PW_BASE_URL=http://localhost:4404/ai-physical-computing/ npx playwright test tes
 npm ci                                                                                     # 처음 한 번
 APC_VITE_CACHE_DIR=.cache/vite-4801 ASTRO_DEV_BACKGROUND=1 npm run dev -- --port 4801 --ignore-lock   # 내 포트(위 표)
 npm run check:lessons -- 1-1-2 1-1-3                                                       # 내 차시만(개발 서버 기록에도 [차시 틀] 경고가 보여요)
-PW_BASE_URL=http://localhost:4801/ai-physical-computing/ npx playwright test tests/e2e/lesson-template.spec.ts --project=desktop --output=<저장소 밖 폴더>
+PW_BASE_URL=http://localhost:4801/ npx playwright test tests/e2e/lesson-template.spec.ts --project=desktop --output=<저장소 밖 폴더>
 ```
 
 한 작업 폴더에 개발 서버를 여럿 띄울 때 부딪히는 것(`--ignore-lock`·`ASTRO_DEV_BACKGROUND=1`·`APC_VITE_CACHE_DIR`·끄는 법 — 포트로 PID를 찾아 `Stop-Process`)은 **5.1의 설명 그대로**예요. `npm test`는 모든 구역의 그림 목록·견본 차시를 함께 검사하므로(P5-01 노트), 넘기기 전에 `npm run images:check`와 `npx vitest run tests/unit/lesson/`을 먼저 돌려요.
@@ -505,7 +505,7 @@ PW_BASE_URL=http://localhost:4801/ai-physical-computing/ npx playwright test tes
 **준비 때 연 자리(쓰기만 해요):**
 
 - **빌드 환경 변수 — 값은 `src/config/site.ts` 한 곳에서만 읽어요**(`resolveBuildSettings()`, 머리말).
-  - `APC_BASE`: 이번 빌드의 사이트 하위 경로. 없으면 공개 사이트와 같은 `/ai-physical-computing`, `/`면 사이트 뿌리(오프라인판). 브라우저 번들에는 `astro.config.mjs`가 `vite.define`으로 `__APC_BASE__`를 새겨요. 따라가는 곳: `withBase()`·`stripBase()`·`BASE_PATH`(`src/lib/url.ts`), Astro `base`, 서비스 워커 설정(`scripts/build-sw.mjs` → `sw.js`의 `base`), Pyodide 예비본 주소(`src/lab/runtime/config.ts`), MediaPipe·Blockly 자산 주소, 링크 검사, Playwright `baseURL`. **전체 주소(대표 주소 `canonical`·`og:url`, `absoluteUrl()`)는 늘 공개 사이트**(`siteConfig.publicBase`)예요 — 오프라인판에서도 공개 사이트의 같은 쪽을 가리켜요.
+  - `APC_BASE`: 이번 빌드의 사이트 하위 경로. 없으면 공개 사이트와 같은 사이트 뿌리(판 1.10.0 — DECISIONS C247), `/`면 사이트 뿌리(오프라인판), `/이름`이면 그 하위 경로. 브라우저 번들에는 `astro.config.mjs`가 `vite.define`으로 `__APC_BASE__`를 새겨요. 따라가는 곳: `withBase()`·`stripBase()`·`BASE_PATH`(`src/lib/url.ts`), Astro `base`, 서비스 워커 설정(`scripts/build-sw.mjs` → `sw.js`의 `base`), Pyodide 예비본 주소(`src/lab/runtime/config.ts`), MediaPipe·Blockly 자산 주소, 링크 검사, Playwright `baseURL`. **전체 주소(대표 주소 `canonical`·`og:url`, `absoluteUrl()`)는 늘 공개 사이트**(`siteConfig.publicBase`)예요 — 오프라인판에서도 공개 사이트의 같은 쪽을 가리켜요.
   - `APC_OUT_DIR`: 빌드 결과 폴더(저장소 뿌리 기준). 없으면 `dist`. Astro가 빌드 전에 이 폴더를 **비우므로** `dist`·`dist-이름`(예: `dist-offline` — git 제외에 넣어 둠)·`.cache/` 아래만 받아요. 따라가는 곳: Astro `outDir`·`astro preview`, 번들 의존성 검사(`check-sources.mjs --bundle`), 검색 색인(`scripts/search-index.mjs` — Pagefind를 그 폴더에 돌리고 `prune-pagefind.mjs`로 정리), `build-sw.mjs`, `check-links.mjs`.
   - Git Bash는 `/`로 시작하는 값을 Windows 경로(`C:/Program Files/Git/`)로 바꿔요(2026-09-26 실측) — `MSYS_NO_PATHCONV=1`을 앞에 붙이거나 PowerShell(`$env:APC_BASE='/'`)에서, 또는 Node의 `child_process` `env`로 넘겨요. 바뀐 값은 site.ts가 알아보고 한국어 오류로 멈춰요.
   - 확인(2026-09-26, Edge): `MSYS_NO_PATHCONV=1 APC_BASE=/ APC_OUT_DIR=.cache/phase6-prep/offline-site npm run build` → 같은 환경 변수로 `npm run check:links` 통과(사이트 안 주소 8,023개), `astro preview`로 띄워 `lab-loading`(서비스 워커·jsDelivr 막힘 → 같은 사이트 예비본·두 번째 방문 인터넷 없이)·`smoke`·`lab-esp32` spec 23개 통과.
@@ -528,8 +528,8 @@ PW_BASE_URL=http://localhost:4801/ai-physical-computing/ npx playwright test tes
 ```bash
 npm ci                                                                                        # 처음 한 번(@axe-core/playwright 포함)
 APC_VITE_CACHE_DIR=.cache/vite-4902 ASTRO_DEV_BACKGROUND=1 npm run dev -- --port 4902 --ignore-lock    # 내 포트(위 표)
-PW_BASE_URL=http://localhost:4902/ai-physical-computing/ npm run test:a11y -- --project=desktop        # 무리 명령에도 Playwright 인자를 뒤에 붙여요
-PW_BASE_URL=http://localhost:4901/ai-physical-computing/ npm run perf:measure                          # 성능은 되도록 빌드 결과(npm run preview)로 — 개발 서버는 느려요
+PW_BASE_URL=http://localhost:4902/ npm run test:a11y -- --project=desktop        # 무리 명령에도 Playwright 인자를 뒤에 붙여요
+PW_BASE_URL=http://localhost:4901/ npm run perf:measure                          # 성능은 되도록 빌드 결과(npm run preview)로 — 개발 서버는 느려요
 ```
 
 한 작업 폴더에 개발 서버를 여럿 띄울 때 부딪히는 것(`--ignore-lock`·`ASTRO_DEV_BACKGROUND=1`·`APC_VITE_CACHE_DIR`·끄는 법 — 포트로 PID를 찾아 `Stop-Process`)은 **5.1의 설명 그대로**예요. 빌드(`npm run build`)·빌드를 부르는 브라우저 테스트(`PW_BASE_URL` 없는 `npm run test:e2e`·`test:a11y`·`perf:measure`)는 한 폴더에서 **한 번에 하나만** 돌려요 — 결과 폴더를 `APC_OUT_DIR`로 나눠도 Astro 콘텐츠 캐시(`node_modules/.astro`)·`public/vendor/`를 함께 쓰고, base·결과 폴더가 다른 빌드는 서로 콘텐츠 캐시를 비워요(설정이 바뀐 것으로 봄). 평소 검사는 각자 띄운 개발 서버에 `PW_BASE_URL`로 해요. 이 PC는 메모리 8GB라 전체 브라우저 테스트는 `--workers=2`.
@@ -796,7 +796,7 @@ PWM·ADC·SoftI2C·UART·RTC·time_pulse_us처럼 부품이 아닌 **machine의 
 | 파이썬(실제 Pyodide) | `tests/unit/lab/pyodide-board.test.ts` + `helpers/pyodide-board-run.mjs` — ESP32 실습실 워커와 같은 파일·순서(beginRun → install_available → reset_for_run → bind → 코드 → run_idle). 입력은 `inputs`(실행 전)·`during`(시각)·`onMark`(파이썬이 `emit('board.device', {'mark': …})`한 뒤 — 부하에 흔들리지 않게)·`wiring`(배선), `stopAfterMs`·`idle`. **부하에 흔들리지 않게(2026-09-30 최종 점검 TD-03):** 가상 시각 계산(콜백 수·간격·ticks 차이)을 볼 때는 `frozenClock: true`(실제 시계를 멈춰 sleep한 만큼만 흐름), [정지] 시점은 실제 시간 대신 `stopWhen: ({ kind, payload }) => …`(그 이벤트가 오면 정지 — `stopAfterMs`는 안전망으로만). 기록의 `hostWaits`·`stopLatencyMs`로 실제 시간 대신 횟수·정지 지연을 본다. 동기 진입점 검사 포함. `--limited`로 제한 모드. **부품·기능마다 단계 파일을 따로(병렬 제작 준비 2026-09-17):** `tests/unit/lab/helpers/board-steps/<이름>.mjs`(기본 내보내기 `async ({ step, bridge, pyodide, out }) => { await step('이름', 코드, 옵션) }`) + `tests/unit/lab/pyodide-board-<이름>.test.ts`에서 `runBoardSteps('tests/unit/lab/helpers/board-steps/<이름>.mjs')`·`stepOf(out, '이름')`(`helpers/pyodide-board.ts`). 본보기 `extension-points.mjs`·`async-wait.mjs`(`{ limited: true }`) |
 | 순수 논리 | `board-state.test.ts`(메시지 읽기·스냅샷·입력 값·출력 세기), `board-parts.test.ts`(부품 정의 검사·배선 검사), `board-part-<부품 id>.test.ts`(부품마다), `board-layout.test.ts`(핀 머리 표·배선도 계획 — 선 겹침·엇갈림), `board-wiring-spec.test.ts`(배선 글 세 모양), `python-modules.test.ts`(실습실별 파일·shims), `esp32-examples.test.ts`(예제 목록·배선 우선순위·이관 예제 사이드카) |
 | 브라우저 | `tests/e2e/lab-esp32.spec.ts`(LED 상태 메시지, BOOT 버튼 마우스·키보드, Timer 대기, OpenCV 안 받음, dev 실습실에 machine 없음, [정지] 뒤 핀 표 안내, 부품 많은 예제의 [그림 크게 보기] 글자 11px 이상), `tests/e2e/lab-esp32-parts.spec.ts`(P3-02: f046·f015·f052·f053·진동 알림 예제, 터치 센서 마우스·키보드·터치 화면, 진동 모터·움직임 줄이기, 배선 오류 화면·파이썬, [그림 크게 보기] — 배선을 일부러 틀리게 볼 때는 `page.route`로 실습실 HTML의 예제 목록 JSON만 바꾼다). 예제 스모크(`examples-smoke.spec.ts`)는 실습실별로 돌아 `examples/esp32/` 이관 예제를 ESP32 실습실에서 실행한다 |
-| 개발 서버로 | `ASTRO_DEV_BACKGROUND=1 npm run dev -- --port 44xx --ignore-lock` 뒤 `PW_BASE_URL=http://localhost:44xx/ai-physical-computing/ npx playwright test tests/e2e/lab-esp32.spec.ts --project=desktop --output=<저장소 밖 폴더>`(5절) |
+| 개발 서버로 | `ASTRO_DEV_BACKGROUND=1 npm run dev -- --port 44xx --ignore-lock` 뒤 `PW_BASE_URL=http://localhost:44xx/ npx playwright test tests/e2e/lab-esp32.spec.ts --project=desktop --output=<저장소 밖 폴더>`(5절) |
 
 ### 7.8 금지·주의
 

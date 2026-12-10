@@ -42,7 +42,7 @@ describe('보드 준비 페이지 부품(Container API)', () => {
     expect(html).not.toMatch(/href="[^"]+\.(exe|zip|msi|dmg|pkg)"/iu);
     // 장치 관리자 그림 세 장면이 안내 안에 들어 있다
     expect(count(html, /role="img"/gu)).toBe(3);
-    expect(html).toContain('href="/ai-physical-computing/start/check/"');
+    expect(html).toContain('href="/start/check/"');
     expect(html).toContain('href="#connect"');
   }, 120_000);
 
@@ -64,7 +64,7 @@ describe('보드 준비 페이지 부품(Container API)', () => {
     expect(html).toContain('data-port-help-href="#port-not-found"');
     expect(html).toContain('data-firmware-href="#firmware"');
     expect(html).toContain('data-first-example-href="#first-example"');
-    expect(html).toContain('data-check-page-href="/ai-physical-computing/start/check/"');
+    expect(html).toContain('data-check-page-href="/start/check/"');
     expect(html).toContain('data-pagefind-ignore');
     expect(html).toMatch(/<button type="button" class="button button--primary button--large" data-connect-start[^>]*>보드 연결<\/button>/u);
     expect(html).toContain('<h3 class="connect-check__title" id="connect-check-title"');
@@ -74,9 +74,9 @@ describe('보드 준비 페이지 부품(Container API)', () => {
   it('FirmwareFlasher: checkHref를 주면 끝 상자에 "이 페이지에서 보드 연결 다시 확인하기"', async () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(FirmwareFlasher, {
-      props: { headingLevel: 3, labHref: '/ai-physical-computing/labs/esp32/?example=esp32%2Fu2%2F2-1-1-blink-check.py', checkHref: '#connect' },
+      props: { headingLevel: 3, labHref: '/labs/esp32/?example=esp32%2Fu2%2F2-1-1-blink-check.py', checkHref: '#connect' },
     });
     expect(html).toContain('href="#connect" data-done-check>이 페이지에서 보드 연결 다시 확인하기</a>');
-    expect(html).toContain('href="/ai-physical-computing/labs/esp32/?example=esp32%2Fu2%2F2-1-1-blink-check.py"');
+    expect(html).toContain('href="/labs/esp32/?example=esp32%2Fu2%2F2-1-1-blink-check.py"');
   }, 120_000);
 });

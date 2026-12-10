@@ -16,7 +16,7 @@ import { describe, expect, it } from 'vitest';
 
 const ROOT = fileURLToPath(new URL('../../..', import.meta.url));
 const LAYOUT = fs.readFileSync(path.join(ROOT, 'src', 'layouts', 'BaseLayout.astro'), 'utf8');
-const FONT_CSS = 'http://localhost:4329/ai-physical-computing/fonts/pretendard/pretendardvariable-dynamic-subset.css';
+const FONT_CSS = 'http://localhost:4329/fonts/pretendard/pretendardvariable-dynamic-subset.css';
 
 /** BaseLayout의 <script is:inline> 가운데 __apcFontCss를 정의하는 것 */
 function fontScript(): string {

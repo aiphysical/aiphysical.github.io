@@ -3,7 +3,7 @@
 // 전에는 실행 중에 입력 소스를 바꾸면 화면이 기다리던 cap.read()에 빈 답(None)을 줘서, `ok`를 확인하지 않는 코드(교과서 opmp 예제 등)는
 // AttributeError·cv2.error로 멈췄다. 이제는 새 소스를 열 때까지 cap.read()를 붙들어 두었다가 새 소스의 장으로 답한다(src/lab/vision/vision-lab.ts).
 // [입력 끄기]는 전처럼 빈 답(False, None)을 주고(카메라를 뽑은 것과 같다) 콘솔에 까닭을 한 줄 남긴다.
-// 실행: PW_BASE_URL=http://localhost:5001/ai-physical-computing/ npx playwright test tests/e2e/lab-vision-switch.spec.ts --project=desktop
+// 실행: PW_BASE_URL=http://localhost:5001/ npx playwright test tests/e2e/lab-vision-switch.spec.ts --project=desktop
 import { expect, test, type Page } from '@playwright/test';
 import { labRoot, setEditorCode, waitDone } from './helpers/lab.ts';
 import { FRAME_TIMEOUT, framesShown, openVisionLab, waitFrames } from './helpers/vision.ts';

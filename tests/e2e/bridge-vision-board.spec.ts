@@ -7,7 +7,7 @@
 //  3. 속도 불일치: 컴퓨터가 9600, 보드가 115200이면 실물처럼 글자가 깨져 레이저가 켜지지 않는다(가상 UART의 reframe).
 //  4. 보드 → 컴퓨터: 보드가 uart.write()로 보낸 글자가 컴퓨터 코드의 readline()으로 온다.
 //
-// 실행: PW_BASE_URL=http://localhost:4701/ai-physical-computing/ npx playwright test tests/e2e/bridge-vision-board.spec.ts --project=desktop --output=<저장소 밖>
+// 실행: PW_BASE_URL=http://localhost:4701/ npx playwright test tests/e2e/bridge-vision-board.spec.ts --project=desktop --output=<저장소 밖>
 import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';

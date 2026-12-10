@@ -415,6 +415,38 @@ test.describe('없는 주소(404)', () => {
     });
   }
 
+  // 판 1.10.0(C247): 사이트가 …/ai-physical-computing/에서 도메인 뿌리로 옮겼다. 옛 주소(교과서·교안·QR 코드·즐겨찾기)는 GitHub Pages가
+  // 사이트의 404.html을 404로 주고, 그 쪽 <head>의 스크립트가 옛 하위 경로를 떼어 같은 쪽의 새 주소로 곧바로 넘긴다(?검색어·#위치 그대로).
+  // astro preview는 '/'로 끝나지 않는 주소에 trailingSlash 안내 쪽을 따로 내므로, 위 시험처럼 그 주소에 사이트의 404 응답을 그대로 돌려준다.
+  for (const { from, to } of [
+    { from: `${siteConfig.legacyBase}/`, to: '' },
+    { from: siteConfig.legacyBase, to: '' },
+    { from: `${siteConfig.legacyBase}/learn/u1/1-1-1/?from=qr#main-content`, to: 'learn/u1/1-1-1/?from=qr#main-content' },
+    { from: `${siteConfig.legacyBase}/labs/vision/`, to: 'labs/vision/' },
+  ]) {
+    test(`옛 주소 ${from} — 같은 쪽의 새 주소로 곧바로 넘어간다`, async ({ page, baseURL }) => {
+      test.skip(siteConfig.legacyBase === '' || siteConfig.legacyBase === siteConfig.base, '이번 빌드가 옛 하위 경로에 있다');
+      const oldUrl = new URL(from, baseURL);
+      await page.route(
+        (url) => url.pathname === oldUrl.pathname,
+        async (route) => route.fulfill({ response: await route.fetch({ url: new URL('./no-such-page/', baseURL).href }) }),
+      );
+      const target = new URL(withBase(to), baseURL);
+      // 404 쪽이 그리기 전에 곧바로 넘기므로 첫 응답만 기다린다(load까지 기다리면 넘김에 끊겼다고 알린다)
+      await page.goto(oldUrl.href, { waitUntil: 'commit' });
+      await expect(page).toHaveURL(target.href);
+      await expect(page.getByRole('heading', { level: 1, name: '페이지를 찾을 수 없어요' })).toHaveCount(0);
+    });
+  }
+
+  test('옛 하위 경로로 시작할 뿐인 다른 이름(…/ai-physical-computing-notes/)은 넘기지 않는다', async ({ page }) => {
+    test.skip(siteConfig.legacyBase === '' || siteConfig.legacyBase === siteConfig.base, '이번 빌드가 옛 하위 경로에 있다');
+    const response = await page.goto(`${siteConfig.legacyBase}-notes/`);
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole('heading', { level: 1, name: '페이지를 찾을 수 없어요' })).toBeVisible();
+    expect(new URL(page.url()).pathname).toBe(`${siteConfig.legacyBase}-notes/`);
+  });
+
   test('404 페이지의 검색 상자로 찾으면 검색 페이지가 결과를 보여 준다', async ({ page }) => {
     await page.goto('./no-such-page/');
     const form = page.getByRole('search', { name: '사이트에서 찾아보기' });

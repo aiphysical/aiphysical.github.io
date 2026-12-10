@@ -1,8 +1,18 @@
 // 서비스 워커 만들기(scripts/build-sw.mjs)와 원본(src/sw/sw.js)의 약속 검사 — P2-05, PD-11.
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { describe, expect, it } from 'vitest';
-import { buildConfig, checkPrecacheBudget, renderServiceWorker, shellAssetsFromHtml } from '../../../scripts/build-sw.mjs';
+import {
+  buildConfig,
+  checkPrecacheBudget,
+  legacyDirName,
+  renderLegacyServiceWorker,
+  renderServiceWorker,
+  shellAssetsFromHtml,
+  siteTopLevel,
+} from '../../../scripts/build-sw.mjs';
+import { siteConfig } from '../../../src/config/site.ts';
 import {
   CACHE_PREFIX,
   PRECACHE_BUDGET_BYTES,
@@ -203,5 +213,68 @@ describe('오프라인 배포판 설정(build-sw --offline — PLAN §5.6, P6-07
     expect(offline('/')).toBe(true);
     expect(offline('/index.html')).toBe(true);
     expect(offline('/learn/u2/2-1-1/')).toBe(false);
+  });
+});
+
+
+describe('도메인 뿌리에 있는 공개 사이트(판 1.10.0 — DECISIONS C247)', () => {
+  it('siteTopLevel: 맨 위 이름을 글자 차례로 한 번씩 늘어놓고, 옛 경로 폴더·서비스 워커 파일·빈 이름은 뺀다', () => {
+    expect(siteTopLevel(['learn', 'sw.js', '_astro', 'ai-physical-computing', 'index.html', 'learn', ''], '/ai-physical-computing')).toEqual([
+      '_astro',
+      'index.html',
+      'learn',
+    ]);
+    // 다시 만들어도(이미 sw.js·정리용 워커 폴더가 있는 dist) 같은 목록 = 같은 판 번호
+    expect(siteTopLevel(['learn', '_astro', 'index.html'], '/ai-physical-computing')).toEqual(siteTopLevel(['index.html', 'sw.js', 'ai-physical-computing', '_astro', 'learn']));
+  });
+
+  it('legacyDirName: 옛 하위 경로의 앞뒤 /를 뗀 폴더 이름(없으면 빈 글자)', () => {
+    expect(legacyDirName('/ai-physical-computing')).toBe('ai-physical-computing');
+    expect(legacyDirName('/ai-physical-computing/')).toBe('ai-physical-computing');
+    expect(legacyDirName('')).toBe('');
+    expect(legacyDirName(siteConfig.legacyBase)).toBe('ai-physical-computing');
+  });
+
+  it('buildConfig: topLevel은 줄 때만 설정에 넣고(하위 경로 빌드·오프라인판 설정은 전과 같다), 그 목록도 판 번호에 들어간다', () => {
+    const plain = buildConfig([{ url: BASE_PATH, revision: 'a' }]) as Record<string, unknown>;
+    expect(plain).not.toHaveProperty('topLevel');
+    const rooted = buildConfig([{ url: BASE_PATH, revision: 'a' }], { topLevel: ['_astro', 'learn'] }) as Record<string, unknown>;
+    expect(rooted.topLevel).toEqual(['_astro', 'learn']);
+    expect(rooted.buildId).not.toBe(plain.buildId);
+    expect((buildConfig([{ url: BASE_PATH, revision: 'a' }], { offline: true }) as Record<string, unknown>).topLevel).toBeUndefined();
+  });
+
+  it('옛 주소 정리용 워커: 설치하면 곧바로 활성화하고 활성화하면서 등록을 푼다 — 요청을 가로채지 않고 캐시를 건드리지 않는다', async () => {
+    const code = renderLegacyServiceWorker('/ai-physical-computing');
+    expect(code).toContain('/ai-physical-computing/');
+    const listeners = new Map<string, (event: Record<string, unknown>) => void>();
+    const calls: string[] = [];
+    const waits: Promise<unknown>[] = [];
+    const sandbox: Record<string, unknown> = {
+      addEventListener: (type: string, listener: (event: Record<string, unknown>) => void) => listeners.set(type, listener),
+      skipWaiting: () => {
+        calls.push('skipWaiting');
+        return Promise.resolve();
+      },
+      registration: {
+        unregister: () => {
+          calls.push('unregister');
+          return Promise.resolve(true);
+        },
+      },
+      // caches·fetch·clients는 일부러 두지 않는다 — 쓰면 ReferenceError로 시험이 실패한다
+    };
+    sandbox.self = sandbox;
+    vm.runInNewContext(code, sandbox, { filename: 'legacy-sw.js' });
+    expect([...listeners.keys()].sort()).toEqual(['activate', 'install']);
+    listeners.get('install')?.({ waitUntil: (promise: Promise<unknown>) => waits.push(promise) });
+    listeners.get('activate')?.({ waitUntil: (promise: Promise<unknown>) => waits.push(promise) });
+    await Promise.all(waits);
+    expect(calls).toEqual(['skipWaiting', 'unregister']);
+  });
+
+  it('서비스 워커는 topLevel이 있으면 그 이름으로 시작하는 주소만 다룬다(routeFor 맨 앞)', () => {
+    expect(swSource).toMatch(/const TOP_LEVEL = Array\.isArray\(CONFIG\.topLevel\)/u);
+    expect(swSource).toMatch(/if \(TOP_LEVEL && rest !== '' && !TOP_LEVEL\.has\(rest\.split\('\/'\)\[0\]\)\) \{\s*return null;/u);
   });
 });

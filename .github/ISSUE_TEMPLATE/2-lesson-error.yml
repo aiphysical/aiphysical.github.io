@@ -19,7 +19,7 @@ body:
     attributes:
       label: 차시 주소
       description: 브라우저 주소창의 주소를 복사해 붙여 주세요.
-      placeholder: "https://songdocomputerpark-lang.github.io/ai-physical-computing/learn/u1/1-1-1/"
+      placeholder: "https://songdocomputerpark-lang.github.io/learn/u1/1-1-1/"
     validations:
       required: true
   - type: dropdown

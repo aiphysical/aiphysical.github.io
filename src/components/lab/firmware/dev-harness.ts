@@ -5,7 +5,7 @@
  * P3-10부터 보드 준비 페이지에 컴포넌트가 들어가 보통은 쓰이지 않고, 컴포넌트가 없는 페이지에서 굽기 화면만 시험할 때 쓴다.
  * tests/e2e/esp32-firmware.spec.ts는 페이지에 [data-firmware-flasher]가 없으면 개발 서버(Vite)에서 이 파일을 import해
  * 컴포넌트와 같은 HTML(markup.ts)·같은 CSS·같은 화면 논리(controller.ts)를 그 자리에 그린다.
- *   const harness = await import('/ai-physical-computing/src/components/lab/firmware/dev-harness.ts');
+ *   const harness = await import('/src/components/lab/firmware/dev-harness.ts');
  *   await harness.mountFirmwareFlasherHarness(document.querySelector('#firmware'), { manifest });
  * 빌드 결과(dist/)에는 이 파일이 없다(어느 페이지도 import하지 않음). 페이지에 컴포넌트가 들어가면 테스트는 이 입구를 쓰지 않는다.
  */

@@ -16,11 +16,11 @@ describe('회로 그림 컴포넌트(Container API)', () => {
     const html = await container.renderToString(CircuitFigure, { props: { id: '2-1-2-1' } });
     const figure = circuitById('2-1-2-1')!;
     expect(html).toContain('<figure class="book-circuit" data-circuit="2-1-2-1" data-pagefind-ignore>');
-    expect(html).toContain('src="/ai-physical-computing/images/circuits/third-party/kit-vendor/2-1-2-1.webp"');
+    expect(html).toContain('src="/images/circuits/third-party/kit-vendor/2-1-2-1.webp"');
     expect(html).toContain(`width="${figure.width}" height="${figure.height}" loading="lazy"`);
     expect(html).toContain(`alt="${figure.alt}"`);
     expect(html).toContain(circuitList.captionNote);
-    expect(html).toContain('href="/ai-physical-computing/images/circuits/third-party/kit-vendor/2-1-2-1.webp"');
+    expect(html).toContain('href="/images/circuits/third-party/kit-vendor/2-1-2-1.webp"');
     expect(count(html, /그림 크게 보기/gu)).toBe(1);
   }, 120_000);
 

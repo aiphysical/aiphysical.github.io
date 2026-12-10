@@ -17,7 +17,7 @@
  *  5. 보드 탭이 8초 멈칫해(느린 PC) 컴퓨터 쪽 상대 목록에서 빠졌다 돌아와도 사람 조작 없이 3초 안에 다시 이어지고 값이 다시 흐른다
  *     (판 1.1.1 최종 점검 — 전에는 보드 쪽이 실행 상태를 다시 알리지 않아 connected가 거짓으로 굳었다. 선이 상태를 묻는다: link.ts STATE_QUERY_TEXT).
  *
- * 돌리는 법(개발 서버): PW_BASE_URL=http://localhost:5002/ai-physical-computing/ npx playwright test tests/e2e/ble-pc-tab.spec.ts --project=desktop --workers=1
+ * 돌리는 법(개발 서버): PW_BASE_URL=http://localhost:5002/ npx playwright test tests/e2e/ble-pc-tab.spec.ts --project=desktop --workers=1
  */
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { withBase } from '../../src/lib/url.ts';

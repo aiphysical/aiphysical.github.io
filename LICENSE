@@ -35,7 +35,7 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 제외 조항: sources.yaml(출처 등록부)에 개별 항목으로 표기된 제3자 자료와 공개 라이브러리
 (예: third-party/ 폴더의 파일 — examples/ 안의 third-party/ 폴더 포함, 글꼴, 검색 도구가 만드는 파일)는
 이 라이선스에서 제외되고 각자의 원래 조건을 따라요.
-전체 목록: https://songdocomputerpark-lang.github.io/ai-physical-computing/credits/
+전체 목록: https://songdocomputerpark-lang.github.io/credits/
 
 Scope: This MIT License applies to the site software in this repository (src/, scripts/, tests/ and other
 software newly written for the site, including drawings written as inline SVG code in src/ components) and,

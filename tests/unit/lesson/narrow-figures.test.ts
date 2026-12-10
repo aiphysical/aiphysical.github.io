@@ -107,7 +107,7 @@ function lessonSvgUses(): Map<string, string[]> {
 describe('좁은 그림 주소 만들기', () => {
   it('원래 그림 x.svg → x.narrow.svg(사이트 안 경로, base·?·#는 뗀다), SVG가 아니거나 이미 좁은 그림·바깥 주소면 null', () => {
     expect(narrowFigureSitePath('/images/lessons/1-1-1/agent-cycle.svg')).toBe('/images/lessons/1-1-1/agent-cycle.narrow.svg');
-    expect(narrowFigureSitePath('/ai-physical-computing/images/lessons/1-1-1/agent-cycle.svg?v=2#a')).toBe('/images/lessons/1-1-1/agent-cycle.narrow.svg');
+    expect(narrowFigureSitePath('/images/lessons/1-1-1/agent-cycle.svg?v=2#a')).toBe('/images/lessons/1-1-1/agent-cycle.narrow.svg');
     expect(narrowFigureSitePath('/images/lessons/1-1-1/recognition.webp')).toBeNull();
     expect(narrowFigureSitePath('/images/lessons/1-1-1/agent-cycle.narrow.svg')).toBeNull();
     expect(narrowFigureSitePath('https://example.com/a.svg')).toBeNull();

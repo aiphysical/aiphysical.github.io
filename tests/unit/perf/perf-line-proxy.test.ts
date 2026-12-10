@@ -42,7 +42,7 @@ describe('회선 조건 값(LINE_PROFILES)', () => {
   });
 
   it('지나갈 호스트: 시험하는 사이트 + 실습실의 바깥 출처(jsDelivr)', () => {
-    expect(lineAllowHosts('http://localhost:4329/ai-physical-computing/', ['https://cdn.jsdelivr.net'])).toEqual(['localhost', 'cdn.jsdelivr.net']);
+    expect(lineAllowHosts('http://localhost:4329/', ['https://cdn.jsdelivr.net'])).toEqual(['localhost', 'cdn.jsdelivr.net']);
     expect(lineAllowHosts('https://songdocomputerpark-lang.github.io/ai-physical-computing/', ['https://cdn.jsdelivr.net'])).toEqual([
       'songdocomputerpark-lang.github.io',
       'cdn.jsdelivr.net',

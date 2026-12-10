@@ -30,8 +30,8 @@ describe('교과서 차례(bookSidebarOutline)', () => {
   it('앞 부속·대단원 시작·중단원 묶음·대단원 마무리가 쪽 순서대로 묶인다', () => {
     expect(outline.groups.map((group) => group.title)).toEqual(['시작', '2단원 시작', '2단원 · 01 디스플레이 장치 제어', '2단원 · 02 출력 장치 제어', '2단원 마무리']);
     expect(outline.groups[2]?.items.map((item) => [item.id, item.label, item.href])).toEqual([
-      ['2-1-1', '2-1-1', '/ai-physical-computing/book/2-1-1/'],
-      ['2-1-2', '2-1-2', '/ai-physical-computing/book/2-1-2/'],
+      ['2-1-1', '2-1-1', '/book/2-1-1/'],
+      ['2-1-2', '2-1-2', '/book/2-1-2/'],
     ]);
   });
 
@@ -65,7 +65,7 @@ describe('웹 차시 단원 목록(unitSidebarOutline)', () => {
     expect(outline.showProgress).toBe(true);
     expect(outline.progressLabel).toBe('2단원');
     const item = outline.groups.flatMap((group) => group.items).find((candidate) => candidate.id === 'u2/2-1-2');
-    expect(item).toMatchObject({ progressId: 'u2/2-1-2', label: '2-1-2', href: '/ai-physical-computing/learn/u2/2-1-2/' });
+    expect(item).toMatchObject({ progressId: 'u2/2-1-2', label: '2-1-2', href: '/learn/u2/2-1-2/' });
   });
 
   it('대단원 마무리 항목은 "II-마무리" 대신 읽히는 이름 "2단원 마무리" 하나만 보인다(차시 id·주소는 그대로)', () => {
@@ -75,7 +75,7 @@ describe('웹 차시 단원 목록(unitSidebarOutline)', () => {
     ];
     const outline = unitSidebarOutline(getLearnUnit(2), withReview, 'u2/review');
     const review = outline.groups.flatMap((group) => group.items).find((candidate) => candidate.id === 'u2/review');
-    expect(review).toMatchObject({ progressId: 'u2/review', label: '', title: '2단원 마무리', href: '/ai-physical-computing/learn/u2/review/' });
+    expect(review).toMatchObject({ progressId: 'u2/review', label: '', title: '2단원 마무리', href: '/learn/u2/review/' });
     expect(JSON.stringify(outline)).not.toContain('II-마무리');
   });
 });

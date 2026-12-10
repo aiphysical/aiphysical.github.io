@@ -20,13 +20,20 @@
 //                                             서비스 워커는 그 설정을 보고 Pyodide 파일을 같은 사이트에서만 받는다(src/sw/sw.js 머리말).
 //                                             이 선택이 없으면 설정은 전과 한 글자도 다르지 않다(온라인 사이트 그대로).
 //
+// 도메인 뿌리에 있는 공개 사이트(판 1.10.0 — DECISIONS C247): 사이트 하위 경로가 사이트 뿌리('/')인 온라인 빌드는 두 가지를 더 한다.
+//   1. 설정에 topLevel(빌드 결과 폴더 바로 아래 이름 목록)을 넣는다 — 범위가 /인 서비스 워커가 같은 계정의 다른 GitHub Pages
+//      프로젝트 사이트(/다른-저장소/…) 요청을 가로채지 않고 이 사이트 주소만 다루게(src/sw/sw.js 머리말).
+//   2. 옛 하위 경로(siteConfig.legacyBase, 판 1.9.4까지의 /ai-physical-computing)에 정리용 워커(<dir>/ai-physical-computing/sw.js)를 둔다 —
+//      옛 주소에 등록돼 있던 서비스 워커를 브라우저가 새로 확인할 때 이것을 받아 스스로 등록을 푼다.
+//   --offline은 둘 다 하지 않고, 앞의 온라인 빌드(build-offline.mjs의 npm run build)가 만든 정리용 워커 폴더를 지운다.
+//
 // 이 파일의 함수는 tests/unit/loading/build-sw.test.ts가 직접 불러 검사한다(순수 함수 부분).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getManifest } from 'workbox-build';
-import { resolveBuildSettings } from '../src/config/site.ts';
+import { resolveBuildSettings, siteConfig } from '../src/config/site.ts';
 import {
   ASSETS_CACHE,
   ASSETS_CACHE_MAX_ENTRIES,
@@ -97,6 +104,41 @@ export function shellAssetsFromHtml(html, basePath) {
   return [...found].sort();
 }
 
+/** 옛 하위 경로의 폴더 이름(앞뒤 / 없음, 예: 'ai-physical-computing'). 옛 경로가 없으면 ''. */
+export function legacyDirName(legacyBase = siteConfig.legacyBase) {
+  return String(legacyBase ?? '').replace(/^\/+|\/+$/gu, '');
+}
+
+/**
+ * 사이트가 도메인 뿌리에 있을 때 서비스 워커가 다룰 주소의 첫 칸 — 빌드 결과 폴더 바로 아래의 이름(파일·폴더)이다(C247).
+ * 옛 주소 정리용 워커가 든 폴더와 서비스 워커 파일 자신은 뺀다(다시 만들어도 설정 = 판 번호가 같게). 글자 차례로 늘어놓는다.
+ * @param {string[]} names 폴더 바로 아래 이름들(fs.readdirSync)
+ * @param {string} [legacyBase]
+ */
+export function siteTopLevel(names, legacyBase = siteConfig.legacyBase) {
+  const skip = new Set([legacyDirName(legacyBase), SW_SCRIPT_NAME, '']);
+  return [...new Set(names)].filter((name) => !skip.has(name)).sort();
+}
+
+/**
+ * 옛 주소(판 1.9.4까지의 공개 사이트 하위 경로)에 남은 서비스 워커를 거두는 정리용 워커의 글(C247).
+ * 옛 주소로 들어온 브라우저가 등록된 워커를 새로 확인하면 이 글을 새 판으로 받아 설치하고, 활성화하면서 등록을 스스로 푼다.
+ * fetch 처리기가 없어 요청은 가로채지 않는다. 캐시는 지우지 않는다 — Cache Storage는 출처마다 하나라 새 주소의 서비스 워커도 같은 캐시(apc-…)를 쓴다.
+ */
+export function renderLegacyServiceWorker(legacyBase = siteConfig.legacyBase) {
+  return [
+    `// 옛 주소(${legacyBase}/)에 등록돼 있던 서비스 워커를 거둔다 — 사이트는 도메인 뿌리로 옮겼다(판 1.10.0, DECISIONS C247).`,
+    '// 요청은 가로채지 않고, 캐시는 새 주소의 서비스 워커와 함께 쓰므로 지우지 않는다. 만드는 곳: scripts/build-sw.mjs',
+    "self.addEventListener('install', () => {",
+    '  self.skipWaiting();',
+    '});',
+    "self.addEventListener('activate', (event) => {",
+    '  event.waitUntil(self.registration.unregister());',
+    '});',
+    '',
+  ].join('\n');
+}
+
 /** 예산 검사. 넘는 파일·전체 크기를 문제 목록으로 돌려준다(빈 목록이면 통과). */
 export function checkPrecacheBudget(entries, limits = { maxFileBytes: PRECACHE_MAX_FILE_BYTES, budgetBytes: PRECACHE_BUDGET_BYTES }) {
   const problems = [];
@@ -116,7 +158,8 @@ export function checkPrecacheBudget(entries, limits = { maxFileBytes: PRECACHE_M
 /**
  * 서비스 워커에 새겨 넣을 설정. buildId가 바뀌면 브라우저가 새 판으로 본다.
  * @param {{ url: string, revision: string | null }[]} precache
- * @param {{ offline?: boolean }} [options] offline: 오프라인 배포판(설정에 offline: true, Pyodide 표는 오프라인 표). 없으면 온라인 사이트 설정 그대로.
+ * @param {{ offline?: boolean, topLevel?: string[] }} [options] offline: 오프라인 배포판(설정에 offline: true, Pyodide 표는 오프라인 표). 없으면 온라인 사이트 설정 그대로.
+ *   topLevel: 사이트가 도메인 뿌리에 있을 때 이 사이트 주소의 첫 칸 목록(siteTopLevel — 서비스 워커가 그 밖의 주소는 다루지 않는다, C247). 없으면 설정에 넣지 않는다.
  */
 export function buildConfig(precache, options = {}) {
   const offline = options.offline === true;
@@ -172,6 +215,10 @@ export function buildConfig(precache, options = {}) {
   if (offline) {
     // 온라인 설정에는 이 칸을 넣지 않는다 — 넣으면 온라인 sw.js의 내용·판 번호가 까닭 없이 바뀐다.
     config.offline = true;
+  }
+  if (Array.isArray(options.topLevel)) {
+    // 하위 경로 빌드·오프라인 배포판 설정에는 이 칸이 없다(그때는 base 아래를 모두 다룬다).
+    config.topLevel = [...options.topLevel];
   }
   config.buildId = crypto.createHash('sha256').update(JSON.stringify(config)).digest('hex').slice(0, 12);
   return config;
@@ -242,14 +289,26 @@ async function main() {
     throw new Error(`사전 캐시 예산을 넘었어요(PD-11).\n${problems.map((problem) => `- ${problem}`).join('\n')}`);
   }
 
+  // 사이트가 도메인 뿌리에 있는 온라인 빌드(공개 사이트 — C247): 이 사이트 주소의 첫 칸만 다루게 하고, 옛 주소에 정리용 워커를 둔다(머리말).
+  const rootSite = BASE_PATH === '/' && !offline;
+  const legacyName = legacyDirName();
+  const topLevel = rootSite ? siteTopLevel(fs.readdirSync(dir)) : undefined;
   const config = buildConfig(
     entries.map(({ url, revision }) => ({ url, revision })),
-    { offline },
+    topLevel ? { offline, topLevel } : { offline },
   );
   const output = renderServiceWorker(fs.readFileSync(SW_SOURCE, 'utf8'), config);
   const outPath = path.join(dir, SW_SCRIPT_NAME);
+  const legacyPath = legacyName === '' ? null : path.join(dir, legacyName, SW_SCRIPT_NAME);
   if (!dry) {
     fs.writeFileSync(outPath, output, 'utf8');
+    if (legacyPath && rootSite) {
+      fs.mkdirSync(path.dirname(legacyPath), { recursive: true });
+      fs.writeFileSync(legacyPath, renderLegacyServiceWorker(), 'utf8');
+    } else if (legacyPath && offline) {
+      // 오프라인 배포판에는 옛 주소가 없다 — 앞의 온라인 빌드(npm run build의 postbuild)가 만든 정리용 워커 폴더를 지운다.
+      fs.rmSync(path.dirname(legacyPath), { recursive: true, force: true });
+    }
   }
   console.log(
     `[서비스 워커] ${dry ? '(시험) ' : ''}${offline ? '(오프라인 배포판) ' : ''}${path.relative(rootDir, outPath)} — 셸 ${entries.length}개 ${Math.round(total / 1024)}KB ` +
@@ -260,6 +319,11 @@ async function main() {
   }
   if (skipped.length > 0) {
     console.log(`  (상한을 넘어 빼놓음: ${skipped.join(', ')})`);
+  }
+  if (topLevel && legacyPath) {
+    console.log(
+      `  · 도메인 뿌리 사이트: 다루는 첫 칸 ${topLevel.length}개, 옛 주소 정리용 워커 ${path.relative(rootDir, legacyPath).split(path.sep).join('/')}${dry ? '(시험 — 만들지 않음)' : ''}`,
+    );
   }
 }
 

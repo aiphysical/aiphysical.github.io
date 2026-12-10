@@ -24,7 +24,7 @@ export default defineConfig({
   // 끝 슬래시 정책: 내부 주소는 항상 /로 끝낸다. 근거는 네 가지다.
   // 1) build.format 'directory'는 start/index.html을 만들고, GitHub Pages는 /start를 /start/로
   //    301 이동시킨다(2026-09-15 GitHub Pages 응답으로 확인). 처음부터 /를 붙이면 이동이 한 번 줄어든다.
-  // 2) 'always'면 import.meta.env.BASE_URL이 '/ai-physical-computing/'처럼 /로 끝나서
+  // 2) 'always'면 import.meta.env.BASE_URL이 '/'(공개 사이트 — 판 1.10.0부터 도메인 뿌리)나 '/하위-경로/'처럼 /로 끝나서
   //    `${import.meta.env.BASE_URL}start/`처럼 이어 붙여도 주소가 깨지지 않는다.
   // 3) 개발 서버가 /로 끝나지 않는 주소를 경고 페이지로 보여 줘 링크 실수를 일찍 찾는다.
   // 4) PLAN §2.1 사이트 지도의 주소가 모두 /로 끝난다.

@@ -4,7 +4,7 @@
 // 실제 보드 대신 모의 시리얼(tests/e2e/helpers/serial.ts)과 모의 ESP32 ROM 부트로더 플러그인(src/lab/firmware/mock/serial-plugin.ts)을 쓴다.
 // 모의 보드에서 된 것은 실물의 증거가 아니다 — 실물은 PLAN 부록 B-2·운영자 할 일 2번("확인 필요").
 // 펌웨어 파일은 저장소에 없으므로(통합 때 배치) 흐름 검사는 테스트가 만든 가짜 ESP32 이미지를 page.route로 주고 화면의 목록도 그 이미지에 맞춘다.
-// 실행(병렬 제작): PW_BASE_URL=http://localhost:4506/ai-physical-computing/ npx playwright test tests/e2e/start-board.spec.ts --project=desktop
+// 실행(병렬 제작): PW_BASE_URL=http://localhost:4506/ npx playwright test tests/e2e/start-board.spec.ts --project=desktop
 import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Locator, type Page } from '@playwright/test';

@@ -9,7 +9,7 @@
 // 영상 처리 실습실 검사는 [입력 켜기]만 쓰므로 파이썬을 기다리지 않는다(파이썬은 뒤에서 받아지지만 검사와 상관없다).
 // 1.1.0 검토 반영(2026-09-29): 안내 단추·점검 단추를 키보드로 눌러도 초점이 문서로 사라지지 않고, 휴대폰에서 안내가 화면 밖이면 화면 안으로 오고,
 // 풀리면 콘솔에도 한 줄, 점검 [결과 복사] 글에는 장치 이름 대신 번호·종류만(사람 이름이 든 장치 이름 — 연속성 카메라).
-// 실행: PW_BASE_URL=http://localhost:5001/ai-physical-computing/ npx playwright test tests/e2e/camera.spec.ts --project=desktop
+// 실행: PW_BASE_URL=http://localhost:5001/ npx playwright test tests/e2e/camera.spec.ts --project=desktop
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { getPage } from '../../src/config/nav.ts';

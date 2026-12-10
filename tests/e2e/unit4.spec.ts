@@ -14,7 +14,7 @@
  *      프로세스 메모리)를 재어 표로 남긴다(testInfo 첨부 + 표준 출력). `UNIT4_PERF=full`이면 웹캠(가짜 카메라)+얼굴 모델과
  *      영상 처리·ESP32 실습실 단독 비교까지 잰다. `UNIT4_PERF_OUT=<파일>`이면 표를 그 파일에도 쓴다.
  *
- * 돌리는 법(병렬 제작 — 개발 서버): PW_BASE_URL=http://localhost:4708/ai-physical-computing/ npx playwright test tests/e2e/unit4.spec.ts --project=desktop --workers=1
+ * 돌리는 법(병렬 제작 — 개발 서버): PW_BASE_URL=http://localhost:4708/ npx playwright test tests/e2e/unit4.spec.ts --project=desktop --workers=1
  * 파이썬 두 벌을 띄우는 무거운 검사라 한 파일 안에서는 차례로 돈다(describe mode 'default'). 8GB 컴퓨터에서는 --workers=1을 권한다.
  * 개발 서버에 대고 돌릴 때 다른 사람이 파일을 저장하면 Vite가 페이지를 새로 고쳐 실행이 끊길 수 있다(빌드 결과·CI에는 없다 — README 5.3).
  */

@@ -8,9 +8,18 @@ describe('사이트 설정 한 곳(src/config/site.ts)', () => {
     expect(siteConfig.name).toBe('AI 피지컬 컴퓨팅 오픈랩');
   });
 
-  it('GitHub Pages 프로젝트 사이트 주소(도메인과 base)가 맞다', () => {
+  it('GitHub Pages 사용자 사이트 주소(도메인 뿌리 — base 없음)가 맞다(판 1.10.0, DECISIONS C247)', () => {
     expect(siteConfig.origin).toBe('https://songdocomputerpark-lang.github.io');
-    expect(siteConfig.base).toBe('/ai-physical-computing');
+    expect(siteConfig.base).toBe('');
+    expect(siteConfig.publicBase).toBe('');
+    expect(siteConfig.repositoryUrl).toBe('https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io');
+  });
+
+  it('판 1.9.4까지의 옛 하위 경로를 기억한다 — 옛 링크를 새 주소로 넘기는 데 쓴다(404 쪽·옛 주소 정리용 서비스 워커)', () => {
+    expect(siteConfig.legacyBase).toBe('/ai-physical-computing');
+    expect(siteConfig.legacyBase).not.toBe(siteConfig.publicBase);
+    // 사용자 사이트 저장소 이름 = 도메인(계정 이름 + .github.io) — 이름이 다르면 GitHub Pages가 하위 경로를 붙인다
+    expect(siteConfig.repositoryUrl.endsWith(`/${new URL(siteConfig.origin).hostname}`)).toBe(true);
   });
 
   it('astro.config.mjs가 site.ts의 도메인·base를 그대로 쓰고 끝 슬래시를 항상 붙인다', () => {

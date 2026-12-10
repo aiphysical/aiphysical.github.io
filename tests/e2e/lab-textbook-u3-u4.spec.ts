@@ -12,7 +12,7 @@
 //   f097 두 눈 깜박임으로 오른쪽 클릭 → 재생 입력 '눈 깜빡이기'에서 "우클릭 실행!"이 콘솔에 나옴
 // 카메라 없이 합성 재생 입력(PD-30)만 쓴다. 모델 파일(.task)이 없어도 돈다.
 //
-// 실행: PW_BASE_URL=http://localhost:4501/ai-physical-computing/ npx playwright test tests/e2e/lab-textbook-u3-u4.spec.ts --project=desktop
+// 실행: PW_BASE_URL=http://localhost:4501/ npx playwright test tests/e2e/lab-textbook-u3-u4.spec.ts --project=desktop
 import { expect, test, type Page } from '@playwright/test';
 import { labRoot, waitDone } from './helpers/lab.ts';
 import { FRAME_TIMEOUT, openVisionLab, waitFrames } from './helpers/vision.ts';

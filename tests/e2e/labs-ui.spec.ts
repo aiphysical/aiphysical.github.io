@@ -11,7 +11,7 @@
  *   6. 예제 갤러리: 단원 색 띠, 카드 전체가 눌림, 카드 안 다른 링크는 따로 눌림.
  *   7. 320px에서 가로 넘침 0.
  *
- * 돌리는 법: PW_BASE_URL=http://localhost:5305/ai-physical-computing/ npx playwright test tests/e2e/labs-ui.spec.ts --project=desktop
+ * 돌리는 법: PW_BASE_URL=http://localhost:5305/ npx playwright test tests/e2e/labs-ui.spec.ts --project=desktop
  */
 import { expect, test, type Page } from '@playwright/test';
 import { getPage } from '../../src/config/nav.ts';

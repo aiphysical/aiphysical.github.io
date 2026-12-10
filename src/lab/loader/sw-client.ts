@@ -11,6 +11,7 @@
  * - 주소에 ?sw=off 를 붙이면 등록을 풀고 캐시를 지운다(비상구). 학생에게 알려 줄 수 있는 유일한 되돌리기 방법이다.
  * - 서비스 워커가 보내는 파일 받기 진행(apc:download)은 onDownload()로 받는다.
  */
+import { siteConfig } from '../../config/site.ts';
 import { withBase } from '../../lib/url.ts';
 import {
   CONTROLLER_WAIT_MS,
@@ -66,6 +67,18 @@ export function swQuery(search: string): string | null {
   }
 }
 
+/**
+ * 이 사이트의 서비스 워커 등록인지(범위 주소 = 사이트 뿌리, 또는 옛 주소 siteConfig.legacyBase — 판 1.10.0, C247).
+ * 사이트가 도메인 뿌리에 있으면 같은 계정의 다른 GitHub Pages 사이트(/다른-저장소/)의 등록도 이 출처에 있으므로,
+ * "범위가 사이트 뿌리로 시작하는가"로 고르면 남의 등록까지 풀린다 — 범위가 꼭 같은 것만 고른다.
+ */
+export function isSiteRegistrationScope(scope: string, origin: string): boolean {
+  const own = new URL(serviceWorkerScope(), origin).href;
+  const legacyBase: string = siteConfig.legacyBase;
+  const legacy = legacyBase === '' ? null : new URL(`${legacyBase}/`, origin).href;
+  return scope === own || (legacy !== null && legacy !== own && scope === legacy);
+}
+
 /** 이 사이트가 만든 캐시를 모두 지우고 등록을 푼다(?sw=off, 문제 해결용). 지운 캐시 수를 돌려준다. */
 export async function unregisterServiceWorker(): Promise<number> {
   let removed = 0;
@@ -75,7 +88,7 @@ export async function unregisterServiceWorker(): Promise<number> {
   try {
     const registrations = await navigator.serviceWorker.getRegistrations();
     for (const registration of registrations) {
-      if (registration.scope.startsWith(new URL(serviceWorkerScope(), location.origin).href)) {
+      if (isSiteRegistrationScope(registration.scope, location.origin)) {
         await registration.unregister();
       }
     }

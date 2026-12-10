@@ -7,7 +7,7 @@
  * 저작권·사칭 금지(SPEC §8): 실제 포털·검색 사이트의 화면 구성·로고·색을 흉내 내지 않는다. 주소창과 검색창은 도형과 글자만 쓰고,
  * 검색 결과는 **이 사이트 안의 학습 내용**(src/config/nav.ts의 진짜 쪽 목록)만 보여 준다. 진짜 인터넷 요청은 한 번도 나가지 않는다.
  *
- * 허용 목록(allowlist): 이 사이트 주소(songdocomputerpark-lang.github.io/ai-physical-computing/ 또는 localhost의 같은 하위 경로)면
+ * 허용 목록(allowlist): 이 사이트 주소(songdocomputerpark-lang.github.io/ — 판 1.10.0부터 도메인 뿌리 — 또는 localhost의 같은 하위 경로)면
  * "우리 사이트 주소예요 — 진짜로 열어 볼 수 있어요"라고 알리고(화면이 패널에 진짜 링크를 둔다), 그 밖의 주소는
  * "가상 브라우저에서만 열려요"라고 알린다. 어느 쪽이든 가상 브라우저 안에서만 움직인다.
  */
@@ -125,6 +125,13 @@ export interface UrlInfo {
   readonly notice: string;
 }
 
+/** 이 사이트의 맨 위 이름(learn·labs·book … — src/config/nav.ts의 쪽 주소 첫 칸) */
+const SITE_TOP_LEVEL: ReadonlySet<string> = new Set(
+  flattenPages()
+    .map((page) => page.path.split('/')[1] ?? '')
+    .filter((name) => name !== ''),
+);
+
 /** 이 사이트로 보는 주소: 배포 주소, localhost·127.0.0.1의 같은 하위 경로, 하위 경로로 시작하는 상대 주소 */
 function sitePathOf(url: string): string | null {
   const text = url.trim();
@@ -132,7 +139,7 @@ function sitePathOf(url: string): string | null {
     return null;
   }
   // 설정의 글자 그대로 타입이 좁혀지지 않게 string으로 받는다(사용자 도메인을 연결해 ''로 바꾸는 경우 — src/lib/url.ts와 같은 규칙).
-  const base: string = siteConfig.base; // '/ai-physical-computing'
+  const base: string = siteConfig.base; // 공개 사이트는 ''(도메인 뿌리 — C247), 하위 경로로 빌드하면 '/이름'
   let pathname: string | null = null;
   const match = /^https?:\/\/([^/]+)(\/.*)?$/iu.exec(text);
   if (match) {
@@ -153,7 +160,14 @@ function sitePathOf(url: string): string | null {
     return null;
   }
   const rest = base === '' ? withoutQuery : withoutQuery.slice(base.length) || '/';
-  return rest.startsWith('/') ? rest : `/${rest}`;
+  const sitePath = rest.startsWith('/') ? rest : `/${rest}`;
+  // 사이트가 도메인 뿌리에 있으면(공개 사이트 — 판 1.10.0, C247) 같은 도메인에 계정의 다른 GitHub Pages 사이트(/다른-저장소/)도 있다.
+  // 이 사이트의 맨 위 이름(사이트 지도의 쪽들)으로 시작하는 주소만 우리 사이트로 본다 — 하위 경로로 빌드할 때 base 밖을 남의 주소로 보던 것과 같은 뜻.
+  const first = sitePath.split('/')[1] ?? '';
+  if (base === '' && first !== '' && !SITE_TOP_LEVEL.has(first)) {
+    return null;
+  }
+  return sitePath;
 }
 
 const OUTSIDE_NOTICE = '이 주소는 가상 브라우저에서만 열려요. 진짜 인터넷에는 가지 않아요(학생 컴퓨터 밖으로 아무것도 보내지 않아요).';

@@ -1,8 +1,9 @@
 /**
  * 사이트 안 주소 도우미(PLAN §2.1, DECISIONS C7).
  *
- * 사이트는 GitHub Pages의 하위 경로(base, 예: /ai-physical-computing)에 올라가고, 페이지 주소는 항상 /로 끝난다
+ * 사이트는 GitHub Pages에 올라가고(판 1.10.0부터 도메인 뿌리 — base '', DECISIONS C247. 하위 경로로 빌드하면 base가 그 경로), 페이지 주소는 항상 /로 끝난다
  * (astro.config.mjs의 trailingSlash: 'always'). 그래서 사이트 안 링크는 손으로 적지 않고 이 파일의 함수로 만든다.
+ * 아래 보기는 base가 /ai-physical-computing(판 1.9.4까지의 공개 사이트)일 때의 값이다 — base가 ''이면 앞의 /ai-physical-computing만 빠진다.
  *
  *   withBase('start/student/')         → '/ai-physical-computing/start/student/'
  *   withBase('/credits/#third-party')  → '/ai-physical-computing/credits/#third-party'

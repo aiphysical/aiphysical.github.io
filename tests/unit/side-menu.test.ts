@@ -12,7 +12,7 @@ import {
 import { fractionText, sideMenuStartsOpen, sideMenuStorageName } from '../../src/layouts/partials/side-menu-client.ts';
 import { STORAGE_KEY_PREFIX, isValidStorageName } from '../../src/lib/storage.ts';
 
-const BASE = '/ai-physical-computing/';
+const BASE = '/';
 
 function flat(pathname: string) {
   return sideMenuGroups(pathname).flatMap((group) => group.links.flatMap((link) => [link, ...link.children]));

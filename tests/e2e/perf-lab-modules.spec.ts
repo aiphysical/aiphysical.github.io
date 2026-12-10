@@ -10,7 +10,7 @@
 //     와도 받아 블루투스 칸이 열린다.
 //  4. 코드 모양으로 못 알아본 import(`__import__('se' + 'rial')`)도 파이썬 요청이 오면 무리를 받아 처리한다(요청 자리).
 //
-// 돌리는 법: PW_BASE_URL=http://localhost:4901/ai-physical-computing/ npx playwright test tests/e2e/perf-lab-modules.spec.ts --project=desktop
+// 돌리는 법: PW_BASE_URL=http://localhost:4901/ npx playwright test tests/e2e/perf-lab-modules.spec.ts --project=desktop
 // (npm run perf:measure·npm run test:e2e에도 들어 있다 — 데스크톱에서만 돈다)
 import { expect, test, type Page, type Response } from '@playwright/test';
 import { COMM_MODULE_IDS, commModuleOf, commModulesForLab } from '../../scripts/perf-rules.mjs';

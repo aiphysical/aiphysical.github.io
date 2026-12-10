@@ -41,25 +41,25 @@ describe('무거운 라이브러리 알아보기', () => {
   it('주소로: 개발 서버·빌드·CDN', () => {
     const cases: [string, string | null][] = [
       ['https://cdn.jsdelivr.net/pyodide/v314.0.7/full/pyodide.asm.wasm', 'pyodide'],
-      ['http://localhost:4329/ai-physical-computing/vendor/pyodide/314.0.7/numpy-2.4.6-cp314-cp314-pyodide_2026_0_wasm32.whl', 'pyodide'],
-      ['http://localhost:4329/ai-physical-computing/_astro/worker-CiNf00zD.js', 'pyodide'],
+      ['http://localhost:4329/vendor/pyodide/314.0.7/numpy-2.4.6-cp314-cp314-pyodide_2026_0_wasm32.whl', 'pyodide'],
+      ['http://localhost:4329/_astro/worker-CiNf00zD.js', 'pyodide'],
       ['http://localhost:4901/src/lab/runtime/worker.ts?worker_file&type=module', 'pyodide'],
-      ['http://localhost:4329/ai-physical-computing/vendor/mediapipe/0.10.35/wasm/vision_wasm_internal.wasm', 'mediapipe'],
-      ['http://localhost:4329/ai-physical-computing/models/hand_landmarker.task', 'mediapipe'],
-      ['http://localhost:4329/ai-physical-computing/_astro/vision_bundle.BuJ97If5.js', 'mediapipe'],
+      ['http://localhost:4329/vendor/mediapipe/0.10.35/wasm/vision_wasm_internal.wasm', 'mediapipe'],
+      ['http://localhost:4329/models/hand_landmarker.task', 'mediapipe'],
+      ['http://localhost:4329/_astro/vision_bundle.BuJ97If5.js', 'mediapipe'],
       ['http://localhost:4901/node_modules/.vite/deps/@mediapipe_tasks-vision.js?v=1', 'mediapipe'],
-      ['http://localhost:4329/ai-physical-computing/_astro/blockly_compressed.wIarNWjc.js', 'blockly'],
+      ['http://localhost:4329/_astro/blockly_compressed.wIarNWjc.js', 'blockly'],
       ['http://localhost:4901/node_modules/.vite/deps/blockly_core.js?v=2', 'blockly'],
-      ['http://localhost:4329/ai-physical-computing/_astro/mqtt.esm.DJxwHEmv.js', 'mqtt'],
+      ['http://localhost:4329/_astro/mqtt.esm.DJxwHEmv.js', 'mqtt'],
       ['http://localhost:4901/node_modules/.vite/deps/mqtt.js?v=3', 'mqtt'],
       ['http://localhost:4901/node_modules/.vite/deps/@codemirror_view.js?v=4', 'codemirror'],
       ['http://localhost:4901/node_modules/esptool-js/lib/index.js', 'esptool'],
-      ['http://localhost:4329/ai-physical-computing/firmware/v1.29.0/ESP32_GENERIC-20260101-v1.29.0.bin', 'esptool'],
+      ['http://localhost:4329/firmware/v1.29.0/ESP32_GENERIC-20260101-v1.29.0.bin', 'esptool'],
       // 무거운 라이브러리가 아닌 것
-      ['http://localhost:4329/ai-physical-computing/_astro/url.0eqcnGz4.js', null],
-      ['http://localhost:4329/ai-physical-computing/_astro/mqtt.D1UJSqgx.js', null],
-      ['http://localhost:4329/ai-physical-computing/fonts/pretendard/woff2-dynamic-subset/PretendardVariable.subset.12.woff2', null],
-      ['http://localhost:4329/ai-physical-computing/images/lessons/1-1-1/recognition.webp', null],
+      ['http://localhost:4329/_astro/url.0eqcnGz4.js', null],
+      ['http://localhost:4329/_astro/mqtt.D1UJSqgx.js', null],
+      ['http://localhost:4329/fonts/pretendard/woff2-dynamic-subset/PretendardVariable.subset.12.woff2', null],
+      ['http://localhost:4329/images/lessons/1-1-1/recognition.webp', null],
     ];
     for (const [url, expected] of cases) {
       expect(heavyLibraryOf(url), url).toBe(expected);
@@ -67,7 +67,7 @@ describe('무거운 라이브러리 알아보기', () => {
   });
 
   it('본문 표식으로: 청크 이름이 바뀌어도 알아본다. 이름만 든 글(package.json을 묶은 청크)은 잡지 않는다', () => {
-    const chunk = 'http://localhost:4329/ai-physical-computing/_astro/lab-shell.C8WkVNFK.js';
+    const chunk = 'http://localhost:4329/_astro/lab-shell.C8WkVNFK.js';
     expect(heavyLibraryOf(chunk, 'const s=".cm-scroller{overflow:auto}";')).toBe('codemirror');
     expect(heavyLibraryOf(chunk, 'e.clientId="mqttjs_"+Math.random()')).toBe('mqtt');
     expect(heavyLibraryOf(chunk, 'this.info("Detecting chip type... ")')).toBe('esptool');
@@ -75,7 +75,7 @@ describe('무거운 라이브러리 알아보기', () => {
     expect(heavyLibraryOf(chunk, 'class FilesetResolver{}')).toBe('mediapipe');
     expect(heavyLibraryOf(chunk, 'g.setAttribute("class","blocklyMainBackground")')).toBe('blockly');
     // package.json이 통째로 든 청크(1.0.0까지의 src/config/site.ts — 1.1.0부터는 판 글자만, 미해결 202) — 의존성 이름만 있다
-    expect(heavyLibraryOf('http://localhost:4329/ai-physical-computing/_astro/url.0eqcnGz4.js', '{"dependencies":{"esptool-js":"0.6.1","mqtt":"5.15.2","blockly":"13.3.0","@mediapipe/tasks-vision":"0.10.35"},"devDependencies":{"pyodide":"314.0.7"}}')).toBeNull();
+    expect(heavyLibraryOf('http://localhost:4329/_astro/url.0eqcnGz4.js', '{"dependencies":{"esptool-js":"0.6.1","mqtt":"5.15.2","blockly":"13.3.0","@mediapipe/tasks-vision":"0.10.35"},"devDependencies":{"pyodide":"314.0.7"}}')).toBeNull();
     expect(HEAVY_LIBRARIES.map((item) => item.id)).toEqual(['pyodide', 'mediapipe', 'blockly', 'mqtt', 'codemirror', 'esptool']);
   });
 
@@ -106,14 +106,14 @@ describe('통신 모듈 청크 알아보기', () => {
   it('개발 서버·빌드 주소에서 모듈 id를 읽는다', () => {
     expect(commModuleOf('http://localhost:4901/src/lab/modules/vision-bridge/index.ts')).toBe('vision-bridge');
     expect(commModuleOf('http://localhost:4901/src/lab/modules/web-bluetooth/index.ts?t=123')).toBe('web-bluetooth');
-    expect(commModuleOf('http://localhost:4329/ai-physical-computing/_astro/data-port.9P7F8Ii2.js')).toBe('data-port');
-    expect(commModuleOf('http://localhost:4329/ai-physical-computing/_astro/ble-pc.CZHREPbY.js')).toBe('ble-pc');
-    expect(commModuleOf('http://localhost:4329/ai-physical-computing/_astro/mqtt.D1UJSqgx.js')).toBe('mqtt');
-    expect(commModuleOf('http://localhost:4329/ai-physical-computing/_astro/bridge-pc.Ab12Cd34.js')).toBe('bridge-pc');
+    expect(commModuleOf('http://localhost:4329/_astro/data-port.9P7F8Ii2.js')).toBe('data-port');
+    expect(commModuleOf('http://localhost:4329/_astro/ble-pc.CZHREPbY.js')).toBe('ble-pc');
+    expect(commModuleOf('http://localhost:4329/_astro/mqtt.D1UJSqgx.js')).toBe('mqtt');
+    expect(commModuleOf('http://localhost:4329/_astro/bridge-pc.Ab12Cd34.js')).toBe('bridge-pc');
     expect(commModuleOf('http://localhost:4901/src/lab/modules/bridge-pc/index.ts')).toBe('bridge-pc');
     // 통신 모듈이 아닌 것
-    expect(commModuleOf('http://localhost:4329/ai-physical-computing/_astro/mqtt.esm.DJxwHEmv.js')).toBeNull();
-    expect(commModuleOf('http://localhost:4329/ai-physical-computing/_astro/loading.BBE3g6xi.js')).toBeNull();
+    expect(commModuleOf('http://localhost:4329/_astro/mqtt.esm.DJxwHEmv.js')).toBeNull();
+    expect(commModuleOf('http://localhost:4329/_astro/loading.BBE3g6xi.js')).toBeNull();
     expect(commModuleOf('http://localhost:4901/src/lab/modules/board/index.ts')).toBeNull();
     expect(commModuleOf('http://localhost:4901/src/lab/modules/vision-bridge/link.ts')).toBeNull();
   });

@@ -10,9 +10,14 @@
  * 검색 상자 폼의 data-suggest가 머리글과 같은 검색 자동 완성을 켠다(구역 B의 search-suggest.ts — 머리글 폼 스크립트가 쪽마다 불러 와 이 폼도 켠다).
  * data-not-found-search는 이 폼을 가리키는 표시다.
  *
- * 판 1.7.1(C224): 메신저·채팅이 한국어 문장 속 주소에 괄호·조사를 붙여 링크로 만들면("…/ai-physical-computing/)가") 여기로 온다.
+ * 판 1.7.1(C224): 메신저·채팅이 한국어 문장 속 주소에 괄호·조사를 붙여 링크로 만들면("…/learn/u1/1-1-1/)가") 여기로 온다.
  * 제목 아래 [data-not-found-suggest] 줄은 스크립트가 주소의 군더더기를 떼고(src/lib/address-cleanup.ts cleanPagePath) 그 쪽이 정말 있는지
  * 받아 본 뒤에만 "혹시 이 쪽을 찾으셨나요?" + 그 쪽 제목 링크로 보인다. 그냥 없는 쪽·인터넷이 끊긴 때는 그대로 숨는다.
+ *
+ * 판 1.10.0(C247): 사이트가 …github.io/ai-physical-computing/ 에서 도메인 뿌리(…github.io/)로 옮겼다. 옛 주소(교과서·교안·QR 코드·즐겨찾기)는
+ * 저장소 안에 없는 경로라 GitHub Pages가 이 쪽을 보여 준다. <head> 끝의 짧은 스크립트가 쪽을 그리기 전에 옛 하위 경로(siteConfig.legacyBase)를
+ * 떼고 같은 쪽의 새 주소로 곧바로 넘긴다(?검색어·#위치 그대로, 기록에 404 쪽을 남기지 않게 location.replace). 경로 뒤 글자가 영문·숫자·'-'면
+ * (…/ai-physical-computing-notes/ 같은 다른 이름) 넘기지 않고, 군더더기가 붙은 옛 주소("…/ai-physical-computing)가")는 넘긴 뒤 위 안내가 맡는다.
  */
 import Icon from '../components/common/Icon.astro';
 import { getPage } from '../config/nav.ts';
@@ -34,6 +39,19 @@ const routes = [getPage('start'), getPage('learn'), getPage('labs'), help];
   noindex
   searchIndex={false}
 >
+  <Fragment slot="head">
+    <script is:inline define:vars={{ legacyBase: siteConfig.legacyBase, base: siteConfig.base }}>
+      // 옛 주소(판 1.9.4까지 …/ai-physical-computing/…) → 같은 쪽의 새 주소(C247). 사이트가 지금 그 경로에 있으면 아무것도 하지 않는다.
+      (function () {
+        var path = window.location.pathname;
+        if (!legacyBase || legacyBase === base || path.indexOf(legacyBase) !== 0 || /[A-Za-z0-9-]/.test(path.charAt(legacyBase.length))) {
+          return;
+        }
+        var rest = path.slice(legacyBase.length);
+        window.location.replace(base + (rest.charAt(0) === '/' ? rest : '/' + rest) + window.location.search + window.location.hash);
+      })();
+    </script>
+  </Fragment>
   <h1 class="page-title">페이지를 찾을 수 없어요</h1>
   <p class="lead">주소가 바뀌었거나 아직 없는 페이지예요. 주소를 다시 확인하거나 아래에서 찾아보세요.</p>
   <p class="not-found__suggest" data-not-found-suggest data-site-name={siteConfig.name} hidden>

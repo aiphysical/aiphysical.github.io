@@ -7,7 +7,7 @@
 // 보드: 모의 시리얼(tests/e2e/helpers/serial.ts) + 모의 ESP32 ROM 부트로더 플러그인(src/lab/firmware/mock/serial-plugin.ts).
 //   흉내는 esptool.py --no-stub과 다른 길이·블록 크기를 오류로 대답한다. 흉내에서 된 것은 실물의 증거가 아니다(부록 B-2).
 // 펌웨어 파일: 저장소에 없으므로 테스트가 만든 가짜 ESP32 이미지를 page.route로 주고, 목록(크기·SHA-256)도 그 이미지에 맞춘다.
-// 실행(병렬 제작): PW_BASE_URL=http://localhost:4506/ai-physical-computing/ npx playwright test tests/e2e/esp32-firmware.spec.ts --project=desktop
+// 실행(병렬 제작): PW_BASE_URL=http://localhost:4506/ npx playwright test tests/e2e/esp32-firmware.spec.ts --project=desktop
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';

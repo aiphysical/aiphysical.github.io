@@ -68,7 +68,7 @@ describe('사이트 지도(src/config/nav.ts)', () => {
 
   it('모든 링크(href)는 base가 붙고 /로 끝나며, 설명과 제목이 있다', () => {
     for (const page of [...flattenPages(), ...learnUnits]) {
-      expect(page.href).toBe(`/ai-physical-computing${page.path}`);
+      expect(page.href).toBe(`${page.path}`);
       expect(page.href.endsWith('/')).toBe(true);
       expect(page.title.length).toBeGreaterThan(0);
       expect(page.description.length).toBeGreaterThan(0);
@@ -87,30 +87,30 @@ describe('사이트 지도(src/config/nav.ts)', () => {
   });
 
   it('현재 위치: base가 붙은 주소로도 홈에서부터 길을 찾는다', () => {
-    expect(navTrail('/ai-physical-computing/start/student/').map((page) => page.label)).toEqual(['홈', '시작하기', '학생용']);
-    expect(navTrail('/ai-physical-computing/').map((page) => page.id)).toEqual(['home']);
-    expect(navTrail('/ai-physical-computing/labs/esp32/check/').map((page) => page.id)).toEqual([
+    expect(navTrail('/start/student/').map((page) => page.label)).toEqual(['홈', '시작하기', '학생용']);
+    expect(navTrail('/').map((page) => page.id)).toEqual(['home']);
+    expect(navTrail('/labs/esp32/check/').map((page) => page.id)).toEqual([
       'home',
       'labs',
       'labs-esp32',
       'labs-esp32-check',
     ]);
     // 키트 장치 쪽(/labs/esp32/kit/d-3-11/)은 지도에 없는 쪽이라 가장 가까운 위 쪽(키트 장치 도감)까지 찾는다
-    expect(navTrail('/ai-physical-computing/labs/esp32/kit/d-3-11/').map((page) => page.id)).toEqual(['home', 'labs', 'labs-esp32', 'labs-esp32-kit']);
+    expect(navTrail('/labs/esp32/kit/d-3-11/').map((page) => page.id)).toEqual(['home', 'labs', 'labs-esp32', 'labs-esp32-kit']);
   });
 
   it('사이트 지도에 없는 차시 주소는 가장 가까운 대단원까지 찾는다', () => {
-    expect(navTrail('/ai-physical-computing/learn/u1/1-2-1/').map((page) => page.id)).toEqual(['home', 'learn', 'learn-u1']);
-    expect(navTrail('/ai-physical-computing/없는-곳/').map((page) => page.id)).toEqual(['home']);
+    expect(navTrail('/learn/u1/1-2-1/').map((page) => page.id)).toEqual(['home', 'learn', 'learn-u1']);
+    expect(navTrail('/없는-곳/').map((page) => page.id)).toEqual(['home']);
   });
 
   it('지금 페이지와 섹션을 구분한다', () => {
     const start = getPage('start');
-    expect(isCurrentPage(start, '/ai-physical-computing/start/')).toBe(true);
-    expect(isInSection(start, '/ai-physical-computing/start/')).toBe(false);
-    expect(isInSection(start, '/ai-physical-computing/start/board/')).toBe(true);
-    expect(isInSection(getPage('home'), '/ai-physical-computing/start/')).toBe(false);
-    expect(findPageByPath('/ai-physical-computing/learn/u2/')?.id).toBe('learn-u2');
+    expect(isCurrentPage(start, '/start/')).toBe(true);
+    expect(isInSection(start, '/start/')).toBe(false);
+    expect(isInSection(start, '/start/board/')).toBe(true);
+    expect(isInSection(getPage('home'), '/start/')).toBe(false);
+    expect(findPageByPath('/learn/u2/')?.id).toBe('learn-u2');
   });
 
   it('없는 id를 찾으면 오류를 낸다', () => {

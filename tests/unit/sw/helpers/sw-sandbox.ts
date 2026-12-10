@@ -225,10 +225,12 @@ export interface SwSandbox {
  * 환경 변수 APC_SW_SOURCE_FOR_TEST에 다른 sw.js 경로를 주면 그 글로 돈다(고치기 전 판이 이 검사에서 실패하는지 확인할 때 —
  * 예: git show 7775b6a:src/sw/sw.js > .cache/old-sw.js 뒤 APC_SW_SOURCE_FOR_TEST=.cache/old-sw.js npx vitest run tests/unit/sw).
  */
-export function startServiceWorker(options: { offline?: boolean } = {}): SwSandbox {
+export function startServiceWorker(options: { offline?: boolean; topLevel?: readonly string[] } = {}): SwSandbox {
   const sourcePath = process.env.APC_SW_SOURCE_FOR_TEST ? path.resolve(rootDir, process.env.APC_SW_SOURCE_FOR_TEST) : path.join(rootDir, 'src', 'sw', 'sw.js');
   const source = fs.readFileSync(sourcePath, 'utf8');
-  const config = buildConfig([{ url: BASE_PATH, revision: 'test' }], options.offline ? { offline: true } : {}) as unknown as Record<string, unknown> & {
+  // topLevel: 도메인 뿌리 공개 빌드가 넣는 "이 사이트의 맨 위 이름" 목록(scripts/build-sw.mjs — C247). 주지 않으면 전과 같은 설정이다.
+  const buildOptions = { ...(options.offline ? { offline: true } : {}), ...(options.topLevel ? { topLevel: [...options.topLevel] } : {}) };
+  const config = buildConfig([{ url: BASE_PATH, revision: 'test' }], buildOptions) as unknown as Record<string, unknown> & {
     pyodide: { sizes: Record<string, number>; hashes: Record<string, string>; cdnIndex: string; sitePath: string };
   };
   config.pyodide.sizes = {};

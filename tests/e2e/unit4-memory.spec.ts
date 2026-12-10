@@ -8,7 +8,7 @@
  *
  * `UNIT4_MEMORY_SECONDS=660`처럼 잴 시간을 줄 때만 돈다(`npm run test:e2e`·CI에서는 건너뛴다 — 10분 넘게 걸리는 측정이라).
  * 개발 서버가 아니라 **빌드 결과**로 잰다(PROGRESS 136 "빌드 결과로 10분 이상"): 예) 결과 폴더를 따로 빌드해 미리 보기 서버로 띄우고
- *   PW_BASE_URL=http://127.0.0.1:5012/ai-physical-computing/ UNIT4_MEMORY_SECONDS=660 npx playwright test tests/e2e/unit4-memory.spec.ts --project=desktop --workers=1
+ *   PW_BASE_URL=http://127.0.0.1:5012/ UNIT4_MEMORY_SECONDS=660 npx playwright test tests/e2e/unit4-memory.spec.ts --project=desktop --workers=1
  *
  * 재는 것(helpers/memory-probe.ts — 사이트 코드를 고치지 않고 CDP로): 렌더러·GPU 프로세스 전용 메모리, 쪽과 **파이썬 워커마다**
  * WebAssembly.Memory 크기·자바스크립트 힙·힙 바깥 저장(ArrayBuffer)·Blink 힙, DOM 수, 캔버스 수·면적. UNIT4_MEMORY_EVERY초(기본 30)마다.

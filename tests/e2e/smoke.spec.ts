@@ -1,5 +1,5 @@
 // 스모크 테스트(PLAN §8.1 P1-09): 공통 레이아웃의 핵심이 화면에 뜨는지 짧게 확인한다.
-// 주소는 baseURL(http://localhost:포트/ai-physical-computing/) 기준 상대 경로('./credits/')로 연다.
+// 주소는 baseURL(http://localhost:포트/ — 판 1.10.0부터 사이트 뿌리) 기준 상대 경로('./credits/')로 연다.
 // 앞에 /를 붙이면 base가 빠진 주소가 되니 쓰지 않는다. 사이트 지도의 href(base 포함)는 그대로 써도 된다.
 import { expect, test } from '@playwright/test';
 import { flattenPages, getPage, headerNav } from '../../src/config/nav.ts';

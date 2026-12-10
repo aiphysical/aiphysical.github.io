@@ -19,10 +19,10 @@
  *
  * 병렬 제작(여러 작업 폴더에서 동시에, PLAN §8.2 P2-05~P2-13): 각자 자기 작업 폴더에서 개발 서버를 띄우고 자기 spec만 돌린다.
  *   npm run dev -- --port 4401                      ← 포트는 작업마다 다르게(A 4401 … G 4407, 아래 표는 src/lab/README.md 5절)
- *   PW_BASE_URL=http://localhost:4401/ai-physical-computing/ npx playwright test tests/e2e/module-hands.spec.ts --project=desktop
+ *   PW_BASE_URL=http://localhost:4401/ npx playwright test tests/e2e/module-hands.spec.ts --project=desktop
  * PW_BASE_URL이 있으면 webServer가 없고(빌드·dist/ 없음), globalSetup(가짜 카메라 영상 만들기)은 그대로 돈다. 개발 서버는 검색 색인(Pagefind)이
  * 없어 search.spec는 실패하고, 페이지를 처음 열 때 Vite가 변환하느라 첫 응답이 느리다(2026-09-16 실측: 개발 서버에서도 Pyodide 워커·가짜 카메라·
- * 조절 패널이 미리 보기와 같게 돈다). 주소는 사이트 하위 경로(/ai-physical-computing/)와 끝의 /까지 적는다.
+ * 조절 패널이 미리 보기와 같게 돈다). 주소는 사이트 뿌리(판 1.10.0부터 하위 경로 없음 — 하위 경로로 띄웠으면 그 경로)와 끝의 /까지 적는다.
  */
 import fs from 'node:fs';
 import { chromium, defineConfig, devices, webkit } from '@playwright/test';

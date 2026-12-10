@@ -1,7 +1,7 @@
 // 출처와 라이선스 페이지(P6-04, 2026-09-26): 다시 나누는 파일에 꼭 함께 알릴 것(FFmpeg LGPL·Pagefind GPL·IJG·FreeType·Eigen·펌웨어),
 // 제3자 권리 표기 자료(키트 업체 사진 — PROGRESS 미해결 189), 출판 편집 삽화가 운영자 자료 항목에 적힌 것(미해결 164),
 // 고지 전문 파일 모음이 화면에 보이고, 고지 파일이 모두 열리며 저장소의 파일과 바이트까지 같은지 본다.
-// 주소는 baseURL(…/ai-physical-computing/) 기준 상대 경로('./credits/')로 연다(smoke.spec.ts 머리말).
+// 주소는 baseURL(…/ — 판 1.10.0부터 사이트 뿌리) 기준 상대 경로('./credits/')로 연다(smoke.spec.ts 머리말).
 import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';

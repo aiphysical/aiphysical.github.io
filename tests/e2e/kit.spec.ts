@@ -1,6 +1,6 @@
 // 키트 장치 도감(/labs/esp32/kit/)과 장치 쪽(/labs/esp32/kit/<id>/), 부품 사전의 "예제 보기" 링크, 예제 갤러리의 키트 상자 브라우저 테스트(판 1.5.0 구역 K3b, DECISIONS O19·C155).
 // 실행: npx playwright test tests/e2e/kit.spec.ts (빌드 후 미리 보기 서버를 띄운다, playwright.config.ts). desktop(1366×768)과 mobile(375×812) 두 화면에서 돈다.
-// 병렬 제작: PW_BASE_URL=http://localhost:4954/ai-physical-computing/ npx playwright test tests/e2e/kit.spec.ts
+// 병렬 제작: PW_BASE_URL=http://localhost:4954/ npx playwright test tests/e2e/kit.spec.ts
 // 개수·이름·배선·코드는 모두 데이터 파일(content/kit/devices.yaml)과 예제 파일에서 읽으므로 장치를 더해도 이 검사는 그대로다.
 // 실습실 쪽 동작(키트 예제를 열어 돌리기)은 K3a의 검사가 맡고, 여기서는 [실습실에서 열기] 링크의 주소와 그 쪽이 열리는지(200)까지만 본다.
 import fs from 'node:fs';
