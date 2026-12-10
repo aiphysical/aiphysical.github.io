@@ -130,7 +130,7 @@ describe('릴리스 설명(buildReleaseNotes)', () => {
     expect(notes).toContain(`git 커밋 ${COMMIT.slice(0, 12)} 확인, SHA-256은 받은 날 잰 값(2026-09-29)`);
     expect(notes).toContain(`git commit ${COMMIT.slice(0, 12)} checked, SHA-256 measured when downloaded (2026-09-29)`);
     expect(notes).toContain('<details><summary>크레이트 2개');
-    expect(notes).toContain('(https://songdocomputerpark-lang.github.io/licenses/lgpl.txt)');
+    expect(notes).toContain('(https://aiphysical.github.io/licenses/lgpl.txt)');
     expect(notes).toContain('공식 해시가 없는 1개');
     expect(notes).toContain('압축 안에 적힌 git 커밋이 목록과 같은지 확인');
     // 고정한 값은 "공식"이라고 부르지 않는다

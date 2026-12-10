@@ -63,7 +63,7 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
 $ProjectName = 'ai-physical-computing'
-$UserAgent = 'apc-release-sources/1 (+https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io)'
+$UserAgent = 'apc-release-sources/1 (+https://github.com/aiphysical/aiphysical.github.io)'
 $MetaFiles = @('SHA256SUMS.txt', 'fetch-result.json', 'fetch-result.txt', 'release-notes.md', 'uploaded.json')
 
 function Write-Line([string]$Text, [string]$Color) {

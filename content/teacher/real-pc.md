@@ -116,7 +116,7 @@ mediapipe 1.x는 인식을 하는 동안 사용 기록을 구글 서버(play.goo
 1. 보드를 USB 케이블로 컴퓨터에 이어요. 연결할 포트가 보이지 않으면 보드의 USB 칩에 맞는 :용어[드라이버]를 설치해요. CH340 계열은 [WCH 공식 드라이버](https://www.wch-ic.com/downloads/CH341SER_EXE.html), CP210x 계열은 [Silicon Labs 공식 드라이버](https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers)예요. 원고 120쪽처럼 Windows가 스스로 설치하기도 해요. 자세한 확인 순서는 [보드 준비하기](/start/board/#port-not-found)에 있어요.
 2. 보드에 :용어[MicroPython] :용어[펌웨어]가 있어야 해요. 가장 쉬운 방법은 [보드 준비하기](/start/board/)의 펌웨어 굽기예요(브라우저에서 MicroPython v1.29.0을 구워요). 토니로 하려면 [실행]-[인터프리터 환경설정...]에서 "MicroPython (ESP32)"와 보드가 연결된 포트를 고른 뒤 아래쪽의 "Install or update MicroPython"을 눌러요(토니 5.0도 이 말은 영어로 보여요). 원고 122쪽처럼 family는 ESP32, variant는 Espressif · ESP32 / WROOM을 골라요. 원고 화면의 판은 1.25.0이고, 사이트는 1.29.0으로 확인했어요.
 3. 토니 오른쪽 아래의 인터프리터 이름을 눌러 바꿔요. "MicroPython (ESP32)"를 고르면 코드가 보드에서 돌고, "Local Python 3"을 고르면 컴퓨터에서 돌아요(원고 192쪽, 200쪽).
-4. 보드 코드가 부르는 :용어[라이브러리] 파일은 보드에 먼저 저장해요. 토니에서 라이브러리 파일을 열고 [파일]-[...(으)로 저장](영어 화면 File → Save as...)에서 "MicroPython 장치"를 골라 같은 이름으로 저장해요(원고 125\~126쪽, 191쪽). 사이트가 쓰는 라이브러리 파일은 [저장소의 examples/esp32/lib 폴더](https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/tree/main/examples/esp32/lib)에 있어요. 다른 사람이 만든 파일은 그 안의 `third-party` 폴더에 있어요.
+4. 보드 코드가 부르는 :용어[라이브러리] 파일은 보드에 먼저 저장해요. 토니에서 라이브러리 파일을 열고 [파일]-[...(으)로 저장](영어 화면 File → Save as...)에서 "MicroPython 장치"를 골라 같은 이름으로 저장해요(원고 125\~126쪽, 191쪽). 사이트가 쓰는 라이브러리 파일은 [저장소의 examples/esp32/lib 폴더](https://github.com/aiphysical/aiphysical.github.io/tree/main/examples/esp32/lib)에 있어요. 다른 사람이 만든 파일은 그 안의 `third-party` 폴더에 있어요.
 
 | 파일 | 쓰는 차시 |
 | --- | --- |
@@ -147,7 +147,7 @@ mediapipe 1.x는 인식을 하는 동안 사용 기록을 구글 서버(play.goo
 
 ### 블루투스 통신(3-1-3, 4단원)
 
-1. 컴퓨터 쪽 코드는 `import bluetooth`로 PC용 블루투스 파일을 불러요. 저장소의 [examples/vision/lib/bluetooth.py](https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/blob/main/examples/vision/lib/bluetooth.py)를 받아 코드와 같은 폴더에 두어요(4단원의 일부 예제는 같은 내용의 `bluetooth_lib.py`를 불러요). 이 파일은 bleak 3.0.2에 맞춰 고쳤어요(연결 제한 시간을 연결할 때가 아니라 만들 때 넘겨요).
+1. 컴퓨터 쪽 코드는 `import bluetooth`로 PC용 블루투스 파일을 불러요. 저장소의 [examples/vision/lib/bluetooth.py](https://github.com/aiphysical/aiphysical.github.io/blob/main/examples/vision/lib/bluetooth.py)를 받아 코드와 같은 폴더에 두어요(4단원의 일부 예제는 같은 내용의 `bluetooth_lib.py`를 불러요). 이 파일은 bleak 3.0.2에 맞춰 고쳤어요(연결 제한 시간을 연결할 때가 아니라 만들 때 넘겨요).
 2. 보드에 `ESP32BLE.py`를 저장하고 보드 코드를 실행하면 콘솔에 "ESP32 블루투스 주소:"와 주소가 나와요. 그 주소를 컴퓨터 쪽 코드의 `bluetooth.init('…')` 자리에 붙여 넣어요(원고 197\~198쪽).
 3. 컴퓨터 쪽 코드는 "Local Python 3"에서 실행해요(원고 200쪽).
 

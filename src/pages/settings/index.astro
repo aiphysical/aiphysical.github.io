@@ -14,9 +14,15 @@ import SpeechSetting from '../../components/settings/SpeechSetting.astro';
 import UpcomingSettings from '../../components/settings/UpcomingSettings.astro';
 import { getPage } from '../../config/nav.ts';
 import { PROGRESS_PRIVACY_NOTE } from '../../config/privacy-text.ts';
+import { siteConfig } from '../../config/site.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { MOVE_PAGE_PATH } from '../../lib/move-records.ts';
+import { withBase } from '../../lib/url.ts';
 
 const page = getPage('settings');
+// 판 1.11.0(DECISIONS C248): 예전 주소의 기록을 가져오는 쪽(/move/)으로 가는 링크
+const previousHost = siteConfig.previousOrigin.replace(/^https:\/\//u, '');
+const movePageHref = withBase(MOVE_PAGE_PATH);
 const title = page.title;
 const description = page.description;
 const teacherPage = getPage('start-teacher');
@@ -44,6 +50,10 @@ const teacherPage = getPage('start-teacher');
       </p>
       <p>{PROGRESS_PRIVACY_NOTE} 이때 "서버 음성 인식 허용"도 꺼짐(기본값)으로 돌아가요.</p>
       <ClearRecordsButton id="settings-clear-records" hint={false} />
+      <p data-settings-move>
+        사이트 주소가 <code>{previousHost}</code>에서 지금 주소로 바뀌었어요. 예전 주소에서 쓰던 기록은 예전 링크로 들어오면 저절로 옮겨지고,{' '}
+        <a href={movePageHref}>예전 주소의 기록 옮기기</a>에서 직접 가져올 수도 있어요.
+      </p>
     </section>
   </div>
 

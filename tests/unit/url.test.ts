@@ -14,7 +14,7 @@ afterEach(() => {
   vi.resetModules();
 });
 
-// 판 1.10.0(DECISIONS C247)부터 공개 사이트는 도메인 뿌리(https://songdocomputerpark-lang.github.io/)에 있다 — 보통 실행의 base는 ''.
+// 판 1.10.0(DECISIONS C247)부터 공개 사이트는 도메인 뿌리(https://aiphysical.github.io/)에 있다 — 보통 실행의 base는 ''.
 describe('사이트 안 주소 도우미(src/lib/url.ts) — 공개 사이트(도메인 뿌리)', () => {
   it('사이트 뿌리 주소는 base 끝에 /를 붙인 값이다', () => {
     expect(BASE_PATH).toBe(`${siteConfig.base}/`);
@@ -63,8 +63,8 @@ describe('사이트 안 주소 도우미(src/lib/url.ts) — 공개 사이트(�
   });
 
   it('검색 엔진·공유 미리보기용 전체 주소를 만든다', () => {
-    expect(absoluteUrl('credits/')).toBe('https://songdocomputerpark-lang.github.io/credits/');
-    expect(absoluteUrl('')).toBe('https://songdocomputerpark-lang.github.io/');
+    expect(absoluteUrl('credits/')).toBe('https://aiphysical.github.io/credits/');
+    expect(absoluteUrl('')).toBe('https://aiphysical.github.io/');
   });
 });
 
@@ -113,9 +113,9 @@ describe('사이트 안 주소 도우미 — 하위 경로로 빌드할 때(APC_
 
   it('전체 주소(대표 주소·공유 미리보기)는 이번 빌드의 base와 상관없이 공개 사이트 주소다', async () => {
     const url = await loadWithBase('/ai-physical-computing');
-    expect(url.absoluteUrl('credits/')).toBe('https://songdocomputerpark-lang.github.io/credits/');
+    expect(url.absoluteUrl('credits/')).toBe('https://aiphysical.github.io/credits/');
     expect(url.absoluteUrl(url.stripBase('/ai-physical-computing/learn/u1/1-1-1/'))).toBe(
-      'https://songdocomputerpark-lang.github.io/learn/u1/1-1-1/',
+      'https://aiphysical.github.io/learn/u1/1-1-1/',
     );
   });
 });

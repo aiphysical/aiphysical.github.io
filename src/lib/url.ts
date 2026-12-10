@@ -10,7 +10,7 @@
  *   withBase('search/?q=픽셀')          → '/ai-physical-computing/search/?q=픽셀'
  *   withBase('fonts/pretendard/a.css') → '/ai-physical-computing/fonts/pretendard/a.css' (파일 이름 끝에는 /를 붙이지 않음)
  *   stripBase(Astro.url.pathname)      → '/start/student/'
- *   absoluteUrl('credits/')            → 'https://songdocomputerpark-lang.github.io/ai-physical-computing/credits/'
+ *   absoluteUrl('credits/')            → 'https://aiphysical.github.io/credits/' (공개 사이트 주소 — 이번 빌드의 base와 상관없다)
  *
  * base는 src/config/site.ts 한 곳에서 온다. 사용자 도메인을 연결해 base를 ''로 바꿔도 부르는 코드는 그대로 둔다.
  * 이번 빌드의 base는 환경 변수 APC_BASE로 바뀔 수 있다(오프라인 배포판은 사이트 뿌리 '' — site.ts 머리말). 그래도 absoluteUrl()이 만드는
@@ -103,7 +103,7 @@ const PUBLIC_BASE_PATH = `${siteConfig.publicBase as string}/`;
 
 /**
  * 사이트 밖에서 쓰는 전체 주소(검색 엔진 대표 주소·공유 미리보기 등). 언제나 공개 사이트(GitHub Pages)의 주소다.
- * absoluteUrl('credits/') → 'https://songdocomputerpark-lang.github.io/credits/'
+ * absoluteUrl('credits/') → 'https://aiphysical.github.io/credits/'
  * 페이지 주소(base가 붙은 Astro.url.pathname)는 stripBase()로 먼저 뗀다: absoluteUrl(stripBase(Astro.url.pathname))
  */
 export function absoluteUrl(path: string): string {

@@ -19,7 +19,7 @@ import { ALLOWED_REMOTE_ORIGINS, PYODIDE_CDN_INDEX_URL } from '../../../src/lab/
 import { formatCheckedAt } from '../../../src/lib/capabilities.ts';
 import { BASE_PATH } from '../../../src/lib/url.ts';
 
-const ORIGIN = 'https://songdocomputerpark-lang.github.io';
+const ORIGIN = 'https://aiphysical.github.io';
 
 describe('점검 항목', () => {
   it('id가 영문 소문자·숫자·하이픈이고 겹치지 않는다', () => {

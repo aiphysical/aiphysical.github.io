@@ -32,7 +32,7 @@ import path from 'node:path';
 
 /**
  * @typedef {object} SiteAddress
- * @property {string} origin 사이트 도메인(예: https://songdocomputerpark-lang.github.io)
+ * @property {string} origin 사이트 도메인(예: https://aiphysical.github.io)
  * @property {string} base   이번 빌드의 하위 경로, 끝에 / 없음(예: /ai-physical-computing, 사이트 뿌리면 '')
  * @property {string} [publicBase] 공개 사이트의 하위 경로(없으면 base와 같다). 전체 주소(https://…)로 적힌 사이트 주소는 이 경로로 본다
  */
@@ -131,7 +131,7 @@ export function listFiles(rootDir) {
 }
 
 /**
- * package.json의 homepage(https://songdocomputerpark-lang.github.io/ — 판 1.10.0부터 사이트 뿌리)에서 도메인과 base를 읽는다.
+ * package.json의 homepage(https://aiphysical.github.io/ — 판 1.10.0부터 사이트 뿌리)에서 도메인과 base를 읽는다.
  * src/config/site.ts와 같은 값인지는 단위 테스트(tests/unit/link-check.test.ts)가 확인한다.
  * @param {string} homepage
  * @returns {SiteAddress}

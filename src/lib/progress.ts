@@ -189,6 +189,31 @@ export function sanitizeProgress(raw: unknown): ProgressState {
   };
 }
 
+/** 둘 중 나중에(at이 큰) 본 것. 하나만 있으면 그것. */
+function later<T extends { at: number }>(earlier: T | null, current: T | null): T | null {
+  if (earlier === null) {
+    return current;
+  }
+  if (current === null) {
+    return earlier;
+  }
+  return current.at >= earlier.at ? current : earlier;
+}
+
+/**
+ * 두 진도를 합친다 — 예전 주소에서 옮겨 온 진도(earlier)와 이 주소의 진도(current)(판 1.11.0, src/lib/move-records.ts, DECISIONS C248).
+ * 열어 본·끝낸 차시는 합집합(겹치면 current 쪽 자리), 마지막 차시·실습실은 나중에 본 것이다. 결과도 sanitizeProgress를 거친다(목록 한도 그대로).
+ */
+export function mergeProgress(earlier: ProgressState, current: ProgressState): ProgressState {
+  return sanitizeProgress({
+    version: 1,
+    seen: [...earlier.seen, ...current.seen],
+    done: [...earlier.done, ...current.done],
+    last: later(earlier.last, current.last),
+    lastLab: later(earlier.lastLab, current.lastLab),
+  });
+}
+
 /** 저장한 진도를 읽는다. 없거나 깨졌거나 저장 공간이 막혔으면 빈 진도. */
 export function readProgress(storage?: StorageSource): ProgressState {
   return sanitizeProgress(readJson<unknown>(PROGRESS_STORAGE_NAME, null, storage));

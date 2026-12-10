@@ -14,7 +14,7 @@ body:
       value: |
         제안해 주셔서 고마워요. **이 글은 누구나 볼 수 있어요.** 개인정보는 적지 마세요.
         교과서·참고서를 찍은 사진, 출판사·업체 그림, 블로그·영상 캡처처럼 다른 사람이 만든 자료 파일은 첨부하지 말고, 공개된 주소만 알려 주세요.
-        직접 만든 코드를 붙이면 사이트 예제와 같은 MIT 라이선스로 공개하는 데 동의하는 것으로 봐요([기여 안내](https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/blob/main/CONTRIBUTING.md) 4절).
+        직접 만든 코드를 붙이면 사이트 예제와 같은 MIT 라이선스로 공개하는 데 동의하는 것으로 봐요([기여 안내](https://github.com/aiphysical/aiphysical.github.io/blob/main/CONTRIBUTING.md) 4절).
   - type: textarea
     id: idea
     attributes:

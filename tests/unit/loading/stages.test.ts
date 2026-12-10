@@ -4,7 +4,7 @@ import { PYODIDE_CORE_BYTES, pyodideCdnUrl, pyodideSiteUrl } from '../../../src/
 import { LoadingTracker, knownStageBytes, stageIdForUrl, stageLabel } from '../../../src/lab/loader/stages.ts';
 import { SW_MESSAGE, type DownloadMessage } from '../../../src/lab/loader/constants.ts';
 
-const ORIGIN = 'https://songdocomputerpark-lang.github.io';
+const ORIGIN = 'https://aiphysical.github.io';
 const NUMPY = 'numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl';
 const OPENCV = 'opencv_python-4.11.0.86-cp314-cp314-pyemscripten_2026_0_wasm32.whl';
 

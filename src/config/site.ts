@@ -36,15 +36,16 @@ declare const __APC_VERSION__: string | undefined;
 
 /**
  * 공개 저장소 주소(아래 저장소 링크·이슈·라이선스 파일 주소가 이 값으로 만들어진다).
- * 판 1.10.0(DECISIONS C247)에 저장소 이름을 ai-physical-computing에서 계정의 사용자 사이트 이름으로 바꿨다.
- * 옛 저장소 주소(github.com/…/ai-physical-computing)는 GitHub가 새 이름으로 넘겨 준다 — 그래서 같은 계정에 그 이름으로 새 저장소를 만들면 안 된다.
+ * 판 1.11.0(DECISIONS C248)에 저장소를 새 계정 aiphysical의 사용자 사이트 저장소로 옮겼다(전체 커밋 기록·릴리스 그대로).
+ * 예전 저장소(github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io — 판 1.10.x까지, 그 전 이름 …/ai-physical-computing)는
+ * 지우지 않고 예전 주소를 새 주소로 넘기는 다리(bridge/old-address/)만 공개한다 — 교과서·QR 코드의 예전 주소가 그 저장소에 기대므로 지우면 안 된다.
  */
-const repositoryUrl = 'https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io';
+const repositoryUrl = 'https://github.com/aiphysical/aiphysical.github.io';
 
 /**
  * 공개 사이트의 하위 경로(DECISIONS C7·C247). 끝에 /를 붙이지 않는다(사이트 뿌리면 '').
- * 판 1.10.0부터 저장소가 GitHub Pages **사용자 사이트**(이름 `songdocomputerpark-lang.github.io`)라서 사이트가 도메인 뿌리에 있다
- * — 주소 https://songdocomputerpark-lang.github.io/ . 검색 엔진 대표 주소·공유 미리보기의 전체 주소는 늘 이 경로를 쓴다(`absoluteUrl`).
+ * 판 1.10.0부터 저장소가 GitHub Pages **사용자 사이트**라서 사이트가 도메인 뿌리에 있다 — 판 1.11.0부터 새 계정 aiphysical의
+ * 저장소 `aiphysical.github.io`, 주소 https://aiphysical.github.io/ (C248). 검색 엔진 대표 주소·공유 미리보기의 전체 주소는 늘 이 경로를 쓴다(`absoluteUrl`).
  * 글자 그대로 타입이 좁혀지지 않게 string으로 적는다(하위 경로로 바꾸는 경우도 같은 코드로 처리하기 위해서다).
  */
 const PUBLIC_BASE: string = '';
@@ -213,8 +214,13 @@ export const siteConfig = {
    * 다른 쪽(부품 사전·키트 장치 도감)은 한 줄 출처라 partsProvider 그대로 쓴다.
    */
   partsProviderWithRole: '고릴라셀(브릭셀, 실습 키트 제조사)',
-  /** GitHub Pages 도메인(DECISIONS C7·C247) — 판 1.10.0부터 사이트가 이 도메인의 뿌리에 있다 */
-  origin: 'https://songdocomputerpark-lang.github.io',
+  /** GitHub Pages 도메인(DECISIONS C7·C247·C248) — 판 1.11.0부터 새 계정 aiphysical의 사용자 사이트, 사이트가 이 도메인의 뿌리에 있다 */
+  origin: 'https://aiphysical.github.io',
+  /**
+   * 판 1.10.x까지 사이트가 있던 도메인(C248). 지금 그 자리에는 다리(bridge/old-address/)만 있어, 예전 링크·QR로 들어온 사람을
+   * 새 주소의 같은 쪽으로 넘기면서 그 브라우저에 남은 이 사이트 기록을 함께 보낸다. 받는 쪽(/move/)은 이 출처에서 넘어온 기록만 넣는다(src/lib/move-records.ts).
+   */
+  previousOrigin: 'https://songdocomputerpark-lang.github.io',
   /**
    * 이번 빌드의 사이트 하위 경로. 끝에 /를 붙이지 않는다(사이트 뿌리면 '').
    * 보통은 공개 사이트와 같은 사이트 뿌리 ''(DECISIONS C247)이고, 환경 변수 APC_BASE로 바꾼다(위 머리말).

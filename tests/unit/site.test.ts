@@ -8,11 +8,12 @@ describe('사이트 설정 한 곳(src/config/site.ts)', () => {
     expect(siteConfig.name).toBe('AI 피지컬 컴퓨팅 오픈랩');
   });
 
-  it('GitHub Pages 사용자 사이트 주소(도메인 뿌리 — base 없음)가 맞다(판 1.10.0, DECISIONS C247)', () => {
-    expect(siteConfig.origin).toBe('https://songdocomputerpark-lang.github.io');
+  it('GitHub Pages 사용자 사이트 주소(도메인 뿌리 — base 없음)가 맞다(판 1.10.0 C247, 새 계정 판 1.11.0 C248)', () => {
+    expect(siteConfig.origin).toBe('https://aiphysical.github.io');
+    expect(siteConfig.previousOrigin).toBe('https://songdocomputerpark-lang.github.io');
     expect(siteConfig.base).toBe('');
     expect(siteConfig.publicBase).toBe('');
-    expect(siteConfig.repositoryUrl).toBe('https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io');
+    expect(siteConfig.repositoryUrl).toBe('https://github.com/aiphysical/aiphysical.github.io');
   });
 
   it('판 1.9.4까지의 옛 하위 경로를 기억한다 — 옛 링크를 새 주소로 넘기는 데 쓴다(404 쪽·옛 주소 정리용 서비스 워커)', () => {

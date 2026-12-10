@@ -26,7 +26,7 @@ import {
 
 const rootDir = path.resolve(import.meta.dirname, '..', '..', '..');
 const pyodideDir = path.join(rootDir, 'node_modules', 'pyodide');
-const ORIGIN = 'https://songdocomputerpark-lang.github.io';
+const ORIGIN = 'https://aiphysical.github.io';
 
 function sha256(file: string): string {
   return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');

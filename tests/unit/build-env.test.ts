@@ -98,9 +98,9 @@ describe('사이트 뿌리로 빌드할 때(APC_BASE=/ — 오프라인 배포�
     expect(url.withBase('credits/')).toBe('/credits/');
     expect(url.withBase('vendor/pyodide/314.0.7/')).toBe('/vendor/pyodide/314.0.7/');
     expect(url.stripBase('/labs/esp32/')).toBe('/labs/esp32/');
-    expect(url.absoluteUrl('credits/')).toBe('https://songdocomputerpark-lang.github.io/credits/');
+    expect(url.absoluteUrl('credits/')).toBe('https://aiphysical.github.io/credits/');
     expect(url.absoluteUrl(url.stripBase('/learn/u1/1-1-1/'))).toBe(
-      'https://songdocomputerpark-lang.github.io/learn/u1/1-1-1/',
+      'https://aiphysical.github.io/learn/u1/1-1-1/',
     );
   });
 });

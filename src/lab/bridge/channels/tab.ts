@@ -5,7 +5,7 @@
  * 채널 이름 = `ai-physical-computing:bridge:<접두어>`
  * - 접두어는 PD-29의 무작위 12글자(prefix.ts). 고정 루트를 쓰지 않는다.
  * - 앞의 사이트 이름은 **다른 사이트와 섞이지 않게** 붙인다: 이 사이트는 같은 계정의 다른 GitHub Pages 사이트와
- *   출처(songdocomputerpark-lang.github.io)를 나눠 쓴다(src/lib/storage.ts와 같은 사정). BroadcastChannel 이름은
+ *   출처(aiphysical.github.io — 판 1.10.x까지는 songdocomputerpark-lang.github.io)를 나눠 쓴다(src/lib/storage.ts와 같은 사정). BroadcastChannel 이름은
  *   밖에서 볼 수 없으므로 PD-29가 막으려는 "루트 하나로 남의 토픽 엿보기" 문제와는 상관이 없다.
  *
  * 상대가 있는지 아는 법(BroadcastChannel에는 상대를 세는 기능이 없다)

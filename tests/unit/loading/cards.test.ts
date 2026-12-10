@@ -91,9 +91,9 @@ describe('네트워크 점검 항목', () => {
 
   it('파일을 받는 곳은 jsDelivr와 이 사이트뿐이다(SPEC §2 서버 제로)', () => {
     for (const item of NETWORK_CHECK_ITEMS.filter((entry) => !entry.skip && !entry.websocket)) {
-      const url = networkItemUrl(item, 'https://songdocomputerpark-lang.github.io');
+      const url = networkItemUrl(item, 'https://aiphysical.github.io');
       const origin = new URL(url).origin;
-      expect(['https://cdn.jsdelivr.net', 'https://songdocomputerpark-lang.github.io']).toContain(origin);
+      expect(['https://cdn.jsdelivr.net', 'https://aiphysical.github.io']).toContain(origin);
     }
   });
 
@@ -123,7 +123,7 @@ describe('네트워크 점검 항목', () => {
         { id: 'pyodide-cdn', label: '파이썬 엔진 받는 곳(jsDelivr)', status: 'ok', text: '접속됐어요(0.4초, 18KB).' },
         { id: 'pyodide-site', label: '같은 사이트 파이썬 예비본', status: 'blocked', text: '접속하지 못했어요.' },
       ],
-      { origin: 'https://songdocomputerpark-lang.github.io', when: new Date('2026-09-16T07:00:00Z') },
+      { origin: 'https://aiphysical.github.io', when: new Date('2026-09-16T07:00:00Z') },
     );
     // 시각은 브라우저 점검 글과 같은 기준(이 컴퓨터 시각 + UTC 차이 — 2026-09-30 최종 점검 PM-03)
     expect(report).toContain(`[네트워크 점검] ${formatCheckedAt(new Date('2026-09-16T07:00:00Z'))}`);

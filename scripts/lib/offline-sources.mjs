@@ -610,7 +610,7 @@ export function sourcesReadmeText({ manifest, files, version }) {
     );
   }
   lines.push(
-    '  같은 파일을 공개 저장소의 릴리스 목록(https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/releases)에서도',
+    '  같은 파일을 공개 저장소의 릴리스 목록(https://github.com/aiphysical/aiphysical.github.io/releases)에서도',
     `  받을 수 있어요(운영자가 태그 ${manifest.releaseTag}로 올린 뒤부터).`,
     '',
     '────────────────────────────────────────────────────────────',
@@ -654,7 +654,7 @@ export function sourcesReadmeText({ manifest, files, version }) {
   }
   lines.push(
     `  The same files can also be found in the repository releases (tag ${manifest.releaseTag}, once the operator has published it):`,
-    '  https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/releases',
+    '  https://github.com/aiphysical/aiphysical.github.io/releases',
     '',
   );
   return lines.join('\n');

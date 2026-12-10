@@ -1,8 +1,9 @@
 /**
  * 브라우저 저장 이름 규칙(PLAN §10 "브라우저 저장", §8.2 P2-02, PROGRESS 미해결 13번 — 2026-09-16 P2-01에서 만듦).
  *
- * 사이트는 GitHub Pages(songdocomputerpark-lang.github.io — 판 1.10.0부터 도메인 뿌리, 다른 저장소 사이트는 /저장소-이름/ 아래)에 있어서 같은 계정의 다른 GitHub Pages 사이트와
- * 출처(origin, songdocomputerpark-lang.github.io)를 공유한다. localStorage는 출처 단위로 나뉘므로 다른 사이트의 값과 한 곳에 섞인다.
+ * 사이트는 GitHub Pages 사용자 사이트(판 1.11.0부터 aiphysical.github.io — DECISIONS C248)의 도메인 뿌리에 있고, 같은 계정의 다른 저장소 사이트는
+ * /저장소-이름/ 아래에 생겨 출처(origin)를 함께 쓴다(판 1.10.x까지의 songdocomputerpark-lang.github.io에는 실제로 다른 사이트 여덟 개가 있었다).
+ * localStorage는 출처 단위로 나뉘므로 다른 사이트의 값과 한 곳에 섞인다.
  * 그래서 ① 이 사이트가 쓰는 이름에는 모두 머리말 'ai-physical-computing:'을 붙이고, ② [이 컴퓨터에서 내 기록 지우기]는
  * 머리말로 시작하는 이름만 지운다. localStorage.clear()는 다른 사이트의 기록까지 지우므로 쓰지 않는다.
  *
@@ -21,7 +22,8 @@
 
 /**
  * 이 사이트가 브라우저 저장 공간에 쓰는 모든 이름의 머리말.
- * 판 1.10.0에 사이트 주소가 …/ai-physical-computing/에서 도메인 뿌리로 바뀌었지만(C247) 출처가 같아서 학생 기록이 그대로 남는다 —
+ * 판 1.10.0에 사이트 주소가 …/ai-physical-computing/에서 도메인 뿌리로 바뀌었지만(C247) 출처가 같아서 학생 기록이 그대로 남았고,
+ * 판 1.11.0에 출처가 바뀌었을 때(C248)는 예전 주소의 다리가 이 머리말로 기록을 골라 새 주소로 옮긴다(src/lib/move-records.ts) —
  * 이 글자를 주소에 맞춰 바꾸면 그 기록을 못 읽으니 바꾸지 않는다(주소가 아니라 이름이다).
  */
 export const STORAGE_KEY_PREFIX = 'ai-physical-computing:';

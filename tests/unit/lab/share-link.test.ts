@@ -15,7 +15,7 @@ import {
   type LabOnPage,
 } from '../../../src/lab/controls/share-link.ts';
 
-const PAGE_URL = 'https://songdocomputerpark-lang.github.io/ai-physical-computing/labs/vision/';
+const PAGE_URL = 'https://aiphysical.github.io/ai-physical-computing/labs/vision/';
 
 /** 실습실 예제와 비슷한 길이·모양의 코드(한글 주석, 들여쓰기, 여러 줄) */
 const SAMPLE_CODE = [

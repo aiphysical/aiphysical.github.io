@@ -6,11 +6,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: 문제 해결(자주 묻는 질문)
-    url: https://songdocomputerpark-lang.github.io/help/
+    url: https://aiphysical.github.io/help/
     about: 카메라, 브라우저, 보드 연결처럼 자주 막히는 문제의 해결 방법을 먼저 확인해 보세요.
   - name: 파이썬 오류 사전
-    url: https://songdocomputerpark-lang.github.io/help/errors/
+    url: https://aiphysical.github.io/help/errors/
     about: 실습실 콘솔에 나온 오류 메시지(마지막 줄)의 뜻과 고치는 법을 찾아보세요.
   - name: 기여·문의 안내
-    url: https://songdocomputerpark-lang.github.io/contribute/
+    url: https://aiphysical.github.io/contribute/
     about: 알림 양식을 고르는 방법과 개인정보를 안전하게 제보하는 방법을 안내해요.

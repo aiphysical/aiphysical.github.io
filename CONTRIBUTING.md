@@ -13,21 +13,21 @@
 
 ## 1. 이슈로 알려 주세요
 
-틀린 곳, 사이트 문제, 있으면 좋을 자료는 GitHub 이슈 양식으로 알려 주세요. [양식 고르기](https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/issues/new/choose)에서 네 가지 가운데 하나를 골라요.
+틀린 곳, 사이트 문제, 있으면 좋을 자료는 GitHub 이슈 양식으로 알려 주세요. [양식 고르기](https://github.com/aiphysical/aiphysical.github.io/issues/new/choose)에서 네 가지 가운데 하나를 골라요.
 
 | 양식 | 이럴 때 |
 |---|---|
-| [실습실·사이트 오류 알리기](https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/issues/new?template=1-lab-error.yml) | 실습실이 열리지 않거나, [실행]·보드 연결·버튼이 생각대로 움직이지 않을 때 |
-| [차시 내용 오류 알리기](https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/issues/new?template=2-lesson-error.yml) | 차시의 설명·그림·예제 코드·퀴즈가 틀렸거나 이해하기 어려울 때 |
-| [새 예제·자료 제안하기](https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/issues/new?template=3-example-proposal.yml) | 이런 실습 예제나 수업 자료가 있으면 좋겠을 때, 직접 만든 예제를 보내고 싶을 때 |
-| [개인정보·저작권 제보](https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/issues/new?template=4-privacy-copyright.yml) | 개인정보가 보이거나 저작권 문제가 있어 보이는 자료를 발견했을 때(2절) |
+| [실습실·사이트 오류 알리기](https://github.com/aiphysical/aiphysical.github.io/issues/new?template=1-lab-error.yml) | 실습실이 열리지 않거나, [실행]·보드 연결·버튼이 생각대로 움직이지 않을 때 |
+| [차시 내용 오류 알리기](https://github.com/aiphysical/aiphysical.github.io/issues/new?template=2-lesson-error.yml) | 차시의 설명·그림·예제 코드·퀴즈가 틀렸거나 이해하기 어려울 때 |
+| [새 예제·자료 제안하기](https://github.com/aiphysical/aiphysical.github.io/issues/new?template=3-example-proposal.yml) | 이런 실습 예제나 수업 자료가 있으면 좋겠을 때, 직접 만든 예제를 보내고 싶을 때 |
+| [개인정보·저작권 제보](https://github.com/aiphysical/aiphysical.github.io/issues/new?template=4-privacy-copyright.yml) | 개인정보가 보이거나 저작권 문제가 있어 보이는 자료를 발견했을 때(2절) |
 
 **빨리 고칠 수 있는 알림의 네 가지**
 
 1. **주소:** 문제가 생긴 페이지의 주소를 주소창에서 복사해 붙여요.
 2. **차례:** 무엇을 눌렀을 때 어떻게 되었는지 차례대로 적어요. 고른 예제 이름도 함께 적어요.
-3. **오류 글:** 실습실 콘솔의 **마지막 줄**(예: `NameError: name 'total' is not defined`)을 그대로 붙여요. 먼저 [파이썬 오류 사전](https://songdocomputerpark-lang.github.io/help/errors/)에서 찾아보면 바로 풀릴 때가 많아요.
-4. **점검 결과:** [학교 네트워크와 브라우저 점검](https://songdocomputerpark-lang.github.io/start/check/) 페이지에서 **[결과 복사]**를 누르고 양식의 "점검 결과" 칸에 붙여요. 브라우저 종류, 운영체제, 창 크기, 사이트 판, 점검 결과(카메라 확인을 눌렀다면 카메라 번호·종류와 그 결과 — 장치 이름은 넣지 않아요)만 들어 있어요. 붙이기 전에 한 번 읽어 보고 개인정보가 보이면 지워 주세요. 실제 보드 문제라면 [실물 점검 도우미](https://songdocomputerpark-lang.github.io/labs/esp32/check/)의 [결과 복사] 글도 좋아요.
+3. **오류 글:** 실습실 콘솔의 **마지막 줄**(예: `NameError: name 'total' is not defined`)을 그대로 붙여요. 먼저 [파이썬 오류 사전](https://aiphysical.github.io/help/errors/)에서 찾아보면 바로 풀릴 때가 많아요.
+4. **점검 결과:** [학교 네트워크와 브라우저 점검](https://aiphysical.github.io/start/check/) 페이지에서 **[결과 복사]**를 누르고 양식의 "점검 결과" 칸에 붙여요. 브라우저 종류, 운영체제, 창 크기, 사이트 판, 점검 결과(카메라 확인을 눌렀다면 카메라 번호·종류와 그 결과 — 장치 이름은 넣지 않아요)만 들어 있어요. 붙이기 전에 한 번 읽어 보고 개인정보가 보이면 지워 주세요. 실제 보드 문제라면 [실물 점검 도우미](https://aiphysical.github.io/labs/esp32/check/)의 [결과 복사] 글도 좋아요.
 
 - 이슈를 쓰려면 GitHub 계정이 필요해요. GitHub 이용 약관상 계정은 13세 이상만 만들 수 있으니, 학생은 선생님께 알려 주세요.
 - 답은 그 이슈의 댓글로 드려요. 고친 뒤에는 이슈를 닫아요.

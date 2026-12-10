@@ -93,10 +93,10 @@ pythonhosted.org·storage.googleapis.com·download.osgeo.org를 막으면 집 �
 5. 3에서 찍힌 `gh release create license-sources-2026-09 … --draft …`(초안 — 아직 아무도 못 봐요).
 6. `node scripts/release/release-notes.mjs --check-uploaded` — 초안에 올라간 파일의 이름·크기·SHA-256(GitHub가 적는 digest)을
    받은 폴더와 대조(읽기만). 모두 PASS여야 한다.
-7. `gh release edit license-sources-2026-09 --repo songdocomputerpark-lang/songdocomputerpark-lang.github.io --draft=false`(공개).
+7. `gh release edit license-sources-2026-09 --repo aiphysical/aiphysical.github.io --draft=false`(공개).
 8. 고지 두 파일(`public/licenses/pyodide-wheels-3rd-party.txt` 1절, `public/licenses/pagefind-wasm-3rd-party.txt` 머리 상자)의
    "릴리스에도 사본을 함께 올려 두기로 했어요" 문장에 릴리스 주소
-   `https://github.com/songdocomputerpark-lang/songdocomputerpark-lang.github.io/releases/tag/license-sources-2026-09`를 적고,
+   `https://github.com/aiphysical/aiphysical.github.io/releases/tag/license-sources-2026-09`를 적고,
    PROGRESS.md 운영자 할 일 26을 끝남으로 옮긴다.
 
 ## 4. 오프라인판 zip(운영자 할 일 28)을 같은 릴리스에 넣을까요?
@@ -106,7 +106,7 @@ pythonhosted.org·storage.googleapis.com·download.osgeo.org를 막으면 집 �
 
 - 소스와 zip을 한 번에: 3번에 `--offline-zip .cache/offline/apc-offline-<판>.zip`을 붙여요. zip의 SHA-256을 빌드 요약
   (`.cache/offline/apc-offline-<판>.json`)과 대조한 뒤 설명과 명령에 함께 넣어요.
-- 소스를 먼저 올렸다면: `gh release upload license-sources-2026-09 .cache/offline/apc-offline-<판>.zip --repo songdocomputerpark-lang/songdocomputerpark-lang.github.io`,
+- 소스를 먼저 올렸다면: `gh release upload license-sources-2026-09 .cache/offline/apc-offline-<판>.zip --repo aiphysical/aiphysical.github.io`,
   그리고 `--offline-zip`을 붙여 다시 만든 설명으로 `gh release edit … --notes-file .cache/release-sources/release-notes.md`.
 - 다음 판의 오프라인판: 목록이 그대로면(사이트가 나누는 Pyodide·OpenCV 휠·Pagefind 판이 같으면) 같은 릴리스에 새 zip을 더해요.
   목록이 바뀌었으면 새 태그(예: `license-sources-2027-03`)로 새 소스와 그 판의 zip을 함께 올려요. 옛 릴리스는 지우지 않아요

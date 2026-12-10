@@ -23,7 +23,7 @@ describe('?sw= 비상구', () => {
   // 판 1.10.0(C247): 사이트가 도메인 뿌리라 같은 출처에 계정의 다른 GitHub Pages 사이트(/다른-저장소/)가 있다.
   // ?sw=off는 이 사이트의 등록(지금 범위)과 옛 주소의 등록(/ai-physical-computing/)만 풀고, 다른 사이트의 서비스 워커 등록은 건드리지 않는다.
   it('풀 등록은 범위가 꼭 이 사이트 뿌리이거나 옛 하위 경로인 것뿐이다', () => {
-    const origin = 'https://songdocomputerpark-lang.github.io';
+    const origin = 'https://aiphysical.github.io';
     expect(isSiteRegistrationScope(new URL(serviceWorkerScope(), origin).href, origin)).toBe(true);
     expect(isSiteRegistrationScope(`${origin}${siteConfig.legacyBase}/`, origin)).toBe(siteConfig.legacyBase !== siteConfig.base);
     expect(isSiteRegistrationScope(`${origin}/songdo-campus-tour/`, origin)).toBe(false);

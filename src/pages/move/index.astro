@@ -1,0 +1,64 @@
+---
+/**
+ * 예전 주소의 기록 옮기기(/move/) — 판 1.11.0(DECISIONS C248).
+ *
+ * 사이트가 예전 주소(siteConfig.previousOrigin)에서 새 주소(siteConfig.origin)로 옮겼다. 예전 주소의 다리(bridge/old-address/)가
+ * 예전 링크·QR로 들어온 학생의 브라우저 기록을 이 쪽의 주소 조각(#apc-move=…)에 담아 보내면, 스크립트(src/lib/move-records.ts runMovePage)가
+ * 풀어 이 주소의 저장 공간에 넣고 가려던 쪽으로 곧바로 넘긴다. 기록 없이 열면 안내와 [예전 주소에서 기록 가져오기] 단추만 보인다
+ * — 새 주소로 바로 들어와 예전 기록이 안 보이는 학생이 누른다(예전 주소로 갔다가 기록을 들고 이 쪽으로 돌아온다).
+ * 사이트 지도(nav.ts)에는 넣지 않는다(설정 쪽에서 링크). 검색 엔진·사이트 검색 색인에서 뺀다.
+ */
+import { siteConfig } from '../../config/site.ts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { bringRecordsUrl } from '../../lib/move-records.ts';
+
+const title = '예전 주소의 기록 옮기기';
+const description = '사이트 주소가 바뀌었어요. 예전 주소에서 쓰던 진도·코드·설정을 이 주소로 옮겨요.';
+const previousHost = siteConfig.previousOrigin.replace(/^https:\/\//u, '');
+const currentHost = siteConfig.origin.replace(/^https:\/\//u, '');
+const bringHref = bringRecordsUrl();
+---
+
+<BaseLayout title={title} description={description} width="narrow" breadcrumb={false} noindex searchIndex={false}>
+  <h1 class="page-title">{title}</h1>
+  <p class="lead">
+    사이트 주소가 <strong>{previousHost}</strong>에서 <strong>{currentHost}</strong>(으)로 바뀌었어요. 브라우저는 주소마다 기록을 따로 두어서,
+    예전 주소에서 쓴 진도·코드·설정이 새 주소에서는 바로 보이지 않아요.
+  </p>
+
+  <p class="move-status" data-move-status role="status" hidden></p>
+  <p><a class="button button--secondary" data-move-continue href={`${siteConfig.base}/`} hidden>가려던 쪽으로 가기</a></p>
+
+  <section class="move-guide" aria-labelledby="move-guide-title">
+    <h2 id="move-guide-title">기록을 옮기는 방법</h2>
+    <p>예전 링크나 교과서의 QR 코드로 들어오면 이 브라우저에 남은 기록이 저절로 함께 옮겨져요.</p>
+    <p>새 주소로 바로 들어와서 예전 기록이 안 보이면 아래 단추를 누르세요. 예전 주소에 잠깐 들렀다가 기록을 가지고 이 쪽으로 돌아와요.</p>
+    <p>
+      <a class="button button--primary" href={bringHref} data-move-bring>예전 주소에서 기록 가져오기</a>
+    </p>
+    <ul>
+      <li>예전 주소를 열었던 <strong>같은 컴퓨터, 같은 브라우저</strong>에서 눌러야 해요.</li>
+      <li>이 주소에 이미 있는 코드·설정은 덮지 않고, 진도는 두 쪽을 합쳐요.</li>
+      <li>예전 주소의 기록은 지우지 않아요. 기록은 이 브라우저 안에서만 옮겨지고 서버로 가지 않아요.</li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<script>
+  import { runMovePage } from '../../lib/move-records.ts';
+
+  void runMovePage();
+</script>
+
+<style>
+  .move-status {
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-subtle);
+  }
+
+  .move-guide {
+    margin-block: var(--space-6);
+  }
+</style>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 새 주소의 받는 쪽(/move/)이 예전 주소에서 왔는지 알 수 있게 출처만 보낸다(DECISIONS C248). -->
+    <meta name="referrer" content="origin" />
+    <meta name="robots" content="noindex" />
+    <title>사이트 주소가 바뀌었어요 | AI 피지컬 컴퓨팅 오픈랩</title>
+    <!-- 예전 주소의 다리(판 1.11.0). index.html과 404.html은 같은 글이다 — 바꾸면 둘 다(새 저장소 bridge/old-address/, 시험이 대조). -->
+    <script type="module">
+      import { run } from '/bridge.js';
+
+      run();
+    </script>
+    <style>
+      body {
+        margin: 0;
+        font-family: 'Pretendard', 'Malgun Gothic', system-ui, sans-serif;
+        line-height: 1.6;
+        color: #1b1f24;
+        background: #fff;
+      }
+      main {
+        max-width: 40rem;
+        margin: 4rem auto;
+        padding: 0 1.25rem;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      a {
+        color: #1f5bd6;
+        font-weight: 700;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>사이트 주소가 바뀌었어요</h1>
+      <p>
+        AI 피지컬 컴퓨팅 오픈랩은 이제 <a id="new-address" href="https://aiphysical.github.io/">https://aiphysical.github.io/</a> 에 있어요. 잠시 뒤 새
+        주소의 같은 쪽으로 넘어가요.
+      </p>
+      <p>넘어가지 않으면 위 주소를 눌러 주세요. 이 브라우저에 남은 진도와 코드는 새 주소로 함께 옮겨져요.</p>
+    </main>
+    <script>
+      // 모듈 스크립트를 못 도는 브라우저도 링크를 누르면 같은 쪽으로 가게 한다(기록은 옮기지 못한다 — 새 주소 /move/에서 가져온다).
+      (function () {
+        var legacy = '/ai-physical-computing';
+        var path = window.location.pathname;
+        if (path.indexOf(legacy) === 0 && !/[A-Za-z0-9-]/.test(path.charAt(legacy.length))) {
+          path = path.slice(legacy.length);
+          path = path.charAt(0) === '/' ? path : '/' + path;
+        }
+        document.getElementById('new-address').href = 'https://aiphysical.github.io' + path + window.location.search + window.location.hash;
+      })();
+    </script>
+  </body>
+</html>

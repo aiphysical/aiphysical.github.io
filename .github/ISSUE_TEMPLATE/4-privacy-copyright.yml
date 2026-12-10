@@ -30,7 +30,7 @@ body:
     attributes:
       label: 페이지 주소나 파일 위치
       description: 사이트라면 브라우저 주소창의 주소, 저장소 파일이라면 파일 경로를 붙여 주세요.
-      placeholder: "https://songdocomputerpark-lang.github.io/..."
+      placeholder: "https://aiphysical.github.io/..."
     validations:
       required: true
   - type: textarea
